@@ -12,6 +12,7 @@ on:
       - 'typescript/**'
       - 'openapi.json'
       - '.github/workflows/typescript.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
