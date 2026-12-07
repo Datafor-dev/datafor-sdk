@@ -1,0 +1,40 @@
+# Tests the TypeScript SDK on every push and pull request that touches it or the spec.
+name: TypeScript
+
+on:
+  push:
+    paths:
+      - 'typescript/**'
+      - 'openapi.json'
+      - '.github/workflows/typescript.yml'
+  pull_request:
+    paths:
+      - 'typescript/**'
+      - 'openapi.json'
+      - '.github/workflows/typescript.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22, 24]
+    defaults:
+      run:
+        working-directory: typescript
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: typescript/package-lock.json
+      - run: npm ci
+      - name: Generated code matches openapi.json
+        run: node scripts/generate.mjs --check
+      - run: npm test
+      - run: npm pack --dry-run

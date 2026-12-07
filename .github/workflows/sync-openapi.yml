@@ -1,0 +1,53 @@
+# Keeps the SDKs current: once a day, compare the pinned openapi.json with the live
+# https://datafor.dev/openapi.json. When the API changed (a new scraper, new parameters,
+# new prices), open or update one issue that says what changed and how to regenerate.
+name: Sync OpenAPI
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with the live spec
+        id: diff
+        run: |
+          curl -fsSL https://datafor.dev/openapi.json -o /tmp/live.json
+          if jq -S . openapi.json > /tmp/pinned.sorted && jq -S . /tmp/live.json > /tmp/live.sorted && cmp -s /tmp/pinned.sorted /tmp/live.sorted; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          scripts() { jq -r '.paths["/v1/run"].post.requestBody.content["application/json"].schema.oneOf[].title' "$1" | sort; }
+          {
+            echo "https://datafor.dev/openapi.json no longer matches \`openapi.json\` in this repo."
+            echo
+            echo "Scripts added: $(comm -13 <(scripts openapi.json) <(scripts /tmp/live.json) | paste -sd, - | sed 's/,/, /g')"
+            echo "Scripts removed: $(comm -23 <(scripts openapi.json) <(scripts /tmp/live.json) | paste -sd, - | sed 's/,/, /g')"
+            echo
+            echo '```diff'
+            diff -u /tmp/pinned.sorted /tmp/live.sorted | head -n 200 || true
+            echo '```'
+            echo
+            echo "To update: copy the live file to \`openapi.json\`, run \`node scripts/generate.mjs\` in \`typescript/\` and \`python scripts/generate.py\` in \`python/\`, bump both versions, then tag \`typescript-v…\` and \`python-v…\`."
+          } > /tmp/body.md
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Open or update the issue
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="The API changed: regenerate the SDKs"
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file /tmp/body.md
+          else
+            gh issue create --title "$title" --body-file /tmp/body.md
+          fi

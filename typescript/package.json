@@ -1,0 +1,76 @@
+{
+  "name": "datafor",
+  "version": "0.1.0",
+  "description": "Official TypeScript SDK and CLI for datafor.dev, the web data API for AI agents: Google results and keyword data, Amazon, Trendyol, Shopify and Inditex products, and any web page as Markdown.",
+  "keywords": [
+    "datafor",
+    "web-scraping",
+    "scraper",
+    "api",
+    "sdk",
+    "cli",
+    "serp",
+    "seo",
+    "keyword-research",
+    "google-ads",
+    "amazon",
+    "trendyol",
+    "shopify",
+    "ecommerce",
+    "price-monitoring",
+    "ai-agents"
+  ],
+  "homepage": "https://datafor.dev/docs",
+  "bugs": {
+    "url": "https://github.com/Datafor-dev/datafor-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Datafor-dev/datafor-sdk.git",
+    "directory": "typescript"
+  },
+  "license": "MIT",
+  "author": "datafor.dev (https://datafor.dev)",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "datafor": "dist/esm/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/postbuild.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "npm run build && npm run typecheck && node --test test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to the `datafor` Python package are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+## 0.1.0 - 2026-12-07
+
+First release.
+
+### Added
+
+- `Datafor` and `AsyncDatafor` clients for the datafor.dev API, with no runtime dependencies.
+- A typed method for each of the 10 scripts, generated from the OpenAPI spec:
+  - `google_serp`, `google_keyword_suggestor` and `google_ads_keyword_planner`
+  - `amazon_search`
+  - `trendyol_search`, `trendyol_store_products` and `trendyol_product_detail`
+  - `shopify_products` and `inditex_products`
+  - `url_scraper`
+- A params `TypedDict` for each script, and a `ScriptName` literal.
+- `run(name, params)` for any script by name, including scripts added to the API later.
+- `run_async=True` with `runs.retrieve()` and `runs.wait()` for background runs.
+- `scripts.list()` and `scripts.retrieve()`, which return parameters and credit costs.
+- `get()` and `post()` for any API path, with auth, retries and error classes.
+- Retries with exponential backoff that honour `Retry-After`. A run is never retried where that could charge twice.
+- Typed error classes: `APIError` and one subclass per status (400, 401, 402, 404, 429, 500, 502, 504), plus `APIConnectionError`, `APITimeoutError` and `RunFailedError`.
