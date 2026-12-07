@@ -70,7 +70,7 @@ interface RequestInput extends RequestOptions {
  * Client for the datafor.dev API.
  *
  * ```ts
- * import Datafor from 'datafor';
+ * import Datafor from 'datafor-sdk';
  *
  * const client = new Datafor(); // reads DATAFOR_API_KEY
  * const serp = await client.googleSerp({ query: 'running shoes', country: 'de' });

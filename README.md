@@ -10,7 +10,7 @@ This repository holds the official SDKs. Both have a typed method for every scra
 
 | | Package | Install | Docs |
 |---|---|---|---|
-| **TypeScript / JavaScript** + `datafor` command line | [`datafor` on npm](https://www.npmjs.com/package/datafor) | `npm install datafor` | [typescript/](typescript/README.md) |
+| **TypeScript / JavaScript** + `datafor` command line | [`datafor-sdk` on npm](https://www.npmjs.com/package/datafor-sdk) | `npm install datafor-sdk` | [typescript/](typescript/README.md) |
 | **Python** | [`datafor` on PyPI](https://pypi.org/project/datafor/) | `pip install datafor` | [python/](python/README.md) |
 
 Using an AI assistant instead of code? Connect the MCP server: [Datafor-dev/datafor-mcp](https://github.com/Datafor-dev/datafor-mcp).
@@ -24,7 +24,7 @@ export DATAFOR_API_KEY=sk_...
 ```
 
 ```ts
-import Datafor from 'datafor';
+import Datafor from 'datafor-sdk';
 
 const client = new Datafor();
 const serp = await client.googleSerp({ query: 'running shoes', country: 'de', language: 'de' });
@@ -40,7 +40,7 @@ print(serp["result"])
 ```
 
 ```bash
-npx datafor run google_serp --query "running shoes" --country de --language de
+npx datafor-sdk run google_serp --query "running shoes" --country de --language de
 ```
 
 ## Who it's for

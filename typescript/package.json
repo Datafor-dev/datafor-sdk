@@ -1,5 +1,5 @@
 {
-  "name": "datafor",
+  "name": "datafor-sdk",
   "version": "0.1.0",
   "description": "Official TypeScript SDK and CLI for datafor.dev, the web data API for AI agents: Google results and keyword data, Amazon, Trendyol, Shopify and Inditex products, and any web page as Markdown.",
   "keywords": [

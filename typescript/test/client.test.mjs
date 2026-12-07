@@ -168,10 +168,10 @@ describe('client', () => {
   });
 
   test('package exports resolve for import and require', async () => {
-    const esm = await import('datafor');
+    const esm = await import('datafor-sdk');
     assert.equal(esm.default, esm.Datafor);
     const require = createRequire(import.meta.url);
-    const cjs = require('datafor');
+    const cjs = require('datafor-sdk');
     assert.equal(typeof cjs.Datafor, 'function');
     assert.notEqual(cjs.Datafor, esm.Datafor, 'require() should load the CommonJS build');
   });

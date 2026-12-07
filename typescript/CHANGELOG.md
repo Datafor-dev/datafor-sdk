@@ -2,7 +2,7 @@
 
 ## 0.1.0 (2026-12-07)
 
-- First release of the TypeScript SDK and the `datafor` command line.
+- First release of the TypeScript SDK (npm `datafor-sdk`; the name `datafor` is blocked by npm as too close to an existing package) and the `datafor` command line.
 - Typed methods for the 10 scripts in the API spec, generated from `openapi.json`: `googleKeywordSuggestor`, `googleSerp`, `googleAdsKeywordPlanner`, `amazonSearch`, `trendyolSearch`, `trendyolStoreProducts`, `trendyolProductDetail`, `shopifyProducts`, `inditexProducts` and `urlScraper`. Their docs include each script's credit cost.
 - `client.run()` runs any script by name, typed for known scripts and open for scripts added later.
 - Async runs: `{ async: true }`, `client.runs.retrieve()` and `client.runs.wait()`.

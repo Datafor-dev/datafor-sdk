@@ -7,7 +7,7 @@ This is the official TypeScript SDK and command line for it. Every script has a 
 ## Install
 
 ```bash
-npm install datafor
+npm install datafor-sdk
 ```
 
 ## Quick start
@@ -19,7 +19,7 @@ export DATAFOR_API_KEY=sk_...
 ```
 
 ```ts
-import Datafor from 'datafor';
+import Datafor from 'datafor-sdk';
 
 const client = new Datafor(); // reads DATAFOR_API_KEY
 
@@ -28,7 +28,7 @@ console.log(serp.result); // the data
 console.log(serp.cost, serp.balance_after); // credits charged, credits left
 ```
 
-CommonJS works too: `const { Datafor } = require('datafor');`
+CommonJS works too: `const { Datafor } = require('datafor-sdk');`
 
 Every run resolves to the same envelope:
 
@@ -182,7 +182,7 @@ Every error extends `DataforError`. When the API answers with an error, you get 
 | | `RunFailedError` | `runs.wait()` saw the run fail |
 
 ```ts
-import Datafor, { APIError, InsufficientCreditsError } from 'datafor';
+import Datafor, { APIError, InsufficientCreditsError } from 'datafor-sdk';
 
 try {
   await client.googleSerp({ query: 'running shoes' });
@@ -220,16 +220,16 @@ await client.googleSerp({ query: 'running shoes' }, { timeout: 60_000, maxRetrie
 
 ## Command line
 
-The package includes a `datafor` command. Run it with `npx datafor` or install the package globally.
+The package includes a `datafor` command. Run it with `npx datafor-sdk`, or install the package globally (`npm install -g datafor-sdk`) and run `datafor`.
 
 ```bash
-npx datafor scripts                                   # every script with its cost
-npx datafor run google_serp --query "running shoes" --country de
-npx datafor run amazon_search --query "standing desk" --country de --pages 2 --no-include-offers
-npx datafor run url_scraper --url https://example.com --formats markdown,links --raw
-npx datafor run google_serp --query "running shoes" --async --raw    # prints the correlation id
-npx datafor runs <correlation-id> --wait
-npx datafor run google_serp --help                    # parameters and cost of one script
+npx datafor-sdk scripts                               # every script with its cost
+npx datafor-sdk run google_serp --query "running shoes" --country de
+npx datafor-sdk run amazon_search --query "standing desk" --country de --pages 2 --no-include-offers
+npx datafor-sdk run url_scraper --url https://example.com --formats markdown,links --raw
+npx datafor-sdk run google_serp --query "running shoes" --async --raw    # prints the correlation id
+npx datafor-sdk runs <correlation-id> --wait
+npx datafor-sdk run google_serp --help                # parameters and cost of one script
 ```
 
 - Script parameters are flags. `--include-offers` and `--include_offers` both work.
