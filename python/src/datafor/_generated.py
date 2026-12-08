@@ -2,7 +2,7 @@
 #
 # To update it, refresh ../openapi.json from https://datafor.dev/openapi.json and run
 #     python scripts/generate.py
-# Spec: Datafor API 1.0.0, 10 scripts.
+# Spec: Datafor API 1.1.0, 10 scripts.
 
 """Typed parameters and one method per datafor.dev script. Generated from openapi.json."""
 
