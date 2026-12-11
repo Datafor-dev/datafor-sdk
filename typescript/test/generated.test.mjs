@@ -54,11 +54,16 @@ describe('generated script methods', () => {
       'googleSerp',
       'googleAdsKeywordPlanner',
       'amazonSearch',
+      'trendyolReviews',
+      'amazonProductDetail',
       'trendyolSearch',
       'trendyolStoreProducts',
       'trendyolProductDetail',
       'shopifyProducts',
       'inditexProducts',
+      'migrosProducts',
+      'carPrices',
+      'evStations',
       'urlScraper',
     ]);
   });

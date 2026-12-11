@@ -2,7 +2,7 @@
 #
 # To update it, refresh ../openapi.json from https://datafor.dev/openapi.json and run
 #     python scripts/generate.py
-# Spec: Datafor API 1.1.0, 10 scripts.
+# Spec: Datafor API 1.1.0, 15 scripts.
 
 """Typed parameters and one method per datafor.dev script. Generated from openapi.json."""
 
@@ -19,6 +19,10 @@ __all__ = [
     "GoogleAdsKeywordPlannerKeywordPlanNetwork",
     "AmazonSearchParams",
     "AmazonSearchCountry",
+    "TrendyolReviewsParams",
+    "TrendyolReviewsSort",
+    "AmazonProductDetailParams",
+    "AmazonProductDetailCountry",
     "TrendyolSearchParams",
     "TrendyolSearchSort",
     "TrendyolStoreProductsParams",
@@ -27,6 +31,13 @@ __all__ = [
     "ShopifyProductsParams",
     "InditexProductsParams",
     "InditexProductsBrand",
+    "MigrosProductsParams",
+    "MigrosProductsBrand",
+    "MigrosProductsSort",
+    "CarPricesParams",
+    "CarPricesApi",
+    "EvStationsParams",
+    "EvStationsApi",
     "UrlScraperParams",
     "UrlScraperRegion",
     "UrlScraperDevice",
@@ -37,11 +48,16 @@ ScriptName: TypeAlias = Literal[
     "google_serp",
     "google_ads_keyword_planner",
     "amazon_search",
+    "trendyol_reviews",
+    "amazon_product_detail",
     "trendyol_search",
     "trendyol_store_products",
     "trendyol_product_detail",
     "shopify_products",
     "inditex_products",
+    "migros_products",
+    "car_prices",
+    "ev_stations",
     "url_scraper",
 ]
 """Names of the scripts this version of the package has typed methods for."""
@@ -51,11 +67,16 @@ SCRIPT_NAMES: tuple[str, ...] = (
     "google_serp",
     "google_ads_keyword_planner",
     "amazon_search",
+    "trendyol_reviews",
+    "amazon_product_detail",
     "trendyol_search",
     "trendyol_store_products",
     "trendyol_product_detail",
     "shopify_products",
     "inditex_products",
+    "migros_products",
+    "car_prices",
+    "ev_stations",
     "url_scraper",
 )
 
@@ -93,6 +114,36 @@ AmazonSearchCountry: TypeAlias = Literal[
 ]
 """Values of ``country`` for ``amazon_search``."""
 
+TrendyolReviewsSort: TypeAlias = Literal["relevance", "newest", "recently_updated"]
+"""Values of ``sort`` for ``trendyol_reviews``."""
+
+AmazonProductDetailCountry: TypeAlias = Literal[
+    "us",
+    "gb",
+    "de",
+    "fr",
+    "it",
+    "es",
+    "ca",
+    "jp",
+    "in",
+    "ie",
+    "za",
+    "tr",
+    "br",
+    "au",
+    "mx",
+    "nl",
+    "be",
+    "pl",
+    "se",
+    "ae",
+    "sa",
+    "sg",
+    "eg",
+]
+"""Values of ``country`` for ``amazon_product_detail``."""
+
 TrendyolSearchSort: TypeAlias = Literal[
     "SCORE",
     "PRICE_BY_ASC",
@@ -124,6 +175,36 @@ InditexProductsBrand: TypeAlias = Literal[
     "lefties",
 ]
 """Values of ``brand`` for ``inditex_products``."""
+
+MigrosProductsBrand: TypeAlias = Literal["migros", "macrocenter", "tazedirekt", "mion", "petimo"]
+"""Values of ``brand`` for ``migros_products``."""
+
+MigrosProductsSort: TypeAlias = Literal[
+    "relevance",
+    "best_seller",
+    "price_asc",
+    "price_desc",
+    "discount_percentage",
+    "discount_amount",
+]
+"""Values of ``sort`` for ``migros_products``."""
+
+CarPricesApi: TypeAlias = Literal[
+    "price-list",
+    "model-list",
+    "campaigns",
+    "model-detail",
+    "price-list-pdf",
+]
+"""Values of ``api`` for ``car_prices``."""
+
+EvStationsApi: TypeAlias = Literal[
+    "station-list",
+    "station-availability",
+    "station-detail",
+    "charging-tariffs",
+]
+"""Values of ``api`` for ``ev_stations``."""
 
 UrlScraperRegion: TypeAlias = Literal[
     "europe",
@@ -231,12 +312,68 @@ class AmazonSearchParams(TypedDict):
     sa, sg, eg. Defaults to tr.
     """
 
+    category: NotRequired[str]
+    """Limit the search to an Amazon category: a browse node id (e.g. "340843031") or an
+    Amazon category URL with node=… or rh=n:…. Combine with query to list a category's
+    products.
+    """
+
     pages: NotRequired[int]
     """Number of search result pages to fetch (1–3), 1 credit each. Defaults to 1."""
 
     include_offers: NotRequired[bool]
     """Fetch All Offers (AOD) for the first 8 products and split Amazon vs
     Amazon_Others. Adds 1 credit per product read (up to 8). Defaults to true.
+    """
+
+
+class TrendyolReviewsParams(TypedDict):
+    """Parameters of ``trendyol_reviews``, for
+    ``client.run("trendyol_reviews", params)``.
+
+    Reviews and ratings of one Trendyol product: average rating, 1–5 star counts,
+    Trendyol's AI summary and review tags, then each review (rating, comment, seller,
+    likes, date, photos), 50 per page; continue with metadata.next_page. Cost: 1 credit
+    per page of 50 reviews (1–3 pages per run). A default run costs up to 1 credit.
+    """
+
+    product: str
+    """Trendyol product id (e.g. "990828141") or a product URL (…-p-990828141).
+    Required.
+    """
+
+    sort: NotRequired[TrendyolReviewsSort]
+    """Review order: relevance (Trendyol's own), newest, recently_updated. Defaults to
+    relevance.
+    """
+
+    page: NotRequired[int]
+    """First page to read (50 reviews each). Pass the previous run's metadata.next_page
+    to continue. Defaults to 1. Range: 1–200.
+    """
+
+    pages: NotRequired[int]
+    """Number of pages to read in this run (1–3). Defaults to 1."""
+
+
+class AmazonProductDetailParams(TypedDict):
+    """Parameters of ``amazon_product_detail``, for
+    ``client.run("amazon_product_detail", params)``.
+
+    One Amazon product page in any of the 23 marketplaces: title, brand, price and list
+    price, stock, Prime and buy box, rating with its 1–5 star breakdown, images,
+    categories (browse nodes), technical details, bullet points and description. Cost: 1
+    credit per product. A default run costs up to 1 credit.
+    """
+
+    product: str
+    """Amazon ASIN (e.g. "B0BR3M8XHK") or an Amazon product URL (its marketplace is used
+    unless country is given). Required.
+    """
+
+    country: NotRequired[AmazonProductDetailCountry]
+    """Amazon marketplace, ISO-2 (tr, us, gb, de, fr, it, es, ca, jp, in, ie, za, br,
+    au, mx, nl, be, pl, se, ae, sa, sg, eg). Defaults to the URL's marketplace, else tr.
     """
 
 
@@ -345,8 +482,8 @@ class InditexProductsParams(TypedDict):
     """
 
     brand: InditexProductsBrand
-    """Inditex brand. One of: "bershka", "pullandbear", "stradivarius", "massimodutti",
-    "oysho", "lefties". Required.
+    """Brand. One of: "bershka", "pullandbear", "stradivarius", "massimodutti", "oysho",
+    "lefties". Required.
     """
 
     country: str
@@ -371,6 +508,104 @@ class InditexProductsParams(TypedDict):
 
     pages: NotRequired[int]
     """Number of pages to read in this run (1–3). Defaults to 1."""
+
+
+class MigrosProductsParams(TypedDict):
+    """Parameters of ``migros_products``, for ``client.run("migros_products", params)``.
+
+    Migros Sanal Market, Macrocenter, Tazedirekt, Mion and Petimo (Turkey). Without
+    query or category: the category tree. With query and/or category: products with
+    price, regular price, discount, campaign badges, brand, breadcrumb and stock, 30 per
+    page; continue with metadata.next_page. Cost: 1 credit per request: the category
+    list is 1; products are 1 per page of 30 (1–3). A default run costs up to 1 credit.
+    """
+
+    brand: NotRequired[MigrosProductsBrand]
+    """Which store to read. Defaults to "migros" (Migros Sanal Market). One of:
+    "migros", "macrocenter", "tazedirekt", "mion", "petimo".
+    """
+
+    query: NotRequired[str]
+    """Search text (e.g. "süt"). Combine with category to search inside a category."""
+
+    category: NotRequired[str]
+    """Category id from the category list, or a category page URL (e.g.
+    "https://www.migros.com.tr/sut-c-6c"). Leave query and category empty to get the
+    category list.
+    """
+
+    sort: NotRequired[MigrosProductsSort]
+    """Product order. Defaults to relevance. One of: "relevance", "best_seller",
+    "price_asc", "price_desc", "discount_percentage", "discount_amount".
+    """
+
+    page: NotRequired[int]
+    """First page to read (30 products each). Pass the previous run's metadata.next_page
+    to continue. Defaults to 1. Range: 1–200.
+    """
+
+    pages: NotRequired[int]
+    """Number of pages to read in this run (1–3). Defaults to 1."""
+
+
+class CarPricesParams(TypedDict):
+    """Parameters of ``car_prices``, for ``client.run("car_prices", params)``.
+
+    New-car prices from each car brand's own website, per country: every model and
+    version (trim, engine, gearbox, power) with list and campaign price, the model list
+    with starting prices, current campaigns and official price list PDFs. Cost: 1 credit
+    per request the run sends; most runs send 1–10, a run never sends more than 30. A
+    default run costs up to 30 credits.
+    """
+
+    brand: str
+    """Car brand, e.g. "ford", "toyota", "volkswagen". An unsupported brand returns the
+    list of brands. Required.
+    """
+
+    country: str
+    """ISO-2 country code or country name (e.g. "tr", "at", "pl"). An unsupported
+    country returns the brand's countries. Required.
+    """
+
+    api: NotRequired[CarPricesApi]
+    """What to read. Defaults to price-list. One of: "price-list", "model-list",
+    "campaigns", "model-detail", "price-list-pdf".
+    """
+
+    model: NotRequired[str]
+    """Only this model (name or code as the brand's site uses it, e.g. "Puma")."""
+
+
+class EvStationsParams(TypedDict):
+    """Parameters of ``ev_stations``, for ``client.run("ev_stations", params)``.
+
+    EV charging stations from each charging operator's own public map, per country:
+    location, address, connectors and power, live availability where the operator
+    publishes it, and charging tariffs. Cost: 1 credit per request the run sends; most
+    runs send 1–5, a run never sends more than 30. A default run costs up to 30 credits.
+    """
+
+    operator: str
+    """Charging operator, e.g. "enyakit", "astor", "powerdot". An unsupported operator
+    returns the list of operators. Required.
+    """
+
+    country: NotRequired[str]
+    """ISO-2 country code or country name. Optional when the operator works in one
+    country.
+    """
+
+    api: NotRequired[EvStationsApi]
+    """What to read. Defaults to station-list. One of: "station-list",
+    "station-availability", "station-detail", "charging-tariffs".
+    """
+
+    city: NotRequired[str]
+    """Only stations in this city (where the operator's data has cities)."""
+
+    station: NotRequired[str]
+    """Station id, for station-detail."""
 
 
 class UrlScraperParams(TypedDict):
@@ -583,6 +818,7 @@ class ScriptMethods:
         *,
         query: str,
         country: AmazonSearchCountry | None = None,
+        category: str | None = None,
         pages: int | None = None,
         include_offers: bool | None = None,
         timeout: float | None = None,
@@ -603,6 +839,9 @@ class ScriptMethods:
             country: Amazon marketplace, ISO-2: tr (amazon.com.tr), us (amazon.com), gb
                 (amazon.co.uk), de, fr, it, es, ca, jp, in, ie, za, br, au, mx, nl, be,
                 pl, se, ae, sa, sg, eg. Defaults to tr.
+            category: Limit the search to an Amazon category: a browse node id (e.g.
+                "340843031") or an Amazon category URL with node=… or rh=n:…. Combine
+                with query to list a category's products.
             pages: Number of search result pages to fetch (1–3), 1 credit each. Defaults
                 to 1.
             include_offers: Fetch All Offers (AOD) for the first 8 products and split
@@ -621,8 +860,100 @@ class ScriptMethods:
                 {
                     "query": query,
                     "country": country,
+                    "category": category,
                     "pages": pages,
                     "include_offers": include_offers,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def trendyol_reviews(
+        self,
+        *,
+        product: str,
+        sort: TrendyolReviewsSort | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Reviews and ratings of one Trendyol product: average rating, 1–5 star counts,
+        Trendyol's AI summary and review tags, then each review (rating, comment,
+        seller, likes, date, photos), 50 per page; continue with metadata.next_page.
+        Cost: 1 credit per page of 50 reviews (1–3 pages per run). A default run costs
+        up to 1 credit.
+
+        Runs ``trendyol_reviews`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("trendyol_reviews", params, run_async=True)``.
+
+        Args:
+            product: Trendyol product id (e.g. "990828141") or a product URL
+                (…-p-990828141). Required.
+            sort: Review order: relevance (Trendyol's own), newest, recently_updated.
+                Defaults to relevance.
+            page: First page to read (50 reviews each). Pass the previous run's
+                metadata.next_page to continue. Defaults to 1. Range: 1–200.
+            pages: Number of pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "trendyol_reviews",
+            _drop_none(
+                {
+                    "product": product,
+                    "sort": sort,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def amazon_product_detail(
+        self,
+        *,
+        product: str,
+        country: AmazonProductDetailCountry | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """One Amazon product page in any of the 23 marketplaces: title, brand, price
+        and list price, stock, Prime and buy box, rating with its 1–5 star breakdown,
+        images, categories (browse nodes), technical details, bullet points and
+        description. Cost: 1 credit per product. A default run costs up to 1 credit.
+
+        Runs ``amazon_product_detail`` and waits for the result. Parameters left as None
+        are not sent, so the API's defaults apply. For a background run use
+        ``client.run("amazon_product_detail", params, run_async=True)``.
+
+        Args:
+            product: Amazon ASIN (e.g. "B0BR3M8XHK") or an Amazon product URL (its
+                marketplace is used unless country is given). Required.
+            country: Amazon marketplace, ISO-2 (tr, us, gb, de, fr, it, es, ca, jp, in,
+                ie, za, br, au, mx, nl, be, pl, se, ae, sa, sg, eg). Defaults to the
+                URL's marketplace, else tr.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "amazon_product_detail",
+            _drop_none(
+                {
+                    "product": product,
+                    "country": country,
                 }
             ),
             timeout=timeout,
@@ -835,7 +1166,7 @@ class ScriptMethods:
         ``client.run("inditex_products", params, run_async=True)``.
 
         Args:
-            brand: Inditex brand. One of: "bershka", "pullandbear", "stradivarius",
+            brand: Brand. One of: "bershka", "pullandbear", "stradivarius",
                 "massimodutti", "oysho", "lefties". Required.
             country: ISO-2 country code or country name (e.g. "tr", "de", "gb"). An
                 unsupported country returns the list of countries for that brand.
@@ -865,6 +1196,168 @@ class ScriptMethods:
                     "new_arrivals": new_arrivals,
                     "page": page,
                     "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def migros_products(
+        self,
+        *,
+        brand: MigrosProductsBrand | None = None,
+        query: str | None = None,
+        category: str | None = None,
+        sort: MigrosProductsSort | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Migros Sanal Market, Macrocenter, Tazedirekt, Mion and Petimo (Turkey).
+        Without query or category: the category tree. With query and/or category:
+        products with price, regular price, discount, campaign badges, brand, breadcrumb
+        and stock, 30 per page; continue with metadata.next_page. Cost: 1 credit per
+        request: the category list is 1; products are 1 per page of 30 (1–3). A default
+        run costs up to 1 credit.
+
+        Runs ``migros_products`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("migros_products", params, run_async=True)``.
+
+        Args:
+            brand: Which store to read. Defaults to "migros" (Migros Sanal Market). One
+                of: "migros", "macrocenter", "tazedirekt", "mion", "petimo".
+            query: Search text (e.g. "süt"). Combine with category to search inside a
+                category.
+            category: Category id from the category list, or a category page URL (e.g.
+                "https://www.migros.com.tr/sut-c-6c"). Leave query and category empty to
+                get the category list.
+            sort: Product order. Defaults to relevance. One of: "relevance",
+                "best_seller", "price_asc", "price_desc", "discount_percentage",
+                "discount_amount".
+            page: First page to read (30 products each). Pass the previous run's
+                metadata.next_page to continue. Defaults to 1. Range: 1–200.
+            pages: Number of pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "migros_products",
+            _drop_none(
+                {
+                    "brand": brand,
+                    "query": query,
+                    "category": category,
+                    "sort": sort,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def car_prices(
+        self,
+        *,
+        brand: str,
+        country: str,
+        api: CarPricesApi | None = None,
+        model: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """New-car prices from each car brand's own website, per country: every model
+        and version (trim, engine, gearbox, power) with list and campaign price, the
+        model list with starting prices, current campaigns and official price list PDFs.
+        Cost: 1 credit per request the run sends; most runs send 1–10, a run never sends
+        more than 30. A default run costs up to 30 credits.
+
+        Runs ``car_prices`` and waits for the result. Parameters left as None are not
+        sent, so the API's defaults apply. For a background run use
+        ``client.run("car_prices", params, run_async=True)``.
+
+        Args:
+            brand: Car brand, e.g. "ford", "toyota", "volkswagen". An unsupported brand
+                returns the list of brands. Required.
+            country: ISO-2 country code or country name (e.g. "tr", "at", "pl"). An
+                unsupported country returns the brand's countries. Required.
+            api: What to read. Defaults to price-list. One of: "price-list",
+                "model-list", "campaigns", "model-detail", "price-list-pdf".
+            model: Only this model (name or code as the brand's site uses it, e.g.
+                "Puma").
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "car_prices",
+            _drop_none(
+                {
+                    "brand": brand,
+                    "country": country,
+                    "api": api,
+                    "model": model,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def ev_stations(
+        self,
+        *,
+        operator: str,
+        country: str | None = None,
+        api: EvStationsApi | None = None,
+        city: str | None = None,
+        station: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """EV charging stations from each charging operator's own public map, per
+        country: location, address, connectors and power, live availability where the
+        operator publishes it, and charging tariffs. Cost: 1 credit per request the run
+        sends; most runs send 1–5, a run never sends more than 30. A default run costs
+        up to 30 credits.
+
+        Runs ``ev_stations`` and waits for the result. Parameters left as None are not
+        sent, so the API's defaults apply. For a background run use
+        ``client.run("ev_stations", params, run_async=True)``.
+
+        Args:
+            operator: Charging operator, e.g. "enyakit", "astor", "powerdot". An
+                unsupported operator returns the list of operators. Required.
+            country: ISO-2 country code or country name. Optional when the operator
+                works in one country.
+            api: What to read. Defaults to station-list. One of: "station-list",
+                "station-availability", "station-detail", "charging-tariffs".
+            city: Only stations in this city (where the operator's data has cities).
+            station: Station id, for station-detail.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "ev_stations",
+            _drop_none(
+                {
+                    "operator": operator,
+                    "country": country,
+                    "api": api,
+                    "city": city,
+                    "station": station,
                 }
             ),
             timeout=timeout,
@@ -1098,6 +1591,7 @@ class AsyncScriptMethods:
         *,
         query: str,
         country: AmazonSearchCountry | None = None,
+        category: str | None = None,
         pages: int | None = None,
         include_offers: bool | None = None,
         timeout: float | None = None,
@@ -1118,6 +1612,9 @@ class AsyncScriptMethods:
             country: Amazon marketplace, ISO-2: tr (amazon.com.tr), us (amazon.com), gb
                 (amazon.co.uk), de, fr, it, es, ca, jp, in, ie, za, br, au, mx, nl, be,
                 pl, se, ae, sa, sg, eg. Defaults to tr.
+            category: Limit the search to an Amazon category: a browse node id (e.g.
+                "340843031") or an Amazon category URL with node=… or rh=n:…. Combine
+                with query to list a category's products.
             pages: Number of search result pages to fetch (1–3), 1 credit each. Defaults
                 to 1.
             include_offers: Fetch All Offers (AOD) for the first 8 products and split
@@ -1136,8 +1633,100 @@ class AsyncScriptMethods:
                 {
                     "query": query,
                     "country": country,
+                    "category": category,
                     "pages": pages,
                     "include_offers": include_offers,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def trendyol_reviews(
+        self,
+        *,
+        product: str,
+        sort: TrendyolReviewsSort | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Reviews and ratings of one Trendyol product: average rating, 1–5 star counts,
+        Trendyol's AI summary and review tags, then each review (rating, comment,
+        seller, likes, date, photos), 50 per page; continue with metadata.next_page.
+        Cost: 1 credit per page of 50 reviews (1–3 pages per run). A default run costs
+        up to 1 credit.
+
+        Runs ``trendyol_reviews`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("trendyol_reviews", params, run_async=True)``.
+
+        Args:
+            product: Trendyol product id (e.g. "990828141") or a product URL
+                (…-p-990828141). Required.
+            sort: Review order: relevance (Trendyol's own), newest, recently_updated.
+                Defaults to relevance.
+            page: First page to read (50 reviews each). Pass the previous run's
+                metadata.next_page to continue. Defaults to 1. Range: 1–200.
+            pages: Number of pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "trendyol_reviews",
+            _drop_none(
+                {
+                    "product": product,
+                    "sort": sort,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def amazon_product_detail(
+        self,
+        *,
+        product: str,
+        country: AmazonProductDetailCountry | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """One Amazon product page in any of the 23 marketplaces: title, brand, price
+        and list price, stock, Prime and buy box, rating with its 1–5 star breakdown,
+        images, categories (browse nodes), technical details, bullet points and
+        description. Cost: 1 credit per product. A default run costs up to 1 credit.
+
+        Runs ``amazon_product_detail`` and waits for the result. Parameters left as None
+        are not sent, so the API's defaults apply. For a background run use
+        ``client.run("amazon_product_detail", params, run_async=True)``.
+
+        Args:
+            product: Amazon ASIN (e.g. "B0BR3M8XHK") or an Amazon product URL (its
+                marketplace is used unless country is given). Required.
+            country: Amazon marketplace, ISO-2 (tr, us, gb, de, fr, it, es, ca, jp, in,
+                ie, za, br, au, mx, nl, be, pl, se, ae, sa, sg, eg). Defaults to the
+                URL's marketplace, else tr.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "amazon_product_detail",
+            _drop_none(
+                {
+                    "product": product,
+                    "country": country,
                 }
             ),
             timeout=timeout,
@@ -1350,7 +1939,7 @@ class AsyncScriptMethods:
         ``client.run("inditex_products", params, run_async=True)``.
 
         Args:
-            brand: Inditex brand. One of: "bershka", "pullandbear", "stradivarius",
+            brand: Brand. One of: "bershka", "pullandbear", "stradivarius",
                 "massimodutti", "oysho", "lefties". Required.
             country: ISO-2 country code or country name (e.g. "tr", "de", "gb"). An
                 unsupported country returns the list of countries for that brand.
@@ -1380,6 +1969,168 @@ class AsyncScriptMethods:
                     "new_arrivals": new_arrivals,
                     "page": page,
                     "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def migros_products(
+        self,
+        *,
+        brand: MigrosProductsBrand | None = None,
+        query: str | None = None,
+        category: str | None = None,
+        sort: MigrosProductsSort | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Migros Sanal Market, Macrocenter, Tazedirekt, Mion and Petimo (Turkey).
+        Without query or category: the category tree. With query and/or category:
+        products with price, regular price, discount, campaign badges, brand, breadcrumb
+        and stock, 30 per page; continue with metadata.next_page. Cost: 1 credit per
+        request: the category list is 1; products are 1 per page of 30 (1–3). A default
+        run costs up to 1 credit.
+
+        Runs ``migros_products`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("migros_products", params, run_async=True)``.
+
+        Args:
+            brand: Which store to read. Defaults to "migros" (Migros Sanal Market). One
+                of: "migros", "macrocenter", "tazedirekt", "mion", "petimo".
+            query: Search text (e.g. "süt"). Combine with category to search inside a
+                category.
+            category: Category id from the category list, or a category page URL (e.g.
+                "https://www.migros.com.tr/sut-c-6c"). Leave query and category empty to
+                get the category list.
+            sort: Product order. Defaults to relevance. One of: "relevance",
+                "best_seller", "price_asc", "price_desc", "discount_percentage",
+                "discount_amount".
+            page: First page to read (30 products each). Pass the previous run's
+                metadata.next_page to continue. Defaults to 1. Range: 1–200.
+            pages: Number of pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "migros_products",
+            _drop_none(
+                {
+                    "brand": brand,
+                    "query": query,
+                    "category": category,
+                    "sort": sort,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def car_prices(
+        self,
+        *,
+        brand: str,
+        country: str,
+        api: CarPricesApi | None = None,
+        model: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """New-car prices from each car brand's own website, per country: every model
+        and version (trim, engine, gearbox, power) with list and campaign price, the
+        model list with starting prices, current campaigns and official price list PDFs.
+        Cost: 1 credit per request the run sends; most runs send 1–10, a run never sends
+        more than 30. A default run costs up to 30 credits.
+
+        Runs ``car_prices`` and waits for the result. Parameters left as None are not
+        sent, so the API's defaults apply. For a background run use
+        ``client.run("car_prices", params, run_async=True)``.
+
+        Args:
+            brand: Car brand, e.g. "ford", "toyota", "volkswagen". An unsupported brand
+                returns the list of brands. Required.
+            country: ISO-2 country code or country name (e.g. "tr", "at", "pl"). An
+                unsupported country returns the brand's countries. Required.
+            api: What to read. Defaults to price-list. One of: "price-list",
+                "model-list", "campaigns", "model-detail", "price-list-pdf".
+            model: Only this model (name or code as the brand's site uses it, e.g.
+                "Puma").
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "car_prices",
+            _drop_none(
+                {
+                    "brand": brand,
+                    "country": country,
+                    "api": api,
+                    "model": model,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def ev_stations(
+        self,
+        *,
+        operator: str,
+        country: str | None = None,
+        api: EvStationsApi | None = None,
+        city: str | None = None,
+        station: str | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """EV charging stations from each charging operator's own public map, per
+        country: location, address, connectors and power, live availability where the
+        operator publishes it, and charging tariffs. Cost: 1 credit per request the run
+        sends; most runs send 1–5, a run never sends more than 30. A default run costs
+        up to 30 credits.
+
+        Runs ``ev_stations`` and waits for the result. Parameters left as None are not
+        sent, so the API's defaults apply. For a background run use
+        ``client.run("ev_stations", params, run_async=True)``.
+
+        Args:
+            operator: Charging operator, e.g. "enyakit", "astor", "powerdot". An
+                unsupported operator returns the list of operators. Required.
+            country: ISO-2 country code or country name. Optional when the operator
+                works in one country.
+            api: What to read. Defaults to station-list. One of: "station-list",
+                "station-availability", "station-detail", "charging-tariffs".
+            city: Only stations in this city (where the operator's data has cities).
+            station: Station id, for station-detail.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "ev_stations",
+            _drop_none(
+                {
+                    "operator": operator,
+                    "country": country,
+                    "api": api,
+                    "city": city,
+                    "station": station,
                 }
             ),
             timeout=timeout,

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 (2026-12-11)
+
+- Typed methods for five new scripts, generated from `openapi.json`: `trendyol_reviews`, `amazon_product_detail`, `migros_products`, `car_prices`, `ev_stations`. Their docs include each script's credit cost.
+- `amazon_search` takes the new `category` parameter (an Amazon browse node id or category URL).
+
 All notable changes to the `datafor` Python package are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## 0.1.0 - 2026-12-07
