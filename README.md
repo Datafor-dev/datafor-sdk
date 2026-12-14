@@ -48,7 +48,7 @@ npx datafor-sdk run google_serp --query "running shoes" --country de --language 
 | If you are… | Scrapers | Method (TypeScript · Python) |
 |---|---|---|
 | An SEO analyst | Google SERP, keyword suggestions | `googleSerp` · `google_serp`, `googleKeywordSuggestor` · `google_keyword_suggestor` |
-| A digital marketer | Any page as Markdown | `urlScraper` · `url_scraper` |
+| A digital marketer or analyst | Any page as JSON with the fields you name, or as Markdown | `urlScraper` · `url_scraper` |
 | A marketplace seller | Trendyol sellers and stores, Amazon in 23 marketplaces | `trendyolProductDetail` · `trendyol_product_detail`, `amazonSearch` · `amazon_search` |
 | A Google Ads advertiser | Keyword Planner without an Ads account | `googleAdsKeywordPlanner` · `google_ads_keyword_planner` |
 | Tracking competitors' products | Shopify stores, Inditex brands, Trendyol stores | `shopifyProducts` · `shopify_products`, `inditexProducts` · `inditex_products` |

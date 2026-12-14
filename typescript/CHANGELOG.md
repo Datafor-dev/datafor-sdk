@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 (2026-12-14)
+
+- `amazonSearch` and `amazonProductDetail` default to amazon.com when you leave out `country` (they used amazon.com.tr). Pass `country: "tr"` to keep using Amazon Turkey; a product link still picks its own marketplace.
+- `urlScraper` takes `extract_fields`, `extract_schema` and `extract_prompt`: the result's `json` field then holds only the data you ask for (+4 credits per 60,000 characters of page text). New `structured_data` and `json` formats, and `only_main_content` (default `true`).
+- Script parameters of type `object` are typed as `Record<string, unknown>`.
+
 ## 0.2.0 (2026-12-11)
 
 - Typed methods for five new scripts, generated from `openapi.json`: `trendyolReviews`, `amazonProductDetail`, `migrosProducts`, `carPrices`, `evStations`. Their docs include each script's credit cost.

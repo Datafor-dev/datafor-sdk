@@ -65,7 +65,37 @@ const page = await client.urlScraper({
 console.log(page.result);
 ```
 
-`url_scraper` returns Markdown, raw or cleaned HTML, links, images and screenshots. It costs 1 credit per request: the page, plus 1 for a screenshot. With `residential: true` every request is 10 credits.
+`url_scraper` returns Markdown (menus and footers left out; `only_main_content: false` for the whole page), raw or cleaned HTML, links, images, the page's own structured data (`structured_data`) and screenshots. It costs 1 credit per request: the page, plus 1 for a screenshot. With `residential: true` every request is 10 credits.
+
+### Any page to JSON: only the fields you need
+
+```ts
+// Every product on a category page, as JSON. 1 credit for the page plus 4 per
+// 60,000 characters of page text, so most pages cost 5 credits.
+const run = await client.urlScraper({
+  url: 'https://shop.example.com/headphones',
+  extract_fields: 'name,price,in_stock,url',
+});
+const { json, json_unverified } = run.result as {
+  json: { items: Array<Record<string, string | null>> };
+  json_unverified?: string[];
+};
+
+// A JSON Schema for nested data or fixed types; the answer always matches it.
+const product = await client.urlScraper({
+  url: 'https://shop.example.com/p/bathys',
+  extract_schema: {
+    type: 'object',
+    properties: {
+      name: { type: 'string' },
+      price: { type: 'string' },
+      in_stock: { type: 'boolean' },
+    },
+  },
+});
+```
+
+Use `extract_prompt` to describe the data in plain language. Text values that are not found on the page are listed in `json_unverified`.
 
 ### Marketplace seller: prices and sellers on Trendyol and Amazon
 

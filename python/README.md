@@ -63,6 +63,39 @@ page = client.url_scraper(url="https://example.com/pricing", formats="markdown,l
 print(page["result"])
 ```
 
+### Any page to JSON: only the fields you need
+
+```python
+# Every product on a category page, as JSON. 1 credit for the page plus 4 per
+# 60,000 characters of page text, so most pages cost 5 credits.
+run = client.url_scraper(
+    url="https://shop.example.com/headphones",
+    extract_fields="name,price,in_stock,url",
+)
+for item in run["result"]["json"]["items"]:
+    print(item["name"], item["price"])
+
+# A JSON Schema for nested data or fixed types; the answer always matches it.
+run = client.url_scraper(
+    url="https://shop.example.com/p/bathys",
+    extract_schema={
+        "type": "object",
+        "properties": {
+            "name": {"type": "string"},
+            "price": {"type": "string"},
+            "in_stock": {"type": "boolean"},
+            "specs": {"type": "array", "items": {"type": "object", "properties": {"name": {"type": "string"}, "value": {"type": "string"}}}},
+        },
+    },
+)
+print(run["result"]["json"], run["result"].get("json_unverified", []))
+```
+
+- **Plain language:** `extract_prompt="every product in the Headphones section with its price"`.
+- **Checked against the page:** values not found on the page are listed in `json_unverified`.
+- **No AI, no extra cost:** `formats="structured_data"` returns the JSON-LD, microdata and meta tags the page publishes.
+- **Whole page:** Markdown leaves out menus and footers by default; pass `only_main_content=False` for everything.
+
 - **Another country's view:** `use_proxy=True` with `country="us"` shows the page as it looks from there.
 - **Screenshots:** `formats="screenshot"` adds 1 credit and needs `use_proxy=True`.
 - **Residential network:** `residential=True` makes every request 10 credits.

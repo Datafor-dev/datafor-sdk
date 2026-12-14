@@ -6,7 +6,7 @@
 
 """Typed parameters and one method per datafor.dev script. Generated from openapi.json."""
 
-from typing import Literal, NotRequired, TypeAlias, TypedDict
+from typing import Any, Literal, NotRequired, TypeAlias, TypedDict
 
 from ._types import RunResult
 
@@ -296,20 +296,19 @@ class GoogleAdsKeywordPlannerParams(TypedDict):
 class AmazonSearchParams(TypedDict):
     """Parameters of ``amazon_search``, for ``client.run("amazon_search", params)``.
 
-    Amazon search in 23 marketplaces (amazon.com.tr by default; country picks
-    amazon.com, .de, .co.uk, .ae…) by any term — product cards plus optional Amazon vs
-    third-party seller offers, in the marketplace currency. Cost: 1 credit per results
-    page (1–3), plus 1 per product whose seller offers are read (up to 8). A default run
-    costs up to 9 credits.
+    Amazon search in 23 marketplaces (amazon.com by default; country picks .co.uk, .de,
+    .co.jp, .ae…) by any term — product cards plus optional Amazon vs third-party seller
+    offers, in the marketplace currency. Cost: 1 credit per results page (1–3), plus 1
+    per product whose seller offers are read (up to 8). A default run costs up to 9
+    credits.
     """
 
     query: str
     """Search term (e.g. "royal canin" or a barcode). Required."""
 
     country: NotRequired[AmazonSearchCountry]
-    """Amazon marketplace, ISO-2: tr (amazon.com.tr), us (amazon.com), gb
-    (amazon.co.uk), de, fr, it, es, ca, jp, in, ie, za, br, au, mx, nl, be, pl, se, ae,
-    sa, sg, eg. Defaults to tr.
+    """Amazon marketplace, ISO-2: us (amazon.com), gb (amazon.co.uk), de, fr, it, es,
+    ca, jp, in, ie, za, br, au, mx, nl, be, pl, se, ae, sa, sg, eg, tr. Defaults to us.
     """
 
     category: NotRequired[str]
@@ -372,8 +371,8 @@ class AmazonProductDetailParams(TypedDict):
     """
 
     country: NotRequired[AmazonProductDetailCountry]
-    """Amazon marketplace, ISO-2 (tr, us, gb, de, fr, it, es, ca, jp, in, ie, za, br,
-    au, mx, nl, be, pl, se, ae, sa, sg, eg). Defaults to the URL's marketplace, else tr.
+    """Amazon marketplace, ISO-2 (us, gb, de, fr, it, es, ca, jp, in, ie, za, br, au,
+    mx, nl, be, pl, se, ae, sa, sg, eg, tr). Defaults to the URL's marketplace, else us.
     """
 
 
@@ -612,10 +611,13 @@ class UrlScraperParams(TypedDict):
     """Parameters of ``url_scraper``, for ``client.run("url_scraper", params)``.
 
     Scrape any URL — Markdown, raw or cleaned HTML, links, every image the page
-    references (grouped by where it was found), and screenshots. Blocked requests are
-    retried automatically. Cost: 1 credit per request: the page, plus 1 for a
-    screenshot. With residential=true every request is 10 credits. A default run costs
-    up to 1 credit.
+    references (grouped by where it was found), the page's own structured data (JSON-LD,
+    microdata, meta tags), exactly the fields you ask for as JSON, and screenshots.
+    Blocked requests are retried automatically. Cost: 1 credit per request: the page,
+    plus 1 for a screenshot. With residential=true every request is 10 credits. JSON
+    extraction (extract_schema, extract_fields or extract_prompt) adds 4 credits per
+    60,000 characters of page text, so most pages cost 5 credits in all. A default run
+    costs up to 1 credit.
     """
 
     url: str
@@ -623,10 +625,42 @@ class UrlScraperParams(TypedDict):
 
     formats: NotRequired[str]
     """Comma-separated output formats: markdown, raw_html, cleaned_html, links, images,
-    screenshot, full_page_screenshot. Defaults to "markdown". images returns { src, alt,
+    structured_data, json, screenshot, full_page_screenshot. Defaults to "markdown", or
+    to "json" alone when an extract_* parameter is given. images returns { src, alt,
     source, context } where source is img, meta, structured_data, css_background,
-    data_attribute, link, icon, media or script. screenshot/full_page_screenshot require
-    use_proxy=true.
+    data_attribute, link, icon, media or script. structured_data returns the page's own
+    machine-readable data with no AI: { json_ld, microdata, meta } (shops publish
+    products, prices and stock there). json returns the data described by
+    extract_schema, extract_fields or extract_prompt. screenshot/full_page_screenshot
+    require use_proxy=true.
+    """
+
+    extract_schema: NotRequired[dict[str, Any]]
+    """JSON Schema of the data to extract into "json"; the answer always matches it.
+    Give each field a description, and use an array for lists (e.g. { "type": "object",
+    "properties": { "products": { "type": "array", "items": { "type": "object",
+    "properties": { "name": { "type": "string" }, "price": { "type": "string" } } } } }
+    }). Fields not on the page come back null. Adds 4 credits per 60,000 characters of
+    page text.
+    """
+
+    extract_fields: NotRequired[str]
+    """Shortcut for extract_schema: comma-separated field names, e.g.
+    "name,price,stock,url". Returns { "items": [ { field: text or null } ] }, one item
+    per thing on the page. Adds 4 credits per 60,000 characters of page text.
+    """
+
+    extract_prompt: NotRequired[str]
+    """What to extract, in plain language (e.g. "every product with its name, price and
+    whether it is in stock"). With extract_schema or extract_fields it guides them;
+    alone, the shape of "json" is chosen for you. Adds 4 credits per 60,000 characters
+    of page text.
+    """
+
+    only_main_content: NotRequired[bool]
+    """Keep only the page's own content in markdown and cleaned_html: drops site headers
+    and footers, navigation menus, sidebars, cookie banners and pop-ups. Defaults to
+    true; set false for the whole page.
     """
 
     use_proxy: NotRequired[bool]
@@ -824,9 +858,9 @@ class ScriptMethods:
         timeout: float | None = None,
         max_retries: int | None = None,
     ) -> RunResult:
-        """Amazon search in 23 marketplaces (amazon.com.tr by default; country picks
-        amazon.com, .de, .co.uk, .ae…) by any term — product cards plus optional Amazon
-        vs third-party seller offers, in the marketplace currency. Cost: 1 credit per
+        """Amazon search in 23 marketplaces (amazon.com by default; country picks
+        .co.uk, .de, .co.jp, .ae…) by any term — product cards plus optional Amazon vs
+        third-party seller offers, in the marketplace currency. Cost: 1 credit per
         results page (1–3), plus 1 per product whose seller offers are read (up to 8). A
         default run costs up to 9 credits.
 
@@ -836,9 +870,9 @@ class ScriptMethods:
 
         Args:
             query: Search term (e.g. "royal canin" or a barcode). Required.
-            country: Amazon marketplace, ISO-2: tr (amazon.com.tr), us (amazon.com), gb
-                (amazon.co.uk), de, fr, it, es, ca, jp, in, ie, za, br, au, mx, nl, be,
-                pl, se, ae, sa, sg, eg. Defaults to tr.
+            country: Amazon marketplace, ISO-2: us (amazon.com), gb (amazon.co.uk), de,
+                fr, it, es, ca, jp, in, ie, za, br, au, mx, nl, be, pl, se, ae, sa, sg,
+                eg, tr. Defaults to us.
             category: Limit the search to an Amazon category: a browse node id (e.g.
                 "340843031") or an Amazon category URL with node=… or rh=n:…. Combine
                 with query to list a category's products.
@@ -938,9 +972,9 @@ class ScriptMethods:
         Args:
             product: Amazon ASIN (e.g. "B0BR3M8XHK") or an Amazon product URL (its
                 marketplace is used unless country is given). Required.
-            country: Amazon marketplace, ISO-2 (tr, us, gb, de, fr, it, es, ca, jp, in,
-                ie, za, br, au, mx, nl, be, pl, se, ae, sa, sg, eg). Defaults to the
-                URL's marketplace, else tr.
+            country: Amazon marketplace, ISO-2 (us, gb, de, fr, it, es, ca, jp, in, ie,
+                za, br, au, mx, nl, be, pl, se, ae, sa, sg, eg, tr). Defaults to the
+                URL's marketplace, else us.
             timeout: Seconds to wait for the response. Defaults to the client's timeout.
             max_retries: Retries for this call. Defaults to the client's max_retries.
 
@@ -1369,6 +1403,10 @@ class ScriptMethods:
         *,
         url: str,
         formats: str | None = None,
+        extract_schema: dict[str, Any] | None = None,
+        extract_fields: str | None = None,
+        extract_prompt: str | None = None,
+        only_main_content: bool | None = None,
         use_proxy: bool | None = None,
         country: str | None = None,
         region: UrlScraperRegion | None = None,
@@ -1378,10 +1416,13 @@ class ScriptMethods:
         max_retries: int | None = None,
     ) -> RunResult:
         """Scrape any URL — Markdown, raw or cleaned HTML, links, every image the page
-        references (grouped by where it was found), and screenshots. Blocked requests
-        are retried automatically. Cost: 1 credit per request: the page, plus 1 for a
-        screenshot. With residential=true every request is 10 credits. A default run
-        costs up to 1 credit.
+        references (grouped by where it was found), the page's own structured data
+        (JSON-LD, microdata, meta tags), exactly the fields you ask for as JSON, and
+        screenshots. Blocked requests are retried automatically. Cost: 1 credit per
+        request: the page, plus 1 for a screenshot. With residential=true every request
+        is 10 credits. JSON extraction (extract_schema, extract_fields or
+        extract_prompt) adds 4 credits per 60,000 characters of page text, so most pages
+        cost 5 credits in all. A default run costs up to 1 credit.
 
         Runs ``url_scraper`` and waits for the result. Parameters left as None are not
         sent, so the API's defaults apply. For a background run use
@@ -1390,10 +1431,33 @@ class ScriptMethods:
         Args:
             url: Absolute URL to scrape (e.g. https://example.com/page). Required.
             formats: Comma-separated output formats: markdown, raw_html, cleaned_html,
-                links, images, screenshot, full_page_screenshot. Defaults to "markdown".
-                images returns { src, alt, source, context } where source is img, meta,
-                structured_data, css_background, data_attribute, link, icon, media or
-                script. screenshot/full_page_screenshot require use_proxy=true.
+                links, images, structured_data, json, screenshot, full_page_screenshot.
+                Defaults to "markdown", or to "json" alone when an extract_* parameter
+                is given. images returns { src, alt, source, context } where source is
+                img, meta, structured_data, css_background, data_attribute, link, icon,
+                media or script. structured_data returns the page's own machine-readable
+                data with no AI: { json_ld, microdata, meta } (shops publish products,
+                prices and stock there). json returns the data described by
+                extract_schema, extract_fields or extract_prompt.
+                screenshot/full_page_screenshot require use_proxy=true.
+            extract_schema: JSON Schema of the data to extract into "json"; the answer
+                always matches it. Give each field a description, and use an array for
+                lists (e.g. { "type": "object", "properties": { "products": { "type":
+                "array", "items": { "type": "object", "properties": { "name": { "type":
+                "string" }, "price": { "type": "string" } } } } } }). Fields not on the
+                page come back null. Adds 4 credits per 60,000 characters of page text.
+            extract_fields: Shortcut for extract_schema: comma-separated field names,
+                e.g. "name,price,stock,url". Returns { "items": [ { field: text or null
+                } ] }, one item per thing on the page. Adds 4 credits per 60,000
+                characters of page text.
+            extract_prompt: What to extract, in plain language (e.g. "every product with
+                its name, price and whether it is in stock"). With extract_schema or
+                extract_fields it guides them; alone, the shape of "json" is chosen for
+                you. Adds 4 credits per 60,000 characters of page text.
+            only_main_content: Keep only the page's own content in markdown and
+                cleaned_html: drops site headers and footers, navigation menus,
+                sidebars, cookie banners and pop-ups. Defaults to true; set false for
+                the whole page.
             use_proxy: Turn on network options: country/region/residential targeting and
                 screenshots. Defaults to false; blocked requests are retried
                 automatically either way.
@@ -1419,6 +1483,10 @@ class ScriptMethods:
                 {
                     "url": url,
                     "formats": formats,
+                    "extract_schema": extract_schema,
+                    "extract_fields": extract_fields,
+                    "extract_prompt": extract_prompt,
+                    "only_main_content": only_main_content,
                     "use_proxy": use_proxy,
                     "country": country,
                     "region": region,
@@ -1597,9 +1665,9 @@ class AsyncScriptMethods:
         timeout: float | None = None,
         max_retries: int | None = None,
     ) -> RunResult:
-        """Amazon search in 23 marketplaces (amazon.com.tr by default; country picks
-        amazon.com, .de, .co.uk, .ae…) by any term — product cards plus optional Amazon
-        vs third-party seller offers, in the marketplace currency. Cost: 1 credit per
+        """Amazon search in 23 marketplaces (amazon.com by default; country picks
+        .co.uk, .de, .co.jp, .ae…) by any term — product cards plus optional Amazon vs
+        third-party seller offers, in the marketplace currency. Cost: 1 credit per
         results page (1–3), plus 1 per product whose seller offers are read (up to 8). A
         default run costs up to 9 credits.
 
@@ -1609,9 +1677,9 @@ class AsyncScriptMethods:
 
         Args:
             query: Search term (e.g. "royal canin" or a barcode). Required.
-            country: Amazon marketplace, ISO-2: tr (amazon.com.tr), us (amazon.com), gb
-                (amazon.co.uk), de, fr, it, es, ca, jp, in, ie, za, br, au, mx, nl, be,
-                pl, se, ae, sa, sg, eg. Defaults to tr.
+            country: Amazon marketplace, ISO-2: us (amazon.com), gb (amazon.co.uk), de,
+                fr, it, es, ca, jp, in, ie, za, br, au, mx, nl, be, pl, se, ae, sa, sg,
+                eg, tr. Defaults to us.
             category: Limit the search to an Amazon category: a browse node id (e.g.
                 "340843031") or an Amazon category URL with node=… or rh=n:…. Combine
                 with query to list a category's products.
@@ -1711,9 +1779,9 @@ class AsyncScriptMethods:
         Args:
             product: Amazon ASIN (e.g. "B0BR3M8XHK") or an Amazon product URL (its
                 marketplace is used unless country is given). Required.
-            country: Amazon marketplace, ISO-2 (tr, us, gb, de, fr, it, es, ca, jp, in,
-                ie, za, br, au, mx, nl, be, pl, se, ae, sa, sg, eg). Defaults to the
-                URL's marketplace, else tr.
+            country: Amazon marketplace, ISO-2 (us, gb, de, fr, it, es, ca, jp, in, ie,
+                za, br, au, mx, nl, be, pl, se, ae, sa, sg, eg, tr). Defaults to the
+                URL's marketplace, else us.
             timeout: Seconds to wait for the response. Defaults to the client's timeout.
             max_retries: Retries for this call. Defaults to the client's max_retries.
 
@@ -2142,6 +2210,10 @@ class AsyncScriptMethods:
         *,
         url: str,
         formats: str | None = None,
+        extract_schema: dict[str, Any] | None = None,
+        extract_fields: str | None = None,
+        extract_prompt: str | None = None,
+        only_main_content: bool | None = None,
         use_proxy: bool | None = None,
         country: str | None = None,
         region: UrlScraperRegion | None = None,
@@ -2151,10 +2223,13 @@ class AsyncScriptMethods:
         max_retries: int | None = None,
     ) -> RunResult:
         """Scrape any URL — Markdown, raw or cleaned HTML, links, every image the page
-        references (grouped by where it was found), and screenshots. Blocked requests
-        are retried automatically. Cost: 1 credit per request: the page, plus 1 for a
-        screenshot. With residential=true every request is 10 credits. A default run
-        costs up to 1 credit.
+        references (grouped by where it was found), the page's own structured data
+        (JSON-LD, microdata, meta tags), exactly the fields you ask for as JSON, and
+        screenshots. Blocked requests are retried automatically. Cost: 1 credit per
+        request: the page, plus 1 for a screenshot. With residential=true every request
+        is 10 credits. JSON extraction (extract_schema, extract_fields or
+        extract_prompt) adds 4 credits per 60,000 characters of page text, so most pages
+        cost 5 credits in all. A default run costs up to 1 credit.
 
         Runs ``url_scraper`` and waits for the result. Parameters left as None are not
         sent, so the API's defaults apply. For a background run use
@@ -2163,10 +2238,33 @@ class AsyncScriptMethods:
         Args:
             url: Absolute URL to scrape (e.g. https://example.com/page). Required.
             formats: Comma-separated output formats: markdown, raw_html, cleaned_html,
-                links, images, screenshot, full_page_screenshot. Defaults to "markdown".
-                images returns { src, alt, source, context } where source is img, meta,
-                structured_data, css_background, data_attribute, link, icon, media or
-                script. screenshot/full_page_screenshot require use_proxy=true.
+                links, images, structured_data, json, screenshot, full_page_screenshot.
+                Defaults to "markdown", or to "json" alone when an extract_* parameter
+                is given. images returns { src, alt, source, context } where source is
+                img, meta, structured_data, css_background, data_attribute, link, icon,
+                media or script. structured_data returns the page's own machine-readable
+                data with no AI: { json_ld, microdata, meta } (shops publish products,
+                prices and stock there). json returns the data described by
+                extract_schema, extract_fields or extract_prompt.
+                screenshot/full_page_screenshot require use_proxy=true.
+            extract_schema: JSON Schema of the data to extract into "json"; the answer
+                always matches it. Give each field a description, and use an array for
+                lists (e.g. { "type": "object", "properties": { "products": { "type":
+                "array", "items": { "type": "object", "properties": { "name": { "type":
+                "string" }, "price": { "type": "string" } } } } } }). Fields not on the
+                page come back null. Adds 4 credits per 60,000 characters of page text.
+            extract_fields: Shortcut for extract_schema: comma-separated field names,
+                e.g. "name,price,stock,url". Returns { "items": [ { field: text or null
+                } ] }, one item per thing on the page. Adds 4 credits per 60,000
+                characters of page text.
+            extract_prompt: What to extract, in plain language (e.g. "every product with
+                its name, price and whether it is in stock"). With extract_schema or
+                extract_fields it guides them; alone, the shape of "json" is chosen for
+                you. Adds 4 credits per 60,000 characters of page text.
+            only_main_content: Keep only the page's own content in markdown and
+                cleaned_html: drops site headers and footers, navigation menus,
+                sidebars, cookie banners and pop-ups. Defaults to true; set false for
+                the whole page.
             use_proxy: Turn on network options: country/region/residential targeting and
                 screenshots. Defaults to false; blocked requests are retried
                 automatically either way.
@@ -2192,6 +2290,10 @@ class AsyncScriptMethods:
                 {
                     "url": url,
                     "formats": formats,
+                    "extract_schema": extract_schema,
+                    "extract_fields": extract_fields,
+                    "extract_prompt": extract_prompt,
+                    "only_main_content": only_main_content,
                     "use_proxy": use_proxy,
                     "country": country,
                     "region": region,

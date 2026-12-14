@@ -103,15 +103,15 @@ export interface GoogleAdsKeywordPlannerParams {
 /**
  * Parameters for the `amazon_search` script.
  *
- * Amazon search in 23 marketplaces (amazon.com.tr by default; country picks amazon.com, .de, .co.uk, .ae…) by any term — product cards plus optional Amazon vs third-party seller offers, in the marketplace currency.
+ * Amazon search in 23 marketplaces (amazon.com by default; country picks .co.uk, .de, .co.jp, .ae…) by any term — product cards plus optional Amazon vs third-party seller offers, in the marketplace currency.
  */
 export interface AmazonSearchParams {
   /** Search term (e.g. "royal canin" or a barcode). */
   query: string;
   /**
-   * Amazon marketplace, ISO-2: tr (amazon.com.tr), us (amazon.com), gb (amazon.co.uk), de, fr, it, es, ca, jp, in, ie, za, br, au, mx, nl, be, pl, se, ae, sa, sg, eg. Defaults to tr.
+   * Amazon marketplace, ISO-2: us (amazon.com), gb (amazon.co.uk), de, fr, it, es, ca, jp, in, ie, za, br, au, mx, nl, be, pl, se, ae, sa, sg, eg, tr. Defaults to us.
    *
-   * @defaultValue 'tr'
+   * @defaultValue 'us'
    */
   country?: 'us' | 'gb' | 'de' | 'fr' | 'it' | 'es' | 'ca' | 'jp' | 'in' | 'ie' | 'za' | 'tr' | 'br' | 'au' | 'mx' | 'nl' | 'be' | 'pl' | 'se' | 'ae' | 'sa' | 'sg' | 'eg';
   /**
@@ -175,7 +175,7 @@ export interface AmazonProductDetailParams {
   /** Amazon ASIN (e.g. "B0BR3M8XHK") or an Amazon product URL (its marketplace is used unless country is given). */
   product: string;
   /**
-   * Amazon marketplace, ISO-2 (tr, us, gb, de, fr, it, es, ca, jp, in, ie, za, br, au, mx, nl, be, pl, se, ae, sa, sg, eg). Defaults to the URL's marketplace, else tr.
+   * Amazon marketplace, ISO-2 (us, gb, de, fr, it, es, ca, jp, in, ie, za, br, au, mx, nl, be, pl, se, ae, sa, sg, eg, tr). Defaults to the URL's marketplace, else us.
    */
   country?: 'us' | 'gb' | 'de' | 'fr' | 'it' | 'es' | 'ca' | 'jp' | 'in' | 'ie' | 'za' | 'tr' | 'br' | 'au' | 'mx' | 'nl' | 'be' | 'pl' | 'se' | 'ae' | 'sa' | 'sg' | 'eg';
 }
@@ -409,7 +409,7 @@ export interface EvStationsParams {
 /**
  * Parameters for the `url_scraper` script.
  *
- * Scrape any URL — Markdown, raw or cleaned HTML, links, every image the page references (grouped by where it was found), and screenshots. Blocked requests are retried automatically.
+ * Scrape any URL — Markdown, raw or cleaned HTML, links, every image the page references (grouped by where it was found), the page's own structured data (JSON-LD, microdata, meta tags), exactly the fields you ask for as JSON, and screenshots. Blocked requests are retried automatically.
  */
 export interface UrlScraperParams {
   /**
@@ -419,11 +419,29 @@ export interface UrlScraperParams {
    */
   url: string;
   /**
-   * Comma-separated output formats: markdown, raw_html, cleaned_html, links, images, screenshot, full_page_screenshot. Defaults to "markdown". images returns { src, alt, source, context } where source is img, meta, structured_data, css_background, data_attribute, link, icon, media or script. screenshot/full_page_screenshot require use_proxy=true.
+   * Comma-separated output formats: markdown, raw_html, cleaned_html, links, images, structured_data, json, screenshot, full_page_screenshot. Defaults to "markdown", or to "json" alone when an extract_* parameter is given. images returns { src, alt, source, context } where source is img, meta, structured_data, css_background, data_attribute, link, icon, media or script. structured_data returns the page's own machine-readable data with no AI: { json_ld, microdata, meta } (shops publish products, prices and stock there). json returns the data described by extract_schema, extract_fields or extract_prompt. screenshot/full_page_screenshot require use_proxy=true.
    *
    * @defaultValue 'markdown'
    */
   formats?: string;
+  /**
+   * JSON Schema of the data to extract into "json"; the answer always matches it. Give each field a description, and use an array for lists (e.g. { "type": "object", "properties": { "products": { "type": "array", "items": { "type": "object", "properties": { "name": { "type": "string" }, "price": { "type": "string" } } } } } }). Fields not on the page come back null. Adds 4 credits per 60,000 characters of page text.
+   */
+  extract_schema?: Record<string, unknown>;
+  /**
+   * Shortcut for extract_schema: comma-separated field names, e.g. "name,price,stock,url". Returns { "items": [ { field: text or null } ] }, one item per thing on the page. Adds 4 credits per 60,000 characters of page text.
+   */
+  extract_fields?: string;
+  /**
+   * What to extract, in plain language (e.g. "every product with its name, price and whether it is in stock"). With extract_schema or extract_fields it guides them; alone, the shape of "json" is chosen for you. Adds 4 credits per 60,000 characters of page text.
+   */
+  extract_prompt?: string;
+  /**
+   * Keep only the page's own content in markdown and cleaned_html: drops site headers and footers, navigation menus, sidebars, cookie banners and pop-ups. Defaults to true; set false for the whole page.
+   *
+   * @defaultValue true
+   */
+  only_main_content?: boolean;
   /**
    * Turn on network options: country/region/residential targeting and screenshots. Defaults to false; blocked requests are retried automatically either way.
    *
@@ -613,7 +631,7 @@ export const SCRIPTS: { readonly [N in ScriptName]: ScriptSpec } = {
   },
   amazon_search: {
     method: 'amazonSearch',
-    summary: 'Amazon search in 23 marketplaces (amazon.com.tr by default; country picks amazon.com, .de, .co.uk, .ae…) by any term — product cards plus optional Amazon vs third-party seller offers, in the marketplace currency.',
+    summary: 'Amazon search in 23 marketplaces (amazon.com by default; country picks .co.uk, .de, .co.jp, .ae…) by any term — product cards plus optional Amazon vs third-party seller offers, in the marketplace currency.',
     cost: '1 credit per results page (1–3), plus 1 per product whose seller offers are read (up to 8). A default run costs up to 9 credits.',
     params: {
       query: {
@@ -624,7 +642,7 @@ export const SCRIPTS: { readonly [N in ScriptName]: ScriptSpec } = {
       country: {
         type: 'string',
         required: false,
-        description: 'Amazon marketplace, ISO-2: tr (amazon.com.tr), us (amazon.com), gb (amazon.co.uk), de, fr, it, es, ca, jp, in, ie, za, br, au, mx, nl, be, pl, se, ae, sa, sg, eg. Defaults to tr.',
+        description: 'Amazon marketplace, ISO-2: us (amazon.com), gb (amazon.co.uk), de, fr, it, es, ca, jp, in, ie, za, br, au, mx, nl, be, pl, se, ae, sa, sg, eg, tr. Defaults to us.',
         enum: [
           'us',
           'gb',
@@ -650,7 +668,7 @@ export const SCRIPTS: { readonly [N in ScriptName]: ScriptSpec } = {
           'sg',
           'eg',
         ],
-        default: 'tr',
+        default: 'us',
       },
       category: {
         type: 'string',
@@ -721,7 +739,7 @@ export const SCRIPTS: { readonly [N in ScriptName]: ScriptSpec } = {
       country: {
         type: 'string',
         required: false,
-        description: 'Amazon marketplace, ISO-2 (tr, us, gb, de, fr, it, es, ca, jp, in, ie, za, br, au, mx, nl, be, pl, se, ae, sa, sg, eg). Defaults to the URL\'s marketplace, else tr.',
+        description: 'Amazon marketplace, ISO-2 (us, gb, de, fr, it, es, ca, jp, in, ie, za, br, au, mx, nl, be, pl, se, ae, sa, sg, eg, tr). Defaults to the URL\'s marketplace, else us.',
         enum: [
           'us',
           'gb',
@@ -1041,8 +1059,8 @@ export const SCRIPTS: { readonly [N in ScriptName]: ScriptSpec } = {
   },
   url_scraper: {
     method: 'urlScraper',
-    summary: 'Scrape any URL — Markdown, raw or cleaned HTML, links, every image the page references (grouped by where it was found), and screenshots. Blocked requests are retried automatically.',
-    cost: '1 credit per request: the page, plus 1 for a screenshot. With residential=true every request is 10 credits. A default run costs up to 1 credit.',
+    summary: 'Scrape any URL — Markdown, raw or cleaned HTML, links, every image the page references (grouped by where it was found), the page\'s own structured data (JSON-LD, microdata, meta tags), exactly the fields you ask for as JSON, and screenshots. Blocked requests are retried automatically.',
+    cost: '1 credit per request: the page, plus 1 for a screenshot. With residential=true every request is 10 credits. JSON extraction (extract_schema, extract_fields or extract_prompt) adds 4 credits per 60,000 characters of page text, so most pages cost 5 credits in all. A default run costs up to 1 credit.',
     params: {
       url: {
         type: 'string',
@@ -1053,9 +1071,31 @@ export const SCRIPTS: { readonly [N in ScriptName]: ScriptSpec } = {
       formats: {
         type: 'string',
         required: false,
-        description: 'Comma-separated output formats: markdown, raw_html, cleaned_html, links, images, screenshot, full_page_screenshot. Defaults to "markdown". images returns { src, alt, source, context } where source is img, meta, structured_data, css_background, data_attribute, link, icon, media or script. screenshot/full_page_screenshot require use_proxy=true.',
+        description: 'Comma-separated output formats: markdown, raw_html, cleaned_html, links, images, structured_data, json, screenshot, full_page_screenshot. Defaults to "markdown", or to "json" alone when an extract_* parameter is given. images returns { src, alt, source, context } where source is img, meta, structured_data, css_background, data_attribute, link, icon, media or script. structured_data returns the page\'s own machine-readable data with no AI: { json_ld, microdata, meta } (shops publish products, prices and stock there). json returns the data described by extract_schema, extract_fields or extract_prompt. screenshot/full_page_screenshot require use_proxy=true.',
         default: 'markdown',
         list: 'comma',
+      },
+      extract_schema: {
+        type: 'object',
+        required: false,
+        description: 'JSON Schema of the data to extract into "json"; the answer always matches it. Give each field a description, and use an array for lists (e.g. { "type": "object", "properties": { "products": { "type": "array", "items": { "type": "object", "properties": { "name": { "type": "string" }, "price": { "type": "string" } } } } } }). Fields not on the page come back null. Adds 4 credits per 60,000 characters of page text.',
+      },
+      extract_fields: {
+        type: 'string',
+        required: false,
+        description: 'Shortcut for extract_schema: comma-separated field names, e.g. "name,price,stock,url". Returns { "items": [ { field: text or null } ] }, one item per thing on the page. Adds 4 credits per 60,000 characters of page text.',
+        list: 'comma',
+      },
+      extract_prompt: {
+        type: 'string',
+        required: false,
+        description: 'What to extract, in plain language (e.g. "every product with its name, price and whether it is in stock"). With extract_schema or extract_fields it guides them; alone, the shape of "json" is chosen for you. Adds 4 credits per 60,000 characters of page text.',
+      },
+      only_main_content: {
+        type: 'boolean',
+        required: false,
+        description: 'Keep only the page\'s own content in markdown and cleaned_html: drops site headers and footers, navigation menus, sidebars, cookie banners and pop-ups. Defaults to true; set false for the whole page.',
+        default: true,
       },
       use_proxy: {
         type: 'boolean',
@@ -1140,7 +1180,7 @@ export abstract class ScriptMethods {
   }
 
   /**
-   * Amazon search in 23 marketplaces (amazon.com.tr by default; country picks amazon.com, .de, .co.uk, .ae…) by any term — product cards plus optional Amazon vs third-party seller offers, in the marketplace currency.
+   * Amazon search in 23 marketplaces (amazon.com by default; country picks .co.uk, .de, .co.jp, .ae…) by any term — product cards plus optional Amazon vs third-party seller offers, in the marketplace currency.
    *
    * Cost: 1 credit per results page (1–3), plus 1 per product whose seller offers are read (up to 8). A default run costs up to 9 credits.
    *
@@ -1272,9 +1312,9 @@ export abstract class ScriptMethods {
   }
 
   /**
-   * Scrape any URL — Markdown, raw or cleaned HTML, links, every image the page references (grouped by where it was found), and screenshots. Blocked requests are retried automatically.
+   * Scrape any URL — Markdown, raw or cleaned HTML, links, every image the page references (grouped by where it was found), the page's own structured data (JSON-LD, microdata, meta tags), exactly the fields you ask for as JSON, and screenshots. Blocked requests are retried automatically.
    *
-   * Cost: 1 credit per request: the page, plus 1 for a screenshot. With residential=true every request is 10 credits. A default run costs up to 1 credit.
+   * Cost: 1 credit per request: the page, plus 1 for a screenshot. With residential=true every request is 10 credits. JSON extraction (extract_schema, extract_fields or extract_prompt) adds 4 credits per 60,000 characters of page text, so most pages cost 5 credits in all. A default run costs up to 1 credit.
    *
    * Runs the `url_scraper` script and resolves to the finished run; its data is in `.result`.
    * With `{ async: true }` it resolves to a `correlation_id` for `client.runs.wait()` instead.
