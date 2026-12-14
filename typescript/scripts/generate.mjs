@@ -80,7 +80,7 @@ function readScripts(spec, specPath) {
       fail(`script "${name}" would become client.${method}(), which the client already has`);
     }
     if (RESERVED_TYPES.has(typeName)) fail(`script "${name}" would generate the reserved type ${typeName}`);
-    for (const key of [name, method, typeName]) {
+    for (const key of new Set([name, method, typeName])) {
       if (seen.has(key)) fail(`scripts "${seen.get(key)}" and "${name}" both map to ${key}`);
       seen.set(key, name);
     }

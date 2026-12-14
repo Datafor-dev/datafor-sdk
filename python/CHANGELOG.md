@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 (2026-12-14)
+
+- Typed methods for 18 new scripts, generated from `openapi.json`: `linkedin_jobs`, `linkedin_job_detail`, `linkedin_company`, `linkedin_post`, `gulf_store_products`, `akinon_products`, `ticimax_products`, `mango_products`, `dominos_tr`, `trendyol_go_food`, `yemeksepeti`, `vehicle_listings`, `hybris_products`, `magento_products`, `brand_store_products`, `sok_products`, `hepsiburada`, `akakce`. Their docs include each script's credit cost.
+
 ## 0.2.1 (2026-12-14)
 
 - `amazon_search` and `amazon_product_detail` default to amazon.com when you leave out `country` (they used amazon.com.tr). Pass `country="tr"` to keep using Amazon Turkey; a product link still picks its own marketplace.

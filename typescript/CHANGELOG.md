@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 (2026-12-14)
+
+- Typed methods for 18 new scripts, generated from `openapi.json`: `linkedinJobs`, `linkedinJobDetail`, `linkedinCompany`, `linkedinPost`, `gulfStoreProducts`, `akinonProducts`, `ticimaxProducts`, `mangoProducts`, `dominosTr`, `trendyolGoFood`, `yemeksepeti`, `vehicleListings`, `hybrisProducts`, `magentoProducts`, `brandStoreProducts`, `sokProducts`, `hepsiburada`, `akakce`. Their docs include each script's credit cost.
+- The generator no longer refuses a one-word script name (such as `yemeksepeti`), whose method name is the same as the script name.
+
 ## 0.2.1 (2026-12-14)
 
 - `amazonSearch` and `amazonProductDetail` default to amazon.com when you leave out `country` (they used amazon.com.tr). Pass `country: "tr"` to keep using Amazon Turkey; a product link still picks its own marketplace.

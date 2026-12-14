@@ -326,6 +326,191 @@
                     }
                   },
                   {
+                    "title": "linkedin_jobs",
+                    "description": "LinkedIn job search as a logged-out visitor sees it: keywords, location and company, with LinkedIn's date posted, job type, experience level and on-site/remote/hybrid filters. Each job has its title, company, location, posting date, salary when shown and link, 10 per page; continue with metadata.next_page. Read each job's description with linkedin_job_detail. Cost: 1 credit per page of 10 jobs (1–10 pages per run). A default run costs up to 1 credit.",
+                    "type": "object",
+                    "required": [
+                      "script_name",
+                      "params"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "script_name": {
+                        "const": "linkedin_jobs"
+                      },
+                      "params": {
+                        "type": "object",
+                        "properties": {
+                          "keywords": {
+                            "type": "string",
+                            "description": "Job title, skill or company to search for, e.g. \"data engineer\". Give keywords, location, geo_id or company_ids."
+                          },
+                          "location": {
+                            "type": "string",
+                            "description": "City, region or country as written on LinkedIn, e.g. \"Istanbul\", \"Germany\", \"Worldwide\"."
+                          },
+                          "geo_id": {
+                            "type": "string",
+                            "description": "LinkedIn location id instead of location text (the geoId in a LinkedIn jobs URL), e.g. 102105699 for Türkiye."
+                          },
+                          "company_ids": {
+                            "type": "string",
+                            "description": "Only jobs at these companies: comma-separated LinkedIn company ids (linkedin_company returns them as job_company_ids)."
+                          },
+                          "posted_within": {
+                            "type": "string",
+                            "description": "Date posted: any, day (past 24 hours), week, month. Defaults to any.",
+                            "enum": [
+                              "any",
+                              "day",
+                              "week",
+                              "month"
+                            ],
+                            "default": "any"
+                          },
+                          "job_type": {
+                            "type": "string",
+                            "description": "Comma-separated job types: full_time, part_time, contract, temporary, internship, volunteer, other."
+                          },
+                          "experience": {
+                            "type": "string",
+                            "description": "Comma-separated experience levels: internship, entry, associate, mid_senior, director, executive."
+                          },
+                          "workplace": {
+                            "type": "string",
+                            "description": "Comma-separated workplace types: on_site, remote, hybrid."
+                          },
+                          "sort": {
+                            "type": "string",
+                            "description": "relevance or newest. Defaults to relevance.",
+                            "enum": [
+                              "relevance",
+                              "newest"
+                            ],
+                            "default": "relevance"
+                          },
+                          "page": {
+                            "type": "integer",
+                            "description": "First page to read (10 jobs each). Pass the previous run's metadata.next_page to continue. Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 100
+                          },
+                          "pages": {
+                            "type": "integer",
+                            "description": "Number of pages to read in this run (1–10). Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 10
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "true → respond 202 with a correlation_id instead of waiting for the result."
+                      }
+                    }
+                  },
+                  {
+                    "title": "linkedin_job_detail",
+                    "description": "One LinkedIn job posting: title, company, location, when it was posted, number of applicants, the full description (text and HTML), and seniority level, employment type, job function and industries. Cost: 1 credit per job. A default run costs up to 1 credit.",
+                    "type": "object",
+                    "required": [
+                      "script_name",
+                      "params"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "script_name": {
+                        "const": "linkedin_job_detail"
+                      },
+                      "params": {
+                        "type": "object",
+                        "properties": {
+                          "job": {
+                            "type": "string",
+                            "description": "LinkedIn job id (e.g. \"4499335795\") or a job URL (linkedin.com/jobs/view/…)."
+                          }
+                        },
+                        "required": [
+                          "job"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "true → respond 202 with a correlation_id instead of waiting for the result."
+                      }
+                    }
+                  },
+                  {
+                    "title": "linkedin_company",
+                    "description": "A LinkedIn company, school or showcase page: description, industry, size band, employees on LinkedIn, followers, headquarters and address, type, founding year, specialties, website, logo, similar and affiliated pages, its latest public posts, and the company ids to pass to linkedin_jobs for its open jobs. Cost: 1 credit per company. A default run costs up to 1 credit.",
+                    "type": "object",
+                    "required": [
+                      "script_name",
+                      "params"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "script_name": {
+                        "const": "linkedin_company"
+                      },
+                      "params": {
+                        "type": "object",
+                        "properties": {
+                          "company": {
+                            "type": "string",
+                            "description": "The company's LinkedIn page name, the part after linkedin.com/company/ (e.g. \"microsoft\"), or the page URL; /school/ and /showcase/ URLs work too."
+                          }
+                        },
+                        "required": [
+                          "company"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "true → respond 202 with a correlation_id instead of waiting for the result."
+                      }
+                    }
+                  },
+                  {
+                    "title": "linkedin_post",
+                    "description": "One public LinkedIn post or article: author, text, publish date, likes and comment counts, images or video, and the comments LinkedIn shows publicly (text, date, likes; commenters' names are not returned). Cost: 1 credit per post. A default run costs up to 1 credit.",
+                    "type": "object",
+                    "required": [
+                      "script_name",
+                      "params"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "script_name": {
+                        "const": "linkedin_post"
+                      },
+                      "params": {
+                        "type": "object",
+                        "properties": {
+                          "post": {
+                            "type": "string",
+                            "description": "Public post or article URL: linkedin.com/posts/…, linkedin.com/feed/update/urn:li:activity:… or linkedin.com/pulse/….",
+                            "format": "uri"
+                          }
+                        },
+                        "required": [
+                          "post"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "true → respond 202 with a correlation_id instead of waiting for the result."
+                      }
+                    }
+                  },
+                  {
                     "title": "amazon_product_detail",
                     "description": "One Amazon product page in any of the 23 marketplaces: title, brand, price and list price, stock, Prime and buy box, rating with its 1–5 star breakdown, images, categories (browse nodes), technical details, bullet points and description. Cost: 1 credit per product. A default run costs up to 1 credit.",
                     "type": "object",
@@ -726,6 +911,1282 @@
                     }
                   },
                   {
+                    "title": "gulf_store_products",
+                    "description": "Sharaf DG (UAE), Xcite and Safat Home (Kuwait). Without query, category, brand or product: the store's category list with product counts. With query, category and/or brand: products with price, regular price, discount, stock, brand, categories and model number, 48 per page; continue with metadata.next_page. With product (SKU or product URL): that product with its specifications and, for Sharaf, the stores that have it in stock. Cost: 1 credit per request: the category list or one product is 1; products are 1 per page of 48 (1–3). A default run costs up to 1 credit.",
+                    "type": "object",
+                    "required": [
+                      "script_name",
+                      "params"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "script_name": {
+                        "const": "gulf_store_products"
+                      },
+                      "params": {
+                        "type": "object",
+                        "properties": {
+                          "store": {
+                            "type": "string",
+                            "description": "sharaf (Sharaf DG, UAE), xcite (Xcite, Kuwait) or safathome (Safat Home, Kuwait).",
+                            "enum": [
+                              "sharaf",
+                              "xcite",
+                              "safathome"
+                            ]
+                          },
+                          "query": {
+                            "type": "string",
+                            "description": "Search text (e.g. \"samsung tv\"). Combine with category or brand to narrow it."
+                          },
+                          "category": {
+                            "type": "string",
+                            "description": "A category exactly as the category list gives it (e.g. \"Mobiles & Tablets\", or \"Phones & Personal Audio > Mobile Phones\" for Xcite and Safat Home)."
+                          },
+                          "brand": {
+                            "type": "string",
+                            "description": "Only this brand, as the store writes it (e.g. \"Apple\", \"SAMSUNG\")."
+                          },
+                          "product": {
+                            "type": "string",
+                            "description": "One product: its SKU (as returned in products) or its URL on the store. Other parameters are ignored."
+                          },
+                          "page": {
+                            "type": "integer",
+                            "description": "First page to read (48 products each). Pass the previous run's metadata.next_page to continue. Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 100
+                          },
+                          "pages": {
+                            "type": "integer",
+                            "description": "Number of pages to read in this run (1–3). Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 3
+                          }
+                        },
+                        "required": [
+                          "store"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "true → respond 202 with a correlation_id instead of waiting for the result."
+                      }
+                    }
+                  },
+                  {
+                    "title": "akinon_products",
+                    "description": "Stores built on Akinon, each its own catalog: Koton (Turkey, UAE, Qatar, Oman, Saudi Arabia, Kazakhstan, Romania, Serbia, Russia), Lacoste (Turkey, Czechia, Hungary, Poland, Slovakia, Ukraine), Gap Türkiye, Marks & Spencer Türkiye, Sportive, SuperStep, FashFed, Mudo, Flormar, Atasay, City Hyper (Kuwait), Clarks (Saudi Arabia, Qatar), Whites Pharmacy and more (store lists them all). Without query, category, product or a flag: the store's category menu. With query, category or new_arrivals: products with price, regular price, discount, stock, colour, size and running basket offers, 100 per page; continue with metadata.next_page. With product (URL or id): that product with every size/colour variant and its stock. campaigns=true: the running basket offers with their dates and the campaign pages. banners=true: homepage sliders and banners (Next.js stores). Cost: 1 credit per request: the menu or one product is 1; products are 1 per page of 100 (1–3), plus 1 when new_arrivals switches to the store's own newest sort; campaigns 2; banners up to 7. A default run costs up to 1 credit.",
+                    "type": "object",
+                    "required": [
+                      "script_name",
+                      "params"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "script_name": {
+                        "const": "akinon_products"
+                      },
+                      "params": {
+                        "type": "object",
+                        "properties": {
+                          "store": {
+                            "type": "string",
+                            "description": "Store key (e.g. koton, koton-ae, lacoste-pl, gap, sportive, cityhyper). Its domain works too (e.g. gap.com.tr).",
+                            "enum": [
+                              "koton",
+                              "koton-ae",
+                              "koton-qa",
+                              "koton-om",
+                              "koton-sa",
+                              "koton-kz",
+                              "koton-ro",
+                              "koton-rs",
+                              "koton-ru",
+                              "flormar",
+                              "mudo",
+                              "atasay",
+                              "dsdamat",
+                              "damattween",
+                              "gap",
+                              "marksandspencer",
+                              "chakra",
+                              "evidea",
+                              "gant",
+                              "kiko",
+                              "madamecoco",
+                              "spx",
+                              "tefal",
+                              "wmf",
+                              "underarmour",
+                              "bikaldi",
+                              "birkenstock",
+                              "atelierrebul",
+                              "cartersoshkosh",
+                              "edwards",
+                              "intersport",
+                              "gsstore",
+                              "nautica",
+                              "penti-ro",
+                              "storish",
+                              "twigy",
+                              "barcin",
+                              "lacoste",
+                              "lacoste-cz",
+                              "lacoste-hu",
+                              "lacoste-pl",
+                              "lacoste-sk",
+                              "lacoste-ua",
+                              "cacharel",
+                              "pierrecardin",
+                              "converse",
+                              "fashfed",
+                              "superstep",
+                              "sportive",
+                              "superkids",
+                              "occasion",
+                              "sporjinal",
+                              "maccosmetics",
+                              "madparfum",
+                              "minycenter",
+                              "panco",
+                              "yatsan",
+                              "zsazsazsu",
+                              "cityhyper",
+                              "clarks-sa",
+                              "clarks-qa",
+                              "etoile",
+                              "whites"
+                            ]
+                          },
+                          "query": {
+                            "type": "string",
+                            "description": "Search text (e.g. \"elbise\"). Combine with category to search inside a category."
+                          },
+                          "category": {
+                            "type": "string",
+                            "description": "A category: its URL or path from the category menu (e.g. \"/kadin-elbise/\"), or a numeric category id."
+                          },
+                          "new_arrivals": {
+                            "type": "boolean",
+                            "description": "Newest products first (the store's own \"new arrivals\" sort). Combine with category for one category.",
+                            "default": false
+                          },
+                          "sort": {
+                            "type": "string",
+                            "description": "price_asc or price_desc. Defaults to the store's own order.",
+                            "enum": [
+                              "price_asc",
+                              "price_desc"
+                            ]
+                          },
+                          "product": {
+                            "type": "string",
+                            "description": "One product: its URL on the store, its path or its numeric id. Returns every variant (size, colour) with stock. Other parameters are ignored."
+                          },
+                          "campaigns": {
+                            "type": "boolean",
+                            "description": "The store's running basket offers (label, start and end) and its campaign pages from the menu.",
+                            "default": false
+                          },
+                          "banners": {
+                            "type": "boolean",
+                            "description": "Homepage sliders and banners (title, link, desktop and mobile image). Next.js stores only.",
+                            "default": false
+                          },
+                          "page": {
+                            "type": "integer",
+                            "description": "First page to read (100 products each). Pass the previous run's metadata.next_page to continue. Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 250
+                          },
+                          "pages": {
+                            "type": "integer",
+                            "description": "Number of pages to read in this run (1–3). Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 3
+                          }
+                        },
+                        "required": [
+                          "store"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "true → respond 202 with a correlation_id instead of waiting for the result."
+                      }
+                    }
+                  },
+                  {
+                    "title": "ticimax_products",
+                    "description": "Turkish brand stores built on Ticimax, each its own catalog: English Home, Victoria's Secret, Avva, Süvari, Desa, Samsonite, Tekzen, Porland, Petburada, Lee Cooper, Salomon, Tudors and more (store lists them all). Without query, category, product, sort or a flag: the store's category list. With query, category, sort, new_arrivals or on_sale: products with price, regular price, discount, stock and labels, 48 per page; continue with metadata.next_page. sort=newest lists the newest products on every store. With product (URL or id): that product with description, images, specifications and every variant. urls_only=true: product URLs from the store's sitemap. Cost: 1 credit per request: the category list is 1; products are 1 per page of 48 (1–3), plus up to 2 to find a category from its URL; one product 1–4; urls_only 2. A default run costs up to 1 credit.",
+                    "type": "object",
+                    "required": [
+                      "script_name",
+                      "params"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "script_name": {
+                        "const": "ticimax_products"
+                      },
+                      "params": {
+                        "type": "object",
+                        "properties": {
+                          "store": {
+                            "type": "string",
+                            "description": "Store key (e.g. englishhome, avva, tekzen, victoriassecret). Its domain works too (e.g. tekzen.com.tr).",
+                            "enum": [
+                              "victoriassecret",
+                              "englishhome",
+                              "suvari",
+                              "avva",
+                              "petburada",
+                              "kumtel",
+                              "karakoygulluoglu",
+                              "tugbakuruyemis",
+                              "desa",
+                              "asics",
+                              "bambi",
+                              "bgstore",
+                              "denizbutik",
+                              "elleshoes",
+                              "evofone",
+                              "quadran",
+                              "samsonite",
+                              "schafer",
+                              "schwarzkopf",
+                              "trabzonspor",
+                              "vakifmagaza",
+                              "arzusabanci",
+                              "shayakahve",
+                              "bathandbodyworks",
+                              "salomon",
+                              "leecooper",
+                              "eyupsabrituncer",
+                              "armine",
+                              "awox",
+                              "porland",
+                              "setre",
+                              "tekzen",
+                              "tudors"
+                            ]
+                          },
+                          "query": {
+                            "type": "string",
+                            "description": "Search text (e.g. \"nevresim\"). Combine with category, on_sale or new_arrivals."
+                          },
+                          "category": {
+                            "type": "string",
+                            "description": "A category id from the category list, or a category or brand page URL or path on the store."
+                          },
+                          "sort": {
+                            "type": "string",
+                            "description": "newest, price_asc, price_desc, best_selling, discount or default. On its own it lists the whole store in that order.",
+                            "enum": [
+                              "default",
+                              "newest",
+                              "price_asc",
+                              "price_desc",
+                              "best_selling",
+                              "discount"
+                            ]
+                          },
+                          "new_arrivals": {
+                            "type": "boolean",
+                            "description": "Only products the store flags as new (some stores flag none: use sort=newest there).",
+                            "default": false
+                          },
+                          "on_sale": {
+                            "type": "boolean",
+                            "description": "Only discounted products.",
+                            "default": false
+                          },
+                          "product": {
+                            "type": "string",
+                            "description": "One product: its URL on the store or its numeric id. Returns every variant with its stock. Other parameters are ignored."
+                          },
+                          "urls_only": {
+                            "type": "boolean",
+                            "description": "Product URLs with their last change date from the store's sitemap; page picks the sitemap file.",
+                            "default": false
+                          },
+                          "page": {
+                            "type": "integer",
+                            "description": "First page to read (48 products each). Pass the previous run's metadata.next_page to continue. Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 100
+                          },
+                          "pages": {
+                            "type": "integer",
+                            "description": "Number of pages to read in this run (1–3). Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 3
+                          }
+                        },
+                        "required": [
+                          "store"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "true → respond 202 with a correlation_id instead of waiting for the result."
+                      }
+                    }
+                  },
+                  {
+                    "title": "mango_products",
+                    "description": "Mango (shop.mango.com) in 82 countries, each its own catalog. Without category, new_arrivals or product: the country's category tree (catalog ids). With category or new_arrivals: products with name, colours, sizes, price, regular price and discount (up to 24 per run; continue with metadata.next_page), or with ids_only=true product ids, colours and images, 100 per page. With product (id or product URL): every colour with its images, sizes and price. Mango publishes no stock data. Cost: 1 credit per request: the category tree is 1; one product is 2 (product + price); a list is 1 plus 2 per product (up to 49 for 24 products), or 1 per page of 100 ids with ids_only. A default run costs up to 1 credit.",
+                    "type": "object",
+                    "required": [
+                      "script_name",
+                      "params"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "script_name": {
+                        "const": "mango_products"
+                      },
+                      "params": {
+                        "type": "object",
+                        "properties": {
+                          "country": {
+                            "type": "string",
+                            "description": "Country code (ISO-2, e.g. tr, de, us, ae).",
+                            "enum": [
+                              "ad",
+                              "ae",
+                              "al",
+                              "am",
+                              "at",
+                              "au",
+                              "az",
+                              "ba",
+                              "be",
+                              "bg",
+                              "bh",
+                              "by",
+                              "ca",
+                              "ch",
+                              "cn",
+                              "co",
+                              "cr",
+                              "cy",
+                              "cz",
+                              "de",
+                              "dk",
+                              "do",
+                              "ee",
+                              "eg",
+                              "es",
+                              "fi",
+                              "fr",
+                              "gb",
+                              "ge",
+                              "gr",
+                              "hk",
+                              "hr",
+                              "hu",
+                              "id",
+                              "ie",
+                              "il",
+                              "in",
+                              "is",
+                              "it",
+                              "jo",
+                              "jp",
+                              "kr",
+                              "kw",
+                              "kz",
+                              "lb",
+                              "lt",
+                              "lu",
+                              "lv",
+                              "ma",
+                              "md",
+                              "me",
+                              "mk",
+                              "mt",
+                              "mx",
+                              "my",
+                              "nl",
+                              "no",
+                              "nz",
+                              "om",
+                              "pa",
+                              "ph",
+                              "pl",
+                              "pt",
+                              "qa",
+                              "ro",
+                              "rs",
+                              "ru",
+                              "sa",
+                              "se",
+                              "sg",
+                              "si",
+                              "sk",
+                              "th",
+                              "tn",
+                              "tr",
+                              "tw",
+                              "ua",
+                              "us",
+                              "uz",
+                              "vn",
+                              "xk",
+                              "za"
+                            ]
+                          },
+                          "category": {
+                            "type": "string",
+                            "description": "A catalog id from the category tree (e.g. \"prendas_she.abrigos\"). Other new-in lists: nuevo_he (men), nuevo_kidsA, nuevo_home…"
+                          },
+                          "new_arrivals": {
+                            "type": "boolean",
+                            "description": "The country's \"New now\" list (women; nuevo). Wins over category.",
+                            "default": false
+                          },
+                          "product": {
+                            "type": "string",
+                            "description": "One product: its id or its shop.mango.com URL. Other parameters are ignored."
+                          },
+                          "ids_only": {
+                            "type": "boolean",
+                            "description": "Only product ids, colours and images, 100 per page (1 credit per page).",
+                            "default": false
+                          },
+                          "limit": {
+                            "type": "integer",
+                            "description": "Products read in full per run (1–24, 2 credits each). Defaults to 24.",
+                            "default": 24,
+                            "minimum": 1,
+                            "maximum": 24
+                          },
+                          "page": {
+                            "type": "integer",
+                            "description": "Page to read: a slice of `limit` products, or with ids_only a page of 100 ids. Pass the previous run's metadata.next_page to continue. Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 100
+                          },
+                          "pages": {
+                            "type": "integer",
+                            "description": "With ids_only: pages of 100 ids to read (1–3). Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 3
+                          }
+                        },
+                        "required": [
+                          "country"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "true → respond 202 with a correlation_id instead of waiting for the result."
+                      }
+                    }
+                  },
+                  {
+                    "title": "dominos_tr",
+                    "description": "Domino's Pizza Turkey (dominos.com.tr). api=store-list: stores by city, district and neighbourhood with address, phone, hours, delivery time, ratings and payment methods (without a city: every city and store; with a city: its districts). api=delivery-zones: each store's delivery polygon and, with latitude/longitude, which stores deliver there. api=restaurant-menu, campaigns or categories: one store's menu with prices (store id from store-list). Cost: 1 credit per request: most runs are 1; a district given by name adds 1. A default run costs up to 3 credits.",
+                    "type": "object",
+                    "required": [
+                      "script_name",
+                      "params"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "script_name": {
+                        "const": "dominos_tr"
+                      },
+                      "params": {
+                        "type": "object",
+                        "properties": {
+                          "api": {
+                            "type": "string",
+                            "description": "store-list (default), delivery-zones, restaurant-menu, campaigns or categories.",
+                            "enum": [
+                              "store-list",
+                              "delivery-zones",
+                              "restaurant-menu",
+                              "campaigns",
+                              "categories"
+                            ],
+                            "default": "store-list"
+                          },
+                          "city": {
+                            "type": "string",
+                            "description": "Province name or plate code (e.g. İstanbul or 34)."
+                          },
+                          "district": {
+                            "type": "string",
+                            "description": "District name or Domino's district id (needs city)."
+                          },
+                          "neighbourhood": {
+                            "type": "string",
+                            "description": "Neighbourhood name or id (needs district): only the stores serving it."
+                          },
+                          "latitude": {
+                            "type": "number",
+                            "description": "delivery-zones: the point to check."
+                          },
+                          "longitude": {
+                            "type": "number",
+                            "description": "delivery-zones: the point to check."
+                          },
+                          "store": {
+                            "type": "string",
+                            "description": "Store id from store-list (restaurant-menu, campaigns, categories)."
+                          },
+                          "category": {
+                            "type": "string",
+                            "description": "restaurant-menu: pizzalar, yanurunler or kampanyalar."
+                          },
+                          "service_type": {
+                            "type": "string",
+                            "description": "delivery (default) or carry_out: prices differ.",
+                            "enum": [
+                              "delivery",
+                              "carry_out"
+                            ],
+                            "default": "delivery"
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "true → respond 202 with a correlation_id instead of waiting for the result."
+                      }
+                    }
+                  },
+                  {
+                    "title": "trendyol_go_food",
+                    "description": "Trendyol Go Yemek (tgoyemek.com) food delivery, Turkey. api=restaurant-list: restaurants delivering to latitude/longitude, 50 per page, with kitchens, rating, delivery time and fee, minimum basket and promotions; query searches by name or dish. api=restaurant-menu: a restaurant's menu with prices and its scores. api=reviews: reviews with scores and ordered items, 100 per page. api=campaigns: the flash sale, or a restaurant's promotions. api=categories: kitchens and filters at a location. Cost: 1 credit per request: a page of restaurants or reviews, a menu or the categories is 1; page N of restaurants without a cursor reads pages 1…N; a restaurant's campaigns 2. A default run costs up to 1 credit.",
+                    "type": "object",
+                    "required": [
+                      "script_name",
+                      "params"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "script_name": {
+                        "const": "trendyol_go_food"
+                      },
+                      "params": {
+                        "type": "object",
+                        "properties": {
+                          "api": {
+                            "type": "string",
+                            "description": "restaurant-list (default), restaurant-menu, reviews, campaigns or categories.",
+                            "enum": [
+                              "restaurant-list",
+                              "restaurant-menu",
+                              "reviews",
+                              "campaigns",
+                              "categories"
+                            ],
+                            "default": "restaurant-list"
+                          },
+                          "latitude": {
+                            "type": "number",
+                            "description": "Delivery location (needed for every api except reviews)."
+                          },
+                          "longitude": {
+                            "type": "number",
+                            "description": "Delivery location (needed for every api except reviews)."
+                          },
+                          "restaurant": {
+                            "type": "string",
+                            "description": "Restaurant id or tgoyemek.com URL (restaurant-menu, reviews; optional for campaigns)."
+                          },
+                          "query": {
+                            "type": "string",
+                            "description": "restaurant-list: search restaurants and dishes."
+                          },
+                          "kitchen": {
+                            "type": "string",
+                            "description": "restaurant-list: kitchen ids or names, comma-separated (from api=categories)."
+                          },
+                          "sort": {
+                            "type": "string",
+                            "description": "restaurant-list order.",
+                            "enum": [
+                              "recommended",
+                              "name",
+                              "rating",
+                              "distance",
+                              "rating_count"
+                            ]
+                          },
+                          "cursor": {
+                            "type": "string",
+                            "description": "restaurant-list: metadata.next_cursor of the previous run, with the same other params."
+                          },
+                          "page": {
+                            "type": "integer",
+                            "description": "First page (restaurants 1–10, reviews 1–200). Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 200
+                          },
+                          "pages": {
+                            "type": "integer",
+                            "description": "Pages to read in this run (1–3). Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 3
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "true → respond 202 with a correlation_id instead of waiting for the result."
+                      }
+                    }
+                  },
+                  {
+                    "title": "yemeksepeti",
+                    "description": "Yemeksepeti (yemeksepeti.com) food delivery and Yemeksepeti Market (Banabi darkstores), Turkey. api=restaurant-list: restaurants delivering to a location with cuisines, rating, fees, minimum order and deals (continue with metadata.next_cursor). api=restaurant-menu: a restaurant's menu with prices, its campaigns and hours. api=reviews: reviews with ratings, ordered products and replies. api=campaigns, api=categories: deals and cuisines at a location. api=market-categories, api=market-category-products: the nearest darkstore's categories and their products with price, discount and stock. Cost: 1 credit per request: a page of restaurants or reviews, a menu or a category page is 1; the first page of reviews adds 2 for the rating summary; a darkstore run adds up to 2 to find the store and the category. After a Yemeksepeti website release a run may read the site once more to find its new query list (about 2 requests). A default run costs up to 3 credits.",
+                    "type": "object",
+                    "required": [
+                      "script_name",
+                      "params"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "script_name": {
+                        "const": "yemeksepeti"
+                      },
+                      "params": {
+                        "type": "object",
+                        "properties": {
+                          "api": {
+                            "type": "string",
+                            "description": "restaurant-list (default), restaurant-menu, reviews, campaigns, categories, market-categories or market-category-products.",
+                            "enum": [
+                              "restaurant-list",
+                              "restaurant-menu",
+                              "reviews",
+                              "campaigns",
+                              "categories",
+                              "market-categories",
+                              "market-category-products"
+                            ],
+                            "default": "restaurant-list"
+                          },
+                          "location": {
+                            "type": "string",
+                            "description": "Delivery point as \"lat, lng\" (e.g. \"41.0082, 28.9784\"), or pass latitude and longitude."
+                          },
+                          "latitude": {
+                            "type": "number",
+                            "description": "Delivery point latitude (instead of location)."
+                          },
+                          "longitude": {
+                            "type": "number",
+                            "description": "Delivery point longitude (instead of location)."
+                          },
+                          "restaurant": {
+                            "type": "string",
+                            "description": "Restaurant code (e.g. bb6p) or URL: restaurant-menu, reviews, campaigns."
+                          },
+                          "cuisine": {
+                            "type": "string",
+                            "description": "restaurant-list: cuisine id or name (from api=categories)."
+                          },
+                          "store": {
+                            "type": "string",
+                            "description": "Market modes: darkstore code or URL (skips the nearest-store lookup)."
+                          },
+                          "category": {
+                            "type": "string",
+                            "description": "market-category-products: category id or name (from market-categories)."
+                          },
+                          "cursor": {
+                            "type": "string",
+                            "description": "metadata.next_cursor of the previous run, to continue."
+                          },
+                          "pages": {
+                            "type": "integer",
+                            "description": "Pages to read in this run (1–3). Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 3
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "true → respond 202 with a correlation_id instead of waiting for the result."
+                      }
+                    }
+                  },
+                  {
+                    "title": "vehicle_listings",
+                    "description": "Gulf car marketplaces and dealer apps, each its own catalog: Qmotor, Qatar Living and Qatar Sale (Qatar) used-car ads, and Motery (Kuwait) dealers with their new-car models. api=listings: ads, 20 per page, with make, model, year, mileage, price, seller type and photo; filter by make, model, year and price and sort where the site allows (Qatar Sale: newest only). api=listing-detail: one ad with description, photos and specs (no seller contact details). Motery: api=store-list (dealers), model-list (a dealer's models), model-detail (trims with prices and specs). Cost: 1 credit per request: a page of 20 ads is 1, make, model and year filters add up to 3 lookups; an ad, a dealer list or a model is 1–2. A default run costs up to 4 credits.",
+                    "type": "object",
+                    "required": [
+                      "script_name",
+                      "params"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "script_name": {
+                        "const": "vehicle_listings"
+                      },
+                      "params": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "qmotor, qatar-living, qatar-sale or motery.",
+                            "enum": [
+                              "qmotor",
+                              "qatar-living",
+                              "qatar-sale",
+                              "motery"
+                            ]
+                          },
+                          "api": {
+                            "type": "string",
+                            "description": "listings or listing-detail (marketplaces); store-list, model-list or model-detail (Motery). Defaults to listings, or store-list for Motery.",
+                            "enum": [
+                              "listings",
+                              "listing-detail",
+                              "store-list",
+                              "model-list",
+                              "model-detail"
+                            ]
+                          },
+                          "make": {
+                            "type": "string",
+                            "description": "listings: make as the site writes it (e.g. Toyota)."
+                          },
+                          "model": {
+                            "type": "string",
+                            "description": "listings: model (e.g. Land Cruiser)."
+                          },
+                          "year_min": {
+                            "type": "integer",
+                            "description": "listings: earliest model year.",
+                            "minimum": 1900,
+                            "maximum": 2100
+                          },
+                          "year_max": {
+                            "type": "integer",
+                            "description": "listings: latest model year.",
+                            "minimum": 1900,
+                            "maximum": 2100
+                          },
+                          "price_min": {
+                            "type": "number",
+                            "description": "listings: lowest price.",
+                            "minimum": 0
+                          },
+                          "price_max": {
+                            "type": "number",
+                            "description": "listings: highest price.",
+                            "minimum": 0
+                          },
+                          "sort": {
+                            "type": "string",
+                            "description": "listings order (each site supports some): newest, oldest, price_asc, price_desc, year_desc, year_asc.",
+                            "enum": [
+                              "newest",
+                              "oldest",
+                              "price_asc",
+                              "price_desc",
+                              "year_desc",
+                              "year_asc"
+                            ]
+                          },
+                          "listing": {
+                            "type": "string",
+                            "description": "listing-detail: ad id, slug or URL; model-detail: model id from model-list."
+                          },
+                          "store": {
+                            "type": "string",
+                            "description": "Motery model-list: dealer id or brand name (e.g. bmw)."
+                          },
+                          "page": {
+                            "type": "integer",
+                            "description": "First page of ads (20 each). Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 500
+                          },
+                          "pages": {
+                            "type": "integer",
+                            "description": "Pages to read in this run (1–3). Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 3
+                          }
+                        },
+                        "required": [
+                          "source"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "true → respond 202 with a correlation_id instead of waiting for the result."
+                      }
+                    }
+                  },
+                  {
+                    "title": "hybris_products",
+                    "description": "Turkish stores built on SAP Commerce (Hybris), each its own catalog: Koçtaş, Penti, Mopaş, Avansas and ADL. Without query, category or product: the category list. With query, category or new_arrivals: products with price, regular price, discount, stock status, brand and categories; continue with metadata.next_page. With product (code or URL): that product with description, images, attributes and variants. product_urls=true: product URLs from the sitemap (not ADL). Cost: 1 credit per request: the category list is 1; products are 1 per results page (1–3); a product 1–2; sitemap URLs up to 4. A default run costs up to 1 credit.",
+                    "type": "object",
+                    "required": [
+                      "script_name",
+                      "params"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "script_name": {
+                        "const": "hybris_products"
+                      },
+                      "params": {
+                        "type": "object",
+                        "properties": {
+                          "store": {
+                            "type": "string",
+                            "description": "koctas, penti, mopas, avansas or adl (or the domain).",
+                            "enum": [
+                              "koctas",
+                              "penti",
+                              "mopas",
+                              "avansas",
+                              "adl"
+                            ]
+                          },
+                          "query": {
+                            "type": "string",
+                            "description": "Search text (e.g. \"boya\")."
+                          },
+                          "category": {
+                            "type": "string",
+                            "description": "Category code or URL from the category list."
+                          },
+                          "new_arrivals": {
+                            "type": "boolean",
+                            "description": "New products (not Avansas).",
+                            "default": false
+                          },
+                          "product": {
+                            "type": "string",
+                            "description": "One product: its code or URL. Other parameters are ignored."
+                          },
+                          "product_urls": {
+                            "type": "boolean",
+                            "description": "Product URLs from the store's sitemap; page picks the sitemap file (not ADL).",
+                            "default": false
+                          },
+                          "page": {
+                            "type": "integer",
+                            "description": "First page to read. Pass the previous run's metadata.next_page to continue. Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 500
+                          },
+                          "pages": {
+                            "type": "integer",
+                            "description": "Number of pages to read in this run (1–3). Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 3
+                          }
+                        },
+                        "required": [
+                          "store"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "true → respond 202 with a correlation_id instead of waiting for the result."
+                      }
+                    }
+                  },
+                  {
+                    "title": "magento_products",
+                    "description": "Stores built on Magento 2, each its own catalog: Rossmann Türkiye, Armağan Oyuncak and Gait (Kuwait). Without query, category or product: the category tree. With query, category or new_arrivals (Rossmann): products with price, regular price, discount, stock and brand, 48 per page. With product (SKU or URL): description, images, rating, options and every variant with its stock. Cost: 1 credit per request: the category tree is 1; products are 1 per page of 48 (1–3); a product 1–2. A default run costs up to 1 credit.",
+                    "type": "object",
+                    "required": [
+                      "script_name",
+                      "params"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "script_name": {
+                        "const": "magento_products"
+                      },
+                      "params": {
+                        "type": "object",
+                        "properties": {
+                          "store": {
+                            "type": "string",
+                            "description": "rossmann, armaganoyuncak or gait (or the domain).",
+                            "enum": [
+                              "rossmann",
+                              "armaganoyuncak",
+                              "gait"
+                            ]
+                          },
+                          "query": {
+                            "type": "string",
+                            "description": "Search text (e.g. \"şampuan\")."
+                          },
+                          "category": {
+                            "type": "string",
+                            "description": "Category id, URL or path from the category tree."
+                          },
+                          "new_arrivals": {
+                            "type": "boolean",
+                            "description": "Newest products first (Rossmann only).",
+                            "default": false
+                          },
+                          "product": {
+                            "type": "string",
+                            "description": "One product: its SKU or URL. Other parameters are ignored."
+                          },
+                          "page": {
+                            "type": "integer",
+                            "description": "First page to read (48 products each). Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 500
+                          },
+                          "pages": {
+                            "type": "integer",
+                            "description": "Number of pages to read in this run (1–3). Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 3
+                          }
+                        },
+                        "required": [
+                          "store"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "true → respond 202 with a correlation_id instead of waiting for the result."
+                      }
+                    }
+                  },
+                  {
+                    "title": "brand_store_products",
+                    "description": "Single-brand stores read from their own websites, each its own catalog: Beymen Club, Çağrı, DeFacto, File Market, Golden Rose, Yargıcı, Colins (Turkey, Romania), Levi's, Network, Sina Pırlanta (Turkey) and Lime (Russia). api picks the data each store offers: categories, category-products, new-arrivals (DeFacto), product-detail, sliders-banners and campaigns (File), price-list (Sina Pırlanta). An api a store does not offer is refused before any request. Cost: 1 credit per request: most runs are 1–3 (1 per page of products); File campaigns read up to 10 banners; Sina Pırlanta's price list is 1 plus 1 per product page (20 per page). A default run costs up to 2 credits.",
+                    "type": "object",
+                    "required": [
+                      "script_name",
+                      "params"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "script_name": {
+                        "const": "brand_store_products"
+                      },
+                      "params": {
+                        "type": "object",
+                        "properties": {
+                          "brand": {
+                            "type": "string",
+                            "description": "Store key (or its name).",
+                            "enum": [
+                              "beymenclub",
+                              "cagri",
+                              "colins",
+                              "defacto",
+                              "file",
+                              "goldenrose",
+                              "levis",
+                              "lime",
+                              "network",
+                              "sinapirlanta",
+                              "yargici"
+                            ]
+                          },
+                          "country": {
+                            "type": "string",
+                            "description": "ISO-2 code; only Colins has two (tr, ro). Defaults to the brand's first market."
+                          },
+                          "api": {
+                            "type": "string",
+                            "description": "What to read; must be one the store offers. Defaults to product-detail with product, else category-products with category, else the store's first API.",
+                            "enum": [
+                              "categories",
+                              "category-products",
+                              "new-arrivals",
+                              "product-detail",
+                              "sliders-banners",
+                              "campaigns",
+                              "price-list"
+                            ]
+                          },
+                          "category": {
+                            "type": "string",
+                            "description": "Category id, path or URL from categories (File: a category id, or a banner id for campaigns; Lime: a section code)."
+                          },
+                          "product": {
+                            "type": "string",
+                            "description": "Product URL or path (Beymen Club and File also take an id)."
+                          },
+                          "query": {
+                            "type": "string",
+                            "description": "DeFacto: search text. Sina Pırlanta: words in the product URL."
+                          },
+                          "page": {
+                            "type": "integer",
+                            "description": "First page to read. Pass the previous run's metadata.next_page to continue. Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 500
+                          },
+                          "pages": {
+                            "type": "integer",
+                            "description": "Number of pages to read in this run (1–3). Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 3
+                          }
+                        },
+                        "required": [
+                          "brand"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "true → respond 202 with a correlation_id instead of waiting for the result."
+                      }
+                    }
+                  },
+                  {
+                    "title": "sok_products",
+                    "description": "Şok Market (sokmarket.com.tr, formerly Cepte Şok), Turkey. Without query or category: the full category tree (id, name, path, URL). With query and/or category: products with price, regular price, discount, brand, barcode, breadcrumb and stock, 100 per page; continue with metadata.next_page. Cost: 1 credit per request: opening the site's guest session is 1 (only when none is cached), the category list is 1, products are 1 per page of 100 (1–3). A default run costs up to 2 credits.",
+                    "type": "object",
+                    "required": [
+                      "script_name",
+                      "params"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "script_name": {
+                        "const": "sok_products"
+                      },
+                      "params": {
+                        "type": "object",
+                        "properties": {
+                          "query": {
+                            "type": "string",
+                            "description": "Search text (e.g. \"süt\"). Combine with category to search inside a category."
+                          },
+                          "category": {
+                            "type": "string",
+                            "description": "Category id from the category tree (e.g. 460) or a category URL (…/sut-ve-sut-urunleri-c-460). Leave query and category empty for the category tree."
+                          },
+                          "page": {
+                            "type": "integer",
+                            "description": "First page to read (100 products each). Pass the previous run's metadata.next_page to continue. Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 100
+                          },
+                          "pages": {
+                            "type": "integer",
+                            "description": "Number of pages to read in this run (1–3). Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 3
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "true → respond 202 with a correlation_id instead of waiting for the result."
+                      }
+                    }
+                  },
+                  {
+                    "title": "hepsiburada",
+                    "description": "Hepsiburada (Turkey), picked with api: search (36 results per page), category-products, product-detail (price, stock, barcode, categories, variants, images, seller), sellers-offers (every seller with price, rating and shipping), store-products (a seller's store), campaign-products (a campaign page), sliders-banners (homepage banners with links) and seller-directory (stores by first letter). Paged APIs read 1–3 pages; continue with metadata.next_page. Cost: 1 credit per request through the datacenter network (each page, product, seller list or directory page). With residential=true every request is 10 credits. A default run costs up to 1 credit.",
+                    "type": "object",
+                    "required": [
+                      "script_name",
+                      "params"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "script_name": {
+                        "const": "hepsiburada"
+                      },
+                      "params": {
+                        "type": "object",
+                        "properties": {
+                          "api": {
+                            "type": "string",
+                            "description": "What to read. Defaults to search.",
+                            "enum": [
+                              "search",
+                              "category-products",
+                              "product-detail",
+                              "sellers-offers",
+                              "store-products",
+                              "campaign-products",
+                              "sliders-banners",
+                              "seller-directory"
+                            ],
+                            "default": "search"
+                          },
+                          "query": {
+                            "type": "string",
+                            "description": "Search text, for api=search (e.g. \"airpods\")."
+                          },
+                          "category": {
+                            "type": "string",
+                            "description": "Category id or URL (…/cep-telefonlari-c-371965), for api=category-products."
+                          },
+                          "product": {
+                            "type": "string",
+                            "description": "Product SKU (e.g. \"HBCV0000823QX8\") or product URL, for api=product-detail and sellers-offers."
+                          },
+                          "store": {
+                            "type": "string",
+                            "description": "Store name (hepsiburada.com/magaza/<store>) or URL, for api=store-products."
+                          },
+                          "campaign": {
+                            "type": "string",
+                            "description": "Campaign page name (hepsiburada.com/kampanyalar/<name>) or URL, for api=campaign-products. sliders-banners lists the current campaign links."
+                          },
+                          "letter": {
+                            "type": "string",
+                            "description": "First letter of the store names (a–z, ç, ğ, ı, ö, ş, ü or \"0-9\"), for api=seller-directory. Defaults to a."
+                          },
+                          "page": {
+                            "type": "integer",
+                            "description": "First page to read, for the paged APIs. Pass the previous run's metadata.next_page to continue. Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 50
+                          },
+                          "pages": {
+                            "type": "integer",
+                            "description": "Pages to read in this run (1–3), for the paged APIs. Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 3
+                          },
+                          "residential": {
+                            "type": "boolean",
+                            "description": "Send every request through the residential network: 10 credits per request instead of 1. Use it only if datacenter runs keep failing.",
+                            "default": false
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "true → respond 202 with a correlation_id instead of waiting for the result."
+                      }
+                    }
+                  },
+                  {
+                    "title": "akakce",
+                    "description": "Akakçe (akakce.com), Turkey's price comparison site, picked with api: search (products for a search text or barcode with the cheapest price and number of sellers), category-products (a category page's products), sellers-offers (one product with every seller's price, shipping, installments, stock, delivery, marketplace and store) and brochures (current retailer brochures, or with brochure one brochure's pages and every product on them with its price). Search and category read 1–3 pages; continue with metadata.next_page. Cost: 10 credits per request: Akakçe only answers residential IPs, so every page, product or brochure is read through them. A default run costs up to 10 credits.",
+                    "type": "object",
+                    "required": [
+                      "script_name",
+                      "params"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "script_name": {
+                        "const": "akakce"
+                      },
+                      "params": {
+                        "type": "object",
+                        "properties": {
+                          "api": {
+                            "type": "string",
+                            "description": "What to read. Defaults to search.",
+                            "enum": [
+                              "search",
+                              "category-products",
+                              "sellers-offers",
+                              "brochures"
+                            ],
+                            "default": "search"
+                          },
+                          "query": {
+                            "type": "string",
+                            "description": "Search text or barcode, for api=search (e.g. \"iphone 16\")."
+                          },
+                          "category": {
+                            "type": "string",
+                            "description": "Category page URL or path, for api=category-products (e.g. \"https://www.akakce.com/klima/duvar-tipi.html\")."
+                          },
+                          "product": {
+                            "type": "string",
+                            "description": "Akakçe product id (e.g. \"936671148\") or product URL (…-fiyati,936671148.html), for api=sellers-offers."
+                          },
+                          "retailer": {
+                            "type": "string",
+                            "description": "Only this retailer's brochures, for api=brochures (e.g. \"a101\", \"bim\", \"sok\")."
+                          },
+                          "brochure": {
+                            "type": "string",
+                            "description": "A brochure URL (akakce.com/brosurler/…-67317), for api=brochures: its pages and products."
+                          },
+                          "page": {
+                            "type": "integer",
+                            "description": "First page to read, for search and category-products. Pass the previous run's metadata.next_page to continue. Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 100
+                          },
+                          "pages": {
+                            "type": "integer",
+                            "description": "Pages to read in this run (1–3), for search and category-products. Defaults to 1.",
+                            "default": 1,
+                            "minimum": 1,
+                            "maximum": 3
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      },
+                      "async": {
+                        "type": "boolean",
+                        "description": "true → respond 202 with a correlation_id instead of waiting for the result."
+                      }
+                    }
+                  },
+                  {
                     "title": "car_prices",
                     "description": "New-car prices from each car brand's own website, per country: every model and version (trim, engine, gearbox, power) with list and campaign price, the model list with starting prices, current campaigns and official price list PDFs. Cost: 1 credit per request the run sends; most runs send 1–10, a run never sends more than 30. A default run costs up to 30 credits.",
                     "type": "object",
@@ -780,7 +2241,7 @@
                   },
                   {
                     "title": "ev_stations",
-                    "description": "EV charging stations from each charging operator's own public map, per country: location, address, connectors and power, live availability where the operator publishes it, and charging tariffs. Cost: 1 credit per request the run sends; most runs send 1–5, a run never sends more than 30. A default run costs up to 30 credits.",
+                    "description": "EV charging stations from each charging operator's own public map, per country: location, address, connectors and power, live availability where the operator publishes it, and charging tariffs. Cost: 1 credit per request the run sends; most runs send 1–5, a run never sends more than 30. Tesla Charge reads a country as map tiles: a full station list is 2–75 requests (most countries under 40; the United States is read in part, up to 200), and live status or prices are 1 more request per site (at most 25 per run). A default run costs up to 30 credits.",
                     "type": "object",
                     "required": [
                       "script_name",
@@ -819,7 +2280,7 @@
                           },
                           "station": {
                             "type": "string",
-                            "description": "Station id, for station-detail."
+                            "description": "Station id or name. For station-detail; for Tesla Charge, a site id from station-list reads that one site with one request."
                           }
                         },
                         "required": [
@@ -835,7 +2296,7 @@
                   },
                   {
                     "title": "url_scraper",
-                    "description": "Scrape any URL — Markdown, raw or cleaned HTML, links, every image the page references (grouped by where it was found), the page's own structured data (JSON-LD, microdata, meta tags), exactly the fields you ask for as JSON, and screenshots. Blocked requests are retried automatically. Cost: 1 credit per request: the page, plus 1 for a screenshot. With residential=true every request is 10 credits. JSON extraction (extract_schema, extract_fields or extract_prompt) adds 4 credits per 60,000 characters of page text, so most pages cost 5 credits in all. A default run costs up to 1 credit.",
+                    "description": "Scrape any URL — Markdown, raw or cleaned HTML, links, every image the page references (grouped by where it was found), the page's own structured data (JSON-LD, microdata, meta tags), exactly the fields you ask for as JSON, and screenshots. Blocked requests are retried automatically. Cost: 1 credit per request: the page, plus 1 for a screenshot. With residential=true every request is 10 credits. akakce.com pages are always read through residential IPs, so they are 10 credits per request. JSON extraction (extract_schema, extract_fields or extract_prompt) adds 4 credits per 60,000 characters of page text, so most pages cost 5 credits in all. A default run costs up to 1 credit.",
                     "type": "object",
                     "required": [
                       "script_name",
@@ -1134,6 +2595,10 @@
                 "google_ads_keyword_planner",
                 "amazon_search",
                 "trendyol_reviews",
+                "linkedin_jobs",
+                "linkedin_job_detail",
+                "linkedin_company",
+                "linkedin_post",
                 "amazon_product_detail",
                 "trendyol_search",
                 "trendyol_store_products",
@@ -1141,6 +2606,20 @@
                 "shopify_products",
                 "inditex_products",
                 "migros_products",
+                "gulf_store_products",
+                "akinon_products",
+                "ticimax_products",
+                "mango_products",
+                "dominos_tr",
+                "trendyol_go_food",
+                "yemeksepeti",
+                "vehicle_listings",
+                "hybris_products",
+                "magento_products",
+                "brand_store_products",
+                "sok_products",
+                "hepsiburada",
+                "akakce",
                 "car_prices",
                 "ev_stations",
                 "url_scraper"

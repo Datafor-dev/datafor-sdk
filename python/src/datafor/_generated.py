@@ -2,7 +2,7 @@
 #
 # To update it, refresh ../openapi.json from https://datafor.dev/openapi.json and run
 #     python scripts/generate.py
-# Spec: Datafor API 1.1.0, 15 scripts.
+# Spec: Datafor API 1.1.0, 33 scripts.
 
 """Typed parameters and one method per datafor.dev script. Generated from openapi.json."""
 
@@ -21,6 +21,12 @@ __all__ = [
     "AmazonSearchCountry",
     "TrendyolReviewsParams",
     "TrendyolReviewsSort",
+    "LinkedinJobsParams",
+    "LinkedinJobsPostedWithin",
+    "LinkedinJobsSort",
+    "LinkedinJobDetailParams",
+    "LinkedinCompanyParams",
+    "LinkedinPostParams",
     "AmazonProductDetailParams",
     "AmazonProductDetailCountry",
     "TrendyolSearchParams",
@@ -34,6 +40,40 @@ __all__ = [
     "MigrosProductsParams",
     "MigrosProductsBrand",
     "MigrosProductsSort",
+    "GulfStoreProductsParams",
+    "GulfStoreProductsStore",
+    "AkinonProductsParams",
+    "AkinonProductsStore",
+    "AkinonProductsSort",
+    "TicimaxProductsParams",
+    "TicimaxProductsStore",
+    "TicimaxProductsSort",
+    "MangoProductsParams",
+    "MangoProductsCountry",
+    "DominosTrParams",
+    "DominosTrApi",
+    "DominosTrServiceType",
+    "TrendyolGoFoodParams",
+    "TrendyolGoFoodApi",
+    "TrendyolGoFoodSort",
+    "YemeksepetiParams",
+    "YemeksepetiApi",
+    "VehicleListingsParams",
+    "VehicleListingsSource",
+    "VehicleListingsApi",
+    "VehicleListingsSort",
+    "HybrisProductsParams",
+    "HybrisProductsStore",
+    "MagentoProductsParams",
+    "MagentoProductsStore",
+    "BrandStoreProductsParams",
+    "BrandStoreProductsBrand",
+    "BrandStoreProductsApi",
+    "SokProductsParams",
+    "HepsiburadaParams",
+    "HepsiburadaApi",
+    "AkakceParams",
+    "AkakceApi",
     "CarPricesParams",
     "CarPricesApi",
     "EvStationsParams",
@@ -49,6 +89,10 @@ ScriptName: TypeAlias = Literal[
     "google_ads_keyword_planner",
     "amazon_search",
     "trendyol_reviews",
+    "linkedin_jobs",
+    "linkedin_job_detail",
+    "linkedin_company",
+    "linkedin_post",
     "amazon_product_detail",
     "trendyol_search",
     "trendyol_store_products",
@@ -56,6 +100,20 @@ ScriptName: TypeAlias = Literal[
     "shopify_products",
     "inditex_products",
     "migros_products",
+    "gulf_store_products",
+    "akinon_products",
+    "ticimax_products",
+    "mango_products",
+    "dominos_tr",
+    "trendyol_go_food",
+    "yemeksepeti",
+    "vehicle_listings",
+    "hybris_products",
+    "magento_products",
+    "brand_store_products",
+    "sok_products",
+    "hepsiburada",
+    "akakce",
     "car_prices",
     "ev_stations",
     "url_scraper",
@@ -68,6 +126,10 @@ SCRIPT_NAMES: tuple[str, ...] = (
     "google_ads_keyword_planner",
     "amazon_search",
     "trendyol_reviews",
+    "linkedin_jobs",
+    "linkedin_job_detail",
+    "linkedin_company",
+    "linkedin_post",
     "amazon_product_detail",
     "trendyol_search",
     "trendyol_store_products",
@@ -75,6 +137,20 @@ SCRIPT_NAMES: tuple[str, ...] = (
     "shopify_products",
     "inditex_products",
     "migros_products",
+    "gulf_store_products",
+    "akinon_products",
+    "ticimax_products",
+    "mango_products",
+    "dominos_tr",
+    "trendyol_go_food",
+    "yemeksepeti",
+    "vehicle_listings",
+    "hybris_products",
+    "magento_products",
+    "brand_store_products",
+    "sok_products",
+    "hepsiburada",
+    "akakce",
     "car_prices",
     "ev_stations",
     "url_scraper",
@@ -116,6 +192,12 @@ AmazonSearchCountry: TypeAlias = Literal[
 
 TrendyolReviewsSort: TypeAlias = Literal["relevance", "newest", "recently_updated"]
 """Values of ``sort`` for ``trendyol_reviews``."""
+
+LinkedinJobsPostedWithin: TypeAlias = Literal["any", "day", "week", "month"]
+"""Values of ``posted_within`` for ``linkedin_jobs``."""
+
+LinkedinJobsSort: TypeAlias = Literal["relevance", "newest"]
+"""Values of ``sort`` for ``linkedin_jobs``."""
 
 AmazonProductDetailCountry: TypeAlias = Literal[
     "us",
@@ -188,6 +270,322 @@ MigrosProductsSort: TypeAlias = Literal[
     "discount_amount",
 ]
 """Values of ``sort`` for ``migros_products``."""
+
+GulfStoreProductsStore: TypeAlias = Literal["sharaf", "xcite", "safathome"]
+"""Values of ``store`` for ``gulf_store_products``."""
+
+AkinonProductsStore: TypeAlias = Literal[
+    "koton",
+    "koton-ae",
+    "koton-qa",
+    "koton-om",
+    "koton-sa",
+    "koton-kz",
+    "koton-ro",
+    "koton-rs",
+    "koton-ru",
+    "flormar",
+    "mudo",
+    "atasay",
+    "dsdamat",
+    "damattween",
+    "gap",
+    "marksandspencer",
+    "chakra",
+    "evidea",
+    "gant",
+    "kiko",
+    "madamecoco",
+    "spx",
+    "tefal",
+    "wmf",
+    "underarmour",
+    "bikaldi",
+    "birkenstock",
+    "atelierrebul",
+    "cartersoshkosh",
+    "edwards",
+    "intersport",
+    "gsstore",
+    "nautica",
+    "penti-ro",
+    "storish",
+    "twigy",
+    "barcin",
+    "lacoste",
+    "lacoste-cz",
+    "lacoste-hu",
+    "lacoste-pl",
+    "lacoste-sk",
+    "lacoste-ua",
+    "cacharel",
+    "pierrecardin",
+    "converse",
+    "fashfed",
+    "superstep",
+    "sportive",
+    "superkids",
+    "occasion",
+    "sporjinal",
+    "maccosmetics",
+    "madparfum",
+    "minycenter",
+    "panco",
+    "yatsan",
+    "zsazsazsu",
+    "cityhyper",
+    "clarks-sa",
+    "clarks-qa",
+    "etoile",
+    "whites",
+]
+"""Values of ``store`` for ``akinon_products``."""
+
+AkinonProductsSort: TypeAlias = Literal["price_asc", "price_desc"]
+"""Values of ``sort`` for ``akinon_products``."""
+
+TicimaxProductsStore: TypeAlias = Literal[
+    "victoriassecret",
+    "englishhome",
+    "suvari",
+    "avva",
+    "petburada",
+    "kumtel",
+    "karakoygulluoglu",
+    "tugbakuruyemis",
+    "desa",
+    "asics",
+    "bambi",
+    "bgstore",
+    "denizbutik",
+    "elleshoes",
+    "evofone",
+    "quadran",
+    "samsonite",
+    "schafer",
+    "schwarzkopf",
+    "trabzonspor",
+    "vakifmagaza",
+    "arzusabanci",
+    "shayakahve",
+    "bathandbodyworks",
+    "salomon",
+    "leecooper",
+    "eyupsabrituncer",
+    "armine",
+    "awox",
+    "porland",
+    "setre",
+    "tekzen",
+    "tudors",
+]
+"""Values of ``store`` for ``ticimax_products``."""
+
+TicimaxProductsSort: TypeAlias = Literal[
+    "default",
+    "newest",
+    "price_asc",
+    "price_desc",
+    "best_selling",
+    "discount",
+]
+"""Values of ``sort`` for ``ticimax_products``."""
+
+MangoProductsCountry: TypeAlias = Literal[
+    "ad",
+    "ae",
+    "al",
+    "am",
+    "at",
+    "au",
+    "az",
+    "ba",
+    "be",
+    "bg",
+    "bh",
+    "by",
+    "ca",
+    "ch",
+    "cn",
+    "co",
+    "cr",
+    "cy",
+    "cz",
+    "de",
+    "dk",
+    "do",
+    "ee",
+    "eg",
+    "es",
+    "fi",
+    "fr",
+    "gb",
+    "ge",
+    "gr",
+    "hk",
+    "hr",
+    "hu",
+    "id",
+    "ie",
+    "il",
+    "in",
+    "is",
+    "it",
+    "jo",
+    "jp",
+    "kr",
+    "kw",
+    "kz",
+    "lb",
+    "lt",
+    "lu",
+    "lv",
+    "ma",
+    "md",
+    "me",
+    "mk",
+    "mt",
+    "mx",
+    "my",
+    "nl",
+    "no",
+    "nz",
+    "om",
+    "pa",
+    "ph",
+    "pl",
+    "pt",
+    "qa",
+    "ro",
+    "rs",
+    "ru",
+    "sa",
+    "se",
+    "sg",
+    "si",
+    "sk",
+    "th",
+    "tn",
+    "tr",
+    "tw",
+    "ua",
+    "us",
+    "uz",
+    "vn",
+    "xk",
+    "za",
+]
+"""Values of ``country`` for ``mango_products``."""
+
+DominosTrApi: TypeAlias = Literal[
+    "store-list",
+    "delivery-zones",
+    "restaurant-menu",
+    "campaigns",
+    "categories",
+]
+"""Values of ``api`` for ``dominos_tr``."""
+
+DominosTrServiceType: TypeAlias = Literal["delivery", "carry_out"]
+"""Values of ``service_type`` for ``dominos_tr``."""
+
+TrendyolGoFoodApi: TypeAlias = Literal[
+    "restaurant-list",
+    "restaurant-menu",
+    "reviews",
+    "campaigns",
+    "categories",
+]
+"""Values of ``api`` for ``trendyol_go_food``."""
+
+TrendyolGoFoodSort: TypeAlias = Literal[
+    "recommended",
+    "name",
+    "rating",
+    "distance",
+    "rating_count",
+]
+"""Values of ``sort`` for ``trendyol_go_food``."""
+
+YemeksepetiApi: TypeAlias = Literal[
+    "restaurant-list",
+    "restaurant-menu",
+    "reviews",
+    "campaigns",
+    "categories",
+    "market-categories",
+    "market-category-products",
+]
+"""Values of ``api`` for ``yemeksepeti``."""
+
+VehicleListingsSource: TypeAlias = Literal["qmotor", "qatar-living", "qatar-sale", "motery"]
+"""Values of ``source`` for ``vehicle_listings``."""
+
+VehicleListingsApi: TypeAlias = Literal[
+    "listings",
+    "listing-detail",
+    "store-list",
+    "model-list",
+    "model-detail",
+]
+"""Values of ``api`` for ``vehicle_listings``."""
+
+VehicleListingsSort: TypeAlias = Literal[
+    "newest",
+    "oldest",
+    "price_asc",
+    "price_desc",
+    "year_desc",
+    "year_asc",
+]
+"""Values of ``sort`` for ``vehicle_listings``."""
+
+HybrisProductsStore: TypeAlias = Literal["koctas", "penti", "mopas", "avansas", "adl"]
+"""Values of ``store`` for ``hybris_products``."""
+
+MagentoProductsStore: TypeAlias = Literal["rossmann", "armaganoyuncak", "gait"]
+"""Values of ``store`` for ``magento_products``."""
+
+BrandStoreProductsBrand: TypeAlias = Literal[
+    "beymenclub",
+    "cagri",
+    "colins",
+    "defacto",
+    "file",
+    "goldenrose",
+    "levis",
+    "lime",
+    "network",
+    "sinapirlanta",
+    "yargici",
+]
+"""Values of ``brand`` for ``brand_store_products``."""
+
+BrandStoreProductsApi: TypeAlias = Literal[
+    "categories",
+    "category-products",
+    "new-arrivals",
+    "product-detail",
+    "sliders-banners",
+    "campaigns",
+    "price-list",
+]
+"""Values of ``api`` for ``brand_store_products``."""
+
+HepsiburadaApi: TypeAlias = Literal[
+    "search",
+    "category-products",
+    "product-detail",
+    "sellers-offers",
+    "store-products",
+    "campaign-products",
+    "sliders-banners",
+    "seller-directory",
+]
+"""Values of ``api`` for ``hepsiburada``."""
+
+AkakceApi: TypeAlias = Literal["search", "category-products", "sellers-offers", "brochures"]
+"""Values of ``api`` for ``akakce``."""
 
 CarPricesApi: TypeAlias = Literal[
     "price-list",
@@ -353,6 +751,113 @@ class TrendyolReviewsParams(TypedDict):
 
     pages: NotRequired[int]
     """Number of pages to read in this run (1–3). Defaults to 1."""
+
+
+class LinkedinJobsParams(TypedDict):
+    """Parameters of ``linkedin_jobs``, for ``client.run("linkedin_jobs", params)``.
+
+    LinkedIn job search as a logged-out visitor sees it: keywords, location and company,
+    with LinkedIn's date posted, job type, experience level and on-site/remote/hybrid
+    filters. Each job has its title, company, location, posting date, salary when shown
+    and link, 10 per page; continue with metadata.next_page. Read each job's description
+    with linkedin_job_detail. Cost: 1 credit per page of 10 jobs (1–10 pages per run). A
+    default run costs up to 1 credit.
+    """
+
+    keywords: NotRequired[str]
+    """Job title, skill or company to search for, e.g. "data engineer". Give keywords,
+    location, geo_id or company_ids.
+    """
+
+    location: NotRequired[str]
+    """City, region or country as written on LinkedIn, e.g. "Istanbul", "Germany",
+    "Worldwide".
+    """
+
+    geo_id: NotRequired[str]
+    """LinkedIn location id instead of location text (the geoId in a LinkedIn jobs URL),
+    e.g. 102105699 for Türkiye.
+    """
+
+    company_ids: NotRequired[str]
+    """Only jobs at these companies: comma-separated LinkedIn company ids
+    (linkedin_company returns them as job_company_ids).
+    """
+
+    posted_within: NotRequired[LinkedinJobsPostedWithin]
+    """Date posted: any, day (past 24 hours), week, month. Defaults to any."""
+
+    job_type: NotRequired[str]
+    """Comma-separated job types: full_time, part_time, contract, temporary, internship,
+    volunteer, other.
+    """
+
+    experience: NotRequired[str]
+    """Comma-separated experience levels: internship, entry, associate, mid_senior,
+    director, executive.
+    """
+
+    workplace: NotRequired[str]
+    """Comma-separated workplace types: on_site, remote, hybrid."""
+
+    sort: NotRequired[LinkedinJobsSort]
+    """relevance or newest. Defaults to relevance."""
+
+    page: NotRequired[int]
+    """First page to read (10 jobs each). Pass the previous run's metadata.next_page to
+    continue. Defaults to 1. Range: 1–100.
+    """
+
+    pages: NotRequired[int]
+    """Number of pages to read in this run (1–10). Defaults to 1."""
+
+
+class LinkedinJobDetailParams(TypedDict):
+    """Parameters of ``linkedin_job_detail``, for
+    ``client.run("linkedin_job_detail", params)``.
+
+    One LinkedIn job posting: title, company, location, when it was posted, number of
+    applicants, the full description (text and HTML), and seniority level, employment
+    type, job function and industries. Cost: 1 credit per job. A default run costs up to
+    1 credit.
+    """
+
+    job: str
+    """LinkedIn job id (e.g. "4499335795") or a job URL (linkedin.com/jobs/view/…).
+    Required.
+    """
+
+
+class LinkedinCompanyParams(TypedDict):
+    """Parameters of ``linkedin_company``, for
+    ``client.run("linkedin_company", params)``.
+
+    A LinkedIn company, school or showcase page: description, industry, size band,
+    employees on LinkedIn, followers, headquarters and address, type, founding year,
+    specialties, website, logo, similar and affiliated pages, its latest public posts,
+    and the company ids to pass to linkedin_jobs for its open jobs. Cost: 1 credit per
+    company. A default run costs up to 1 credit.
+    """
+
+    company: str
+    """The company's LinkedIn page name, the part after linkedin.com/company/ (e.g.
+    "microsoft"), or the page URL; /school/ and /showcase/ URLs work too. Required.
+    """
+
+
+class LinkedinPostParams(TypedDict):
+    """Parameters of ``linkedin_post``, for ``client.run("linkedin_post", params)``.
+
+    One public LinkedIn post or article: author, text, publish date, likes and comment
+    counts, images or video, and the comments LinkedIn shows publicly (text, date,
+    likes; commenters' names are not returned). Cost: 1 credit per post. A default run
+    costs up to 1 credit.
+    """
+
+    post: str
+    """Public post or article URL: linkedin.com/posts/…,
+    linkedin.com/feed/update/urn:li:activity:… or linkedin.com/pulse/…. Required.
+    """
 
 
 class AmazonProductDetailParams(TypedDict):
@@ -547,6 +1052,711 @@ class MigrosProductsParams(TypedDict):
     """Number of pages to read in this run (1–3). Defaults to 1."""
 
 
+class GulfStoreProductsParams(TypedDict):
+    """Parameters of ``gulf_store_products``, for
+    ``client.run("gulf_store_products", params)``.
+
+    Sharaf DG (UAE), Xcite and Safat Home (Kuwait). Without query, category, brand or
+    product: the store's category list with product counts. With query, category and/or
+    brand: products with price, regular price, discount, stock, brand, categories and
+    model number, 48 per page; continue with metadata.next_page. With product (SKU or
+    product URL): that product with its specifications and, for Sharaf, the stores that
+    have it in stock. Cost: 1 credit per request: the category list or one product is 1;
+    products are 1 per page of 48 (1–3). A default run costs up to 1 credit.
+    """
+
+    store: GulfStoreProductsStore
+    """sharaf (Sharaf DG, UAE), xcite (Xcite, Kuwait) or safathome (Safat Home, Kuwait).
+    Required.
+    """
+
+    query: NotRequired[str]
+    """Search text (e.g. "samsung tv"). Combine with category or brand to narrow it."""
+
+    category: NotRequired[str]
+    """A category exactly as the category list gives it (e.g. "Mobiles & Tablets", or
+    "Phones & Personal Audio > Mobile Phones" for Xcite and Safat Home).
+    """
+
+    brand: NotRequired[str]
+    """Only this brand, as the store writes it (e.g. "Apple", "SAMSUNG")."""
+
+    product: NotRequired[str]
+    """One product: its SKU (as returned in products) or its URL on the store. Other
+    parameters are ignored.
+    """
+
+    page: NotRequired[int]
+    """First page to read (48 products each). Pass the previous run's metadata.next_page
+    to continue. Defaults to 1. Range: 1–100.
+    """
+
+    pages: NotRequired[int]
+    """Number of pages to read in this run (1–3). Defaults to 1."""
+
+
+class AkinonProductsParams(TypedDict):
+    """Parameters of ``akinon_products``, for ``client.run("akinon_products", params)``.
+
+    Stores built on Akinon, each its own catalog: Koton (Turkey, UAE, Qatar, Oman, Saudi
+    Arabia, Kazakhstan, Romania, Serbia, Russia), Lacoste (Turkey, Czechia, Hungary,
+    Poland, Slovakia, Ukraine), Gap Türkiye, Marks & Spencer Türkiye, Sportive,
+    SuperStep, FashFed, Mudo, Flormar, Atasay, City Hyper (Kuwait), Clarks (Saudi
+    Arabia, Qatar), Whites Pharmacy and more (store lists them all). Without query,
+    category, product or a flag: the store's category menu. With query, category or
+    new_arrivals: products with price, regular price, discount, stock, colour, size and
+    running basket offers, 100 per page; continue with metadata.next_page. With product
+    (URL or id): that product with every size/colour variant and its stock.
+    campaigns=true: the running basket offers with their dates and the campaign pages.
+    banners=true: homepage sliders and banners (Next.js stores). Cost: 1 credit per
+    request: the menu or one product is 1; products are 1 per page of 100 (1–3), plus 1
+    when new_arrivals switches to the store's own newest sort; campaigns 2; banners up
+    to 7. A default run costs up to 1 credit.
+    """
+
+    store: AkinonProductsStore
+    """Store key (e.g. koton, koton-ae, lacoste-pl, gap, sportive, cityhyper). Its
+    domain works too (e.g. gap.com.tr). One of: "koton", "koton-ae", "koton-qa",
+    "koton-om", "koton-sa", "koton-kz", "koton-ro", "koton-rs", "koton-ru", "flormar",
+    "mudo", "atasay", "dsdamat", "damattween", "gap", "marksandspencer", "chakra",
+    "evidea", "gant", "kiko", "madamecoco", "spx", "tefal", "wmf", "underarmour",
+    "bikaldi", "birkenstock", "atelierrebul", "cartersoshkosh", "edwards", "intersport",
+    "gsstore", "nautica", "penti-ro", "storish", "twigy", "barcin", "lacoste",
+    "lacoste-cz", "lacoste-hu", "lacoste-pl", "lacoste-sk", "lacoste-ua", "cacharel",
+    "pierrecardin", "converse", "fashfed", "superstep", "sportive", "superkids",
+    "occasion", "sporjinal", "maccosmetics", "madparfum", "minycenter", "panco",
+    "yatsan", "zsazsazsu", "cityhyper", "clarks-sa", "clarks-qa", "etoile", "whites".
+    Required.
+    """
+
+    query: NotRequired[str]
+    """Search text (e.g. "elbise"). Combine with category to search inside a category."""
+
+    category: NotRequired[str]
+    """A category: its URL or path from the category menu (e.g. "/kadin-elbise/"), or a
+    numeric category id.
+    """
+
+    new_arrivals: NotRequired[bool]
+    """Newest products first (the store's own "new arrivals" sort). Combine with
+    category for one category. Default: False.
+    """
+
+    sort: NotRequired[AkinonProductsSort]
+    """price_asc or price_desc. Defaults to the store's own order."""
+
+    product: NotRequired[str]
+    """One product: its URL on the store, its path or its numeric id. Returns every
+    variant (size, colour) with stock. Other parameters are ignored.
+    """
+
+    campaigns: NotRequired[bool]
+    """The store's running basket offers (label, start and end) and its campaign pages
+    from the menu. Default: False.
+    """
+
+    banners: NotRequired[bool]
+    """Homepage sliders and banners (title, link, desktop and mobile image). Next.js
+    stores only. Default: False.
+    """
+
+    page: NotRequired[int]
+    """First page to read (100 products each). Pass the previous run's
+    metadata.next_page to continue. Defaults to 1. Range: 1–250.
+    """
+
+    pages: NotRequired[int]
+    """Number of pages to read in this run (1–3). Defaults to 1."""
+
+
+class TicimaxProductsParams(TypedDict):
+    """Parameters of ``ticimax_products``, for
+    ``client.run("ticimax_products", params)``.
+
+    Turkish brand stores built on Ticimax, each its own catalog: English Home,
+    Victoria's Secret, Avva, Süvari, Desa, Samsonite, Tekzen, Porland, Petburada, Lee
+    Cooper, Salomon, Tudors and more (store lists them all). Without query, category,
+    product, sort or a flag: the store's category list. With query, category, sort,
+    new_arrivals or on_sale: products with price, regular price, discount, stock and
+    labels, 48 per page; continue with metadata.next_page. sort=newest lists the newest
+    products on every store. With product (URL or id): that product with description,
+    images, specifications and every variant. urls_only=true: product URLs from the
+    store's sitemap. Cost: 1 credit per request: the category list is 1; products are 1
+    per page of 48 (1–3), plus up to 2 to find a category from its URL; one product 1–4;
+    urls_only 2. A default run costs up to 1 credit.
+    """
+
+    store: TicimaxProductsStore
+    """Store key (e.g. englishhome, avva, tekzen, victoriassecret). Its domain works too
+    (e.g. tekzen.com.tr). One of: "victoriassecret", "englishhome", "suvari", "avva",
+    "petburada", "kumtel", "karakoygulluoglu", "tugbakuruyemis", "desa", "asics",
+    "bambi", "bgstore", "denizbutik", "elleshoes", "evofone", "quadran", "samsonite",
+    "schafer", "schwarzkopf", "trabzonspor", "vakifmagaza", "arzusabanci", "shayakahve",
+    "bathandbodyworks", "salomon", "leecooper", "eyupsabrituncer", "armine", "awox",
+    "porland", "setre", "tekzen", "tudors". Required.
+    """
+
+    query: NotRequired[str]
+    """Search text (e.g. "nevresim"). Combine with category, on_sale or new_arrivals."""
+
+    category: NotRequired[str]
+    """A category id from the category list, or a category or brand page URL or path on
+    the store.
+    """
+
+    sort: NotRequired[TicimaxProductsSort]
+    """newest, price_asc, price_desc, best_selling, discount or default. On its own it
+    lists the whole store in that order.
+    """
+
+    new_arrivals: NotRequired[bool]
+    """Only products the store flags as new (some stores flag none: use sort=newest
+    there). Default: False.
+    """
+
+    on_sale: NotRequired[bool]
+    """Only discounted products. Default: False."""
+
+    product: NotRequired[str]
+    """One product: its URL on the store or its numeric id. Returns every variant with
+    its stock. Other parameters are ignored.
+    """
+
+    urls_only: NotRequired[bool]
+    """Product URLs with their last change date from the store's sitemap; page picks the
+    sitemap file. Default: False.
+    """
+
+    page: NotRequired[int]
+    """First page to read (48 products each). Pass the previous run's metadata.next_page
+    to continue. Defaults to 1. Range: 1–100.
+    """
+
+    pages: NotRequired[int]
+    """Number of pages to read in this run (1–3). Defaults to 1."""
+
+
+class MangoProductsParams(TypedDict):
+    """Parameters of ``mango_products``, for ``client.run("mango_products", params)``.
+
+    Mango (shop.mango.com) in 82 countries, each its own catalog. Without category,
+    new_arrivals or product: the country's category tree (catalog ids). With category or
+    new_arrivals: products with name, colours, sizes, price, regular price and discount
+    (up to 24 per run; continue with metadata.next_page), or with ids_only=true product
+    ids, colours and images, 100 per page. With product (id or product URL): every
+    colour with its images, sizes and price. Mango publishes no stock data. Cost: 1
+    credit per request: the category tree is 1; one product is 2 (product + price); a
+    list is 1 plus 2 per product (up to 49 for 24 products), or 1 per page of 100 ids
+    with ids_only. A default run costs up to 1 credit.
+    """
+
+    country: MangoProductsCountry
+    """Country code (ISO-2, e.g. tr, de, us, ae). One of: "ad", "ae", "al", "am", "at",
+    "au", "az", "ba", "be", "bg", "bh", "by", "ca", "ch", "cn", "co", "cr", "cy", "cz",
+    "de", "dk", "do", "ee", "eg", "es", "fi", "fr", "gb", "ge", "gr", "hk", "hr", "hu",
+    "id", "ie", "il", "in", "is", "it", "jo", "jp", "kr", "kw", "kz", "lb", "lt", "lu",
+    "lv", "ma", "md", "me", "mk", "mt", "mx", "my", "nl", "no", "nz", "om", "pa", "ph",
+    "pl", "pt", "qa", "ro", "rs", "ru", "sa", "se", "sg", "si", "sk", "th", "tn", "tr",
+    "tw", "ua", "us", "uz", "vn", "xk", "za". Required.
+    """
+
+    category: NotRequired[str]
+    """A catalog id from the category tree (e.g. "prendas_she.abrigos"). Other new-in
+    lists: nuevo_he (men), nuevo_kidsA, nuevo_home….
+    """
+
+    new_arrivals: NotRequired[bool]
+    """The country's "New now" list (women; nuevo). Wins over category. Default: False."""
+
+    product: NotRequired[str]
+    """One product: its id or its shop.mango.com URL. Other parameters are ignored."""
+
+    ids_only: NotRequired[bool]
+    """Only product ids, colours and images, 100 per page (1 credit per page). Default:
+    False.
+    """
+
+    limit: NotRequired[int]
+    """Products read in full per run (1–24, 2 credits each). Defaults to 24."""
+
+    page: NotRequired[int]
+    """Page to read: a slice of `limit` products, or with ids_only a page of 100 ids.
+    Pass the previous run's metadata.next_page to continue. Defaults to 1. Range: 1–100.
+    """
+
+    pages: NotRequired[int]
+    """With ids_only: pages of 100 ids to read (1–3). Defaults to 1."""
+
+
+class DominosTrParams(TypedDict):
+    """Parameters of ``dominos_tr``, for ``client.run("dominos_tr", params)``.
+
+    Domino's Pizza Turkey (dominos.com.tr). api=store-list: stores by city, district and
+    neighbourhood with address, phone, hours, delivery time, ratings and payment methods
+    (without a city: every city and store; with a city: its districts).
+    api=delivery-zones: each store's delivery polygon and, with latitude/longitude,
+    which stores deliver there. api=restaurant-menu, campaigns or categories: one
+    store's menu with prices (store id from store-list). Cost: 1 credit per request:
+    most runs are 1; a district given by name adds 1. A default run costs up to 3
+    credits.
+    """
+
+    api: NotRequired[DominosTrApi]
+    """store-list (default), delivery-zones, restaurant-menu, campaigns or categories."""
+
+    city: NotRequired[str]
+    """Province name or plate code (e.g. İstanbul or 34)."""
+
+    district: NotRequired[str]
+    """District name or Domino's district id (needs city)."""
+
+    neighbourhood: NotRequired[str]
+    """Neighbourhood name or id (needs district): only the stores serving it."""
+
+    latitude: NotRequired[float]
+    """delivery-zones: the point to check."""
+
+    longitude: NotRequired[float]
+    """delivery-zones: the point to check."""
+
+    store: NotRequired[str]
+    """Store id from store-list (restaurant-menu, campaigns, categories)."""
+
+    category: NotRequired[str]
+    """restaurant-menu: pizzalar, yanurunler or kampanyalar."""
+
+    service_type: NotRequired[DominosTrServiceType]
+    """delivery (default) or carry_out: prices differ."""
+
+
+class TrendyolGoFoodParams(TypedDict):
+    """Parameters of ``trendyol_go_food``, for
+    ``client.run("trendyol_go_food", params)``.
+
+    Trendyol Go Yemek (tgoyemek.com) food delivery, Turkey. api=restaurant-list:
+    restaurants delivering to latitude/longitude, 50 per page, with kitchens, rating,
+    delivery time and fee, minimum basket and promotions; query searches by name or
+    dish. api=restaurant-menu: a restaurant's menu with prices and its scores.
+    api=reviews: reviews with scores and ordered items, 100 per page. api=campaigns: the
+    flash sale, or a restaurant's promotions. api=categories: kitchens and filters at a
+    location. Cost: 1 credit per request: a page of restaurants or reviews, a menu or
+    the categories is 1; page N of restaurants without a cursor reads pages 1…N; a
+    restaurant's campaigns 2. A default run costs up to 1 credit.
+    """
+
+    api: NotRequired[TrendyolGoFoodApi]
+    """restaurant-list (default), restaurant-menu, reviews, campaigns or categories."""
+
+    latitude: NotRequired[float]
+    """Delivery location (needed for every api except reviews)."""
+
+    longitude: NotRequired[float]
+    """Delivery location (needed for every api except reviews)."""
+
+    restaurant: NotRequired[str]
+    """Restaurant id or tgoyemek.com URL (restaurant-menu, reviews; optional for
+    campaigns).
+    """
+
+    query: NotRequired[str]
+    """restaurant-list: search restaurants and dishes."""
+
+    kitchen: NotRequired[str]
+    """restaurant-list: kitchen ids or names, comma-separated (from api=categories)."""
+
+    sort: NotRequired[TrendyolGoFoodSort]
+    """restaurant-list order. One of: "recommended", "name", "rating", "distance",
+    "rating_count".
+    """
+
+    cursor: NotRequired[str]
+    """restaurant-list: metadata.next_cursor of the previous run, with the same other
+    params.
+    """
+
+    page: NotRequired[int]
+    """First page (restaurants 1–10, reviews 1–200). Defaults to 1."""
+
+    pages: NotRequired[int]
+    """Pages to read in this run (1–3). Defaults to 1."""
+
+
+class YemeksepetiParams(TypedDict):
+    """Parameters of ``yemeksepeti``, for ``client.run("yemeksepeti", params)``.
+
+    Yemeksepeti (yemeksepeti.com) food delivery and Yemeksepeti Market (Banabi
+    darkstores), Turkey. api=restaurant-list: restaurants delivering to a location with
+    cuisines, rating, fees, minimum order and deals (continue with
+    metadata.next_cursor). api=restaurant-menu: a restaurant's menu with prices, its
+    campaigns and hours. api=reviews: reviews with ratings, ordered products and
+    replies. api=campaigns, api=categories: deals and cuisines at a location.
+    api=market-categories, api=market-category-products: the nearest darkstore's
+    categories and their products with price, discount and stock. Cost: 1 credit per
+    request: a page of restaurants or reviews, a menu or a category page is 1; the first
+    page of reviews adds 2 for the rating summary; a darkstore run adds up to 2 to find
+    the store and the category. After a Yemeksepeti website release a run may read the
+    site once more to find its new query list (about 2 requests). A default run costs up
+    to 3 credits.
+    """
+
+    api: NotRequired[YemeksepetiApi]
+    """restaurant-list (default), restaurant-menu, reviews, campaigns, categories,
+    market-categories or market-category-products.
+    """
+
+    location: NotRequired[str]
+    """Delivery point as "lat, lng" (e.g. "41.0082, 28.9784"), or pass latitude and
+    longitude.
+    """
+
+    latitude: NotRequired[float]
+    """Delivery point latitude (instead of location)."""
+
+    longitude: NotRequired[float]
+    """Delivery point longitude (instead of location)."""
+
+    restaurant: NotRequired[str]
+    """Restaurant code (e.g. bb6p) or URL: restaurant-menu, reviews, campaigns."""
+
+    cuisine: NotRequired[str]
+    """restaurant-list: cuisine id or name (from api=categories)."""
+
+    store: NotRequired[str]
+    """Market modes: darkstore code or URL (skips the nearest-store lookup)."""
+
+    category: NotRequired[str]
+    """market-category-products: category id or name (from market-categories)."""
+
+    cursor: NotRequired[str]
+    """metadata.next_cursor of the previous run, to continue."""
+
+    pages: NotRequired[int]
+    """Pages to read in this run (1–3). Defaults to 1."""
+
+
+class VehicleListingsParams(TypedDict):
+    """Parameters of ``vehicle_listings``, for
+    ``client.run("vehicle_listings", params)``.
+
+    Gulf car marketplaces and dealer apps, each its own catalog: Qmotor, Qatar Living
+    and Qatar Sale (Qatar) used-car ads, and Motery (Kuwait) dealers with their new-car
+    models. api=listings: ads, 20 per page, with make, model, year, mileage, price,
+    seller type and photo; filter by make, model, year and price and sort where the site
+    allows (Qatar Sale: newest only). api=listing-detail: one ad with description,
+    photos and specs (no seller contact details). Motery: api=store-list (dealers),
+    model-list (a dealer's models), model-detail (trims with prices and specs). Cost: 1
+    credit per request: a page of 20 ads is 1, make, model and year filters add up to 3
+    lookups; an ad, a dealer list or a model is 1–2. A default run costs up to 4
+    credits.
+    """
+
+    source: VehicleListingsSource
+    """qmotor, qatar-living, qatar-sale or motery. Required."""
+
+    api: NotRequired[VehicleListingsApi]
+    """listings or listing-detail (marketplaces); store-list, model-list or model-detail
+    (Motery). Defaults to listings, or store-list for Motery.
+    """
+
+    make: NotRequired[str]
+    """listings: make as the site writes it (e.g. Toyota)."""
+
+    model: NotRequired[str]
+    """listings: model (e.g. Land Cruiser)."""
+
+    year_min: NotRequired[int]
+    """listings: earliest model year. Range: 1900–2100."""
+
+    year_max: NotRequired[int]
+    """listings: latest model year. Range: 1900–2100."""
+
+    price_min: NotRequired[float]
+    """listings: lowest price. Minimum: 0."""
+
+    price_max: NotRequired[float]
+    """listings: highest price. Minimum: 0."""
+
+    sort: NotRequired[VehicleListingsSort]
+    """listings order (each site supports some): newest, oldest, price_asc, price_desc,
+    year_desc, year_asc.
+    """
+
+    listing: NotRequired[str]
+    """listing-detail: ad id, slug or URL; model-detail: model id from model-list."""
+
+    store: NotRequired[str]
+    """Motery model-list: dealer id or brand name (e.g. bmw)."""
+
+    page: NotRequired[int]
+    """First page of ads (20 each). Defaults to 1. Range: 1–500."""
+
+    pages: NotRequired[int]
+    """Pages to read in this run (1–3). Defaults to 1."""
+
+
+class HybrisProductsParams(TypedDict):
+    """Parameters of ``hybris_products``, for ``client.run("hybris_products", params)``.
+
+    Turkish stores built on SAP Commerce (Hybris), each its own catalog: Koçtaş, Penti,
+    Mopaş, Avansas and ADL. Without query, category or product: the category list. With
+    query, category or new_arrivals: products with price, regular price, discount, stock
+    status, brand and categories; continue with metadata.next_page. With product (code
+    or URL): that product with description, images, attributes and variants.
+    product_urls=true: product URLs from the sitemap (not ADL). Cost: 1 credit per
+    request: the category list is 1; products are 1 per results page (1–3); a product
+    1–2; sitemap URLs up to 4. A default run costs up to 1 credit.
+    """
+
+    store: HybrisProductsStore
+    """koctas, penti, mopas, avansas or adl (or the domain). Required."""
+
+    query: NotRequired[str]
+    """Search text (e.g. "boya")."""
+
+    category: NotRequired[str]
+    """Category code or URL from the category list."""
+
+    new_arrivals: NotRequired[bool]
+    """New products (not Avansas). Default: False."""
+
+    product: NotRequired[str]
+    """One product: its code or URL. Other parameters are ignored."""
+
+    product_urls: NotRequired[bool]
+    """Product URLs from the store's sitemap; page picks the sitemap file (not ADL).
+    Default: False.
+    """
+
+    page: NotRequired[int]
+    """First page to read. Pass the previous run's metadata.next_page to continue.
+    Defaults to 1. Range: 1–500.
+    """
+
+    pages: NotRequired[int]
+    """Number of pages to read in this run (1–3). Defaults to 1."""
+
+
+class MagentoProductsParams(TypedDict):
+    """Parameters of ``magento_products``, for
+    ``client.run("magento_products", params)``.
+
+    Stores built on Magento 2, each its own catalog: Rossmann Türkiye, Armağan Oyuncak
+    and Gait (Kuwait). Without query, category or product: the category tree. With
+    query, category or new_arrivals (Rossmann): products with price, regular price,
+    discount, stock and brand, 48 per page. With product (SKU or URL): description,
+    images, rating, options and every variant with its stock. Cost: 1 credit per
+    request: the category tree is 1; products are 1 per page of 48 (1–3); a product 1–2.
+    A default run costs up to 1 credit.
+    """
+
+    store: MagentoProductsStore
+    """rossmann, armaganoyuncak or gait (or the domain). Required."""
+
+    query: NotRequired[str]
+    """Search text (e.g. "şampuan")."""
+
+    category: NotRequired[str]
+    """Category id, URL or path from the category tree."""
+
+    new_arrivals: NotRequired[bool]
+    """Newest products first (Rossmann only). Default: False."""
+
+    product: NotRequired[str]
+    """One product: its SKU or URL. Other parameters are ignored."""
+
+    page: NotRequired[int]
+    """First page to read (48 products each). Defaults to 1. Range: 1–500."""
+
+    pages: NotRequired[int]
+    """Number of pages to read in this run (1–3). Defaults to 1."""
+
+
+class BrandStoreProductsParams(TypedDict):
+    """Parameters of ``brand_store_products``, for
+    ``client.run("brand_store_products", params)``.
+
+    Single-brand stores read from their own websites, each its own catalog: Beymen Club,
+    Çağrı, DeFacto, File Market, Golden Rose, Yargıcı, Colins (Turkey, Romania), Levi's,
+    Network, Sina Pırlanta (Turkey) and Lime (Russia). api picks the data each store
+    offers: categories, category-products, new-arrivals (DeFacto), product-detail,
+    sliders-banners and campaigns (File), price-list (Sina Pırlanta). An api a store
+    does not offer is refused before any request. Cost: 1 credit per request: most runs
+    are 1–3 (1 per page of products); File campaigns read up to 10 banners; Sina
+    Pırlanta's price list is 1 plus 1 per product page (20 per page). A default run
+    costs up to 2 credits.
+    """
+
+    brand: BrandStoreProductsBrand
+    """Store key (or its name). One of: "beymenclub", "cagri", "colins", "defacto",
+    "file", "goldenrose", "levis", "lime", "network", "sinapirlanta", "yargici".
+    Required.
+    """
+
+    country: NotRequired[str]
+    """ISO-2 code; only Colins has two (tr, ro). Defaults to the brand's first market."""
+
+    api: NotRequired[BrandStoreProductsApi]
+    """What to read; must be one the store offers. Defaults to product-detail with
+    product, else category-products with category, else the store's first API. One of:
+    "categories", "category-products", "new-arrivals", "product-detail",
+    "sliders-banners", "campaigns", "price-list".
+    """
+
+    category: NotRequired[str]
+    """Category id, path or URL from categories (File: a category id, or a banner id for
+    campaigns; Lime: a section code).
+    """
+
+    product: NotRequired[str]
+    """Product URL or path (Beymen Club and File also take an id)."""
+
+    query: NotRequired[str]
+    """DeFacto: search text. Sina Pırlanta: words in the product URL."""
+
+    page: NotRequired[int]
+    """First page to read. Pass the previous run's metadata.next_page to continue.
+    Defaults to 1. Range: 1–500.
+    """
+
+    pages: NotRequired[int]
+    """Number of pages to read in this run (1–3). Defaults to 1."""
+
+
+class SokProductsParams(TypedDict):
+    """Parameters of ``sok_products``, for ``client.run("sok_products", params)``.
+
+    Şok Market (sokmarket.com.tr, formerly Cepte Şok), Turkey. Without query or
+    category: the full category tree (id, name, path, URL). With query and/or category:
+    products with price, regular price, discount, brand, barcode, breadcrumb and stock,
+    100 per page; continue with metadata.next_page. Cost: 1 credit per request: opening
+    the site's guest session is 1 (only when none is cached), the category list is 1,
+    products are 1 per page of 100 (1–3). A default run costs up to 2 credits.
+    """
+
+    query: NotRequired[str]
+    """Search text (e.g. "süt"). Combine with category to search inside a category."""
+
+    category: NotRequired[str]
+    """Category id from the category tree (e.g. 460) or a category URL
+    (…/sut-ve-sut-urunleri-c-460). Leave query and category empty for the category tree.
+    """
+
+    page: NotRequired[int]
+    """First page to read (100 products each). Pass the previous run's
+    metadata.next_page to continue. Defaults to 1. Range: 1–100.
+    """
+
+    pages: NotRequired[int]
+    """Number of pages to read in this run (1–3). Defaults to 1."""
+
+
+class HepsiburadaParams(TypedDict):
+    """Parameters of ``hepsiburada``, for ``client.run("hepsiburada", params)``.
+
+    Hepsiburada (Turkey), picked with api: search (36 results per page),
+    category-products, product-detail (price, stock, barcode, categories, variants,
+    images, seller), sellers-offers (every seller with price, rating and shipping),
+    store-products (a seller's store), campaign-products (a campaign page),
+    sliders-banners (homepage banners with links) and seller-directory (stores by first
+    letter). Paged APIs read 1–3 pages; continue with metadata.next_page. Cost: 1 credit
+    per request through the datacenter network (each page, product, seller list or
+    directory page). With residential=true every request is 10 credits. A default run
+    costs up to 1 credit.
+    """
+
+    api: NotRequired[HepsiburadaApi]
+    """What to read. Defaults to search. One of: "search", "category-products",
+    "product-detail", "sellers-offers", "store-products", "campaign-products",
+    "sliders-banners", "seller-directory".
+    """
+
+    query: NotRequired[str]
+    """Search text, for api=search (e.g. "airpods")."""
+
+    category: NotRequired[str]
+    """Category id or URL (…/cep-telefonlari-c-371965), for api=category-products."""
+
+    product: NotRequired[str]
+    """Product SKU (e.g. "HBCV0000823QX8") or product URL, for api=product-detail and
+    sellers-offers.
+    """
+
+    store: NotRequired[str]
+    """Store name (hepsiburada.com/magaza/<store>) or URL, for api=store-products."""
+
+    campaign: NotRequired[str]
+    """Campaign page name (hepsiburada.com/kampanyalar/<name>) or URL, for
+    api=campaign-products. sliders-banners lists the current campaign links.
+    """
+
+    letter: NotRequired[str]
+    """First letter of the store names (a–z, ç, ğ, ı, ö, ş, ü or "0-9"), for
+    api=seller-directory. Defaults to a.
+    """
+
+    page: NotRequired[int]
+    """First page to read, for the paged APIs. Pass the previous run's
+    metadata.next_page to continue. Defaults to 1. Range: 1–50.
+    """
+
+    pages: NotRequired[int]
+    """Pages to read in this run (1–3), for the paged APIs. Defaults to 1."""
+
+    residential: NotRequired[bool]
+    """Send every request through the residential network: 10 credits per request
+    instead of 1. Use it only if datacenter runs keep failing. Default: False.
+    """
+
+
+class AkakceParams(TypedDict):
+    """Parameters of ``akakce``, for ``client.run("akakce", params)``.
+
+    Akakçe (akakce.com), Turkey's price comparison site, picked with api: search
+    (products for a search text or barcode with the cheapest price and number of
+    sellers), category-products (a category page's products), sellers-offers (one
+    product with every seller's price, shipping, installments, stock, delivery,
+    marketplace and store) and brochures (current retailer brochures, or with brochure
+    one brochure's pages and every product on them with its price). Search and category
+    read 1–3 pages; continue with metadata.next_page. Cost: 10 credits per request:
+    Akakçe only answers residential IPs, so every page, product or brochure is read
+    through them. A default run costs up to 10 credits.
+    """
+
+    api: NotRequired[AkakceApi]
+    """What to read. Defaults to search. One of: "search", "category-products",
+    "sellers-offers", "brochures".
+    """
+
+    query: NotRequired[str]
+    """Search text or barcode, for api=search (e.g. "iphone 16")."""
+
+    category: NotRequired[str]
+    """Category page URL or path, for api=category-products (e.g.
+    "https://www.akakce.com/klima/duvar-tipi.html").
+    """
+
+    product: NotRequired[str]
+    """Akakçe product id (e.g. "936671148") or product URL (…-fiyati,936671148.html),
+    for api=sellers-offers.
+    """
+
+    retailer: NotRequired[str]
+    """Only this retailer's brochures, for api=brochures (e.g. "a101", "bim", "sok")."""
+
+    brochure: NotRequired[str]
+    """A brochure URL (akakce.com/brosurler/…-67317), for api=brochures: its pages and
+    products.
+    """
+
+    page: NotRequired[int]
+    """First page to read, for search and category-products. Pass the previous run's
+    metadata.next_page to continue. Defaults to 1. Range: 1–100.
+    """
+
+    pages: NotRequired[int]
+    """Pages to read in this run (1–3), for search and category-products. Defaults to 1."""
+
+
 class CarPricesParams(TypedDict):
     """Parameters of ``car_prices``, for ``client.run("car_prices", params)``.
 
@@ -582,7 +1792,10 @@ class EvStationsParams(TypedDict):
     EV charging stations from each charging operator's own public map, per country:
     location, address, connectors and power, live availability where the operator
     publishes it, and charging tariffs. Cost: 1 credit per request the run sends; most
-    runs send 1–5, a run never sends more than 30. A default run costs up to 30 credits.
+    runs send 1–5, a run never sends more than 30. Tesla Charge reads a country as map
+    tiles: a full station list is 2–75 requests (most countries under 40; the United
+    States is read in part, up to 200), and live status or prices are 1 more request per
+    site (at most 25 per run). A default run costs up to 30 credits.
     """
 
     operator: str
@@ -604,7 +1817,9 @@ class EvStationsParams(TypedDict):
     """Only stations in this city (where the operator's data has cities)."""
 
     station: NotRequired[str]
-    """Station id, for station-detail."""
+    """Station id or name. For station-detail; for Tesla Charge, a site id from
+    station-list reads that one site with one request.
+    """
 
 
 class UrlScraperParams(TypedDict):
@@ -614,10 +1829,11 @@ class UrlScraperParams(TypedDict):
     references (grouped by where it was found), the page's own structured data (JSON-LD,
     microdata, meta tags), exactly the fields you ask for as JSON, and screenshots.
     Blocked requests are retried automatically. Cost: 1 credit per request: the page,
-    plus 1 for a screenshot. With residential=true every request is 10 credits. JSON
-    extraction (extract_schema, extract_fields or extract_prompt) adds 4 credits per
-    60,000 characters of page text, so most pages cost 5 credits in all. A default run
-    costs up to 1 credit.
+    plus 1 for a screenshot. With residential=true every request is 10 credits.
+    akakce.com pages are always read through residential IPs, so they are 10 credits per
+    request. JSON extraction (extract_schema, extract_fields or extract_prompt) adds 4
+    credits per 60,000 characters of page text, so most pages cost 5 credits in all. A
+    default run costs up to 1 credit.
     """
 
     url: str
@@ -946,6 +2162,197 @@ class ScriptMethods:
                     "sort": sort,
                     "page": page,
                     "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def linkedin_jobs(
+        self,
+        *,
+        keywords: str | None = None,
+        location: str | None = None,
+        geo_id: str | None = None,
+        company_ids: str | None = None,
+        posted_within: LinkedinJobsPostedWithin | None = None,
+        job_type: str | None = None,
+        experience: str | None = None,
+        workplace: str | None = None,
+        sort: LinkedinJobsSort | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """LinkedIn job search as a logged-out visitor sees it: keywords, location and
+        company, with LinkedIn's date posted, job type, experience level and
+        on-site/remote/hybrid filters. Each job has its title, company, location,
+        posting date, salary when shown and link, 10 per page; continue with
+        metadata.next_page. Read each job's description with linkedin_job_detail. Cost:
+        1 credit per page of 10 jobs (1–10 pages per run). A default run costs up to 1
+        credit.
+
+        Runs ``linkedin_jobs`` and waits for the result. Parameters left as None are not
+        sent, so the API's defaults apply. For a background run use
+        ``client.run("linkedin_jobs", params, run_async=True)``.
+
+        Args:
+            keywords: Job title, skill or company to search for, e.g. "data engineer".
+                Give keywords, location, geo_id or company_ids.
+            location: City, region or country as written on LinkedIn, e.g. "Istanbul",
+                "Germany", "Worldwide".
+            geo_id: LinkedIn location id instead of location text (the geoId in a
+                LinkedIn jobs URL), e.g. 102105699 for Türkiye.
+            company_ids: Only jobs at these companies: comma-separated LinkedIn company
+                ids (linkedin_company returns them as job_company_ids).
+            posted_within: Date posted: any, day (past 24 hours), week, month. Defaults
+                to any.
+            job_type: Comma-separated job types: full_time, part_time, contract,
+                temporary, internship, volunteer, other.
+            experience: Comma-separated experience levels: internship, entry, associate,
+                mid_senior, director, executive.
+            workplace: Comma-separated workplace types: on_site, remote, hybrid.
+            sort: relevance or newest. Defaults to relevance.
+            page: First page to read (10 jobs each). Pass the previous run's
+                metadata.next_page to continue. Defaults to 1. Range: 1–100.
+            pages: Number of pages to read in this run (1–10). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "linkedin_jobs",
+            _drop_none(
+                {
+                    "keywords": keywords,
+                    "location": location,
+                    "geo_id": geo_id,
+                    "company_ids": company_ids,
+                    "posted_within": posted_within,
+                    "job_type": job_type,
+                    "experience": experience,
+                    "workplace": workplace,
+                    "sort": sort,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def linkedin_job_detail(
+        self,
+        *,
+        job: str,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """One LinkedIn job posting: title, company, location, when it was posted,
+        number of applicants, the full description (text and HTML), and seniority level,
+        employment type, job function and industries. Cost: 1 credit per job. A default
+        run costs up to 1 credit.
+
+        Runs ``linkedin_job_detail`` and waits for the result. Parameters left as None
+        are not sent, so the API's defaults apply. For a background run use
+        ``client.run("linkedin_job_detail", params, run_async=True)``.
+
+        Args:
+            job: LinkedIn job id (e.g. "4499335795") or a job URL
+                (linkedin.com/jobs/view/…). Required.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "linkedin_job_detail",
+            _drop_none(
+                {
+                    "job": job,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def linkedin_company(
+        self,
+        *,
+        company: str,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """A LinkedIn company, school or showcase page: description, industry, size
+        band, employees on LinkedIn, followers, headquarters and address, type, founding
+        year, specialties, website, logo, similar and affiliated pages, its latest
+        public posts, and the company ids to pass to linkedin_jobs for its open jobs.
+        Cost: 1 credit per company. A default run costs up to 1 credit.
+
+        Runs ``linkedin_company`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("linkedin_company", params, run_async=True)``.
+
+        Args:
+            company: The company's LinkedIn page name, the part after
+                linkedin.com/company/ (e.g. "microsoft"), or the page URL; /school/ and
+                /showcase/ URLs work too. Required.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "linkedin_company",
+            _drop_none(
+                {
+                    "company": company,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def linkedin_post(
+        self,
+        *,
+        post: str,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """One public LinkedIn post or article: author, text, publish date, likes and
+        comment counts, images or video, and the comments LinkedIn shows publicly (text,
+        date, likes; commenters' names are not returned). Cost: 1 credit per post. A
+        default run costs up to 1 credit.
+
+        Runs ``linkedin_post`` and waits for the result. Parameters left as None are not
+        sent, so the API's defaults apply. For a background run use
+        ``client.run("linkedin_post", params, run_async=True)``.
+
+        Args:
+            post: Public post or article URL: linkedin.com/posts/…,
+                linkedin.com/feed/update/urn:li:activity:… or linkedin.com/pulse/….
+                Required.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "linkedin_post",
+            _drop_none(
+                {
+                    "post": post,
                 }
             ),
             timeout=timeout,
@@ -1296,6 +2703,1016 @@ class ScriptMethods:
             max_retries=max_retries,
         )
 
+    def gulf_store_products(
+        self,
+        *,
+        store: GulfStoreProductsStore,
+        query: str | None = None,
+        category: str | None = None,
+        brand: str | None = None,
+        product: str | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Sharaf DG (UAE), Xcite and Safat Home (Kuwait). Without query, category,
+        brand or product: the store's category list with product counts. With query,
+        category and/or brand: products with price, regular price, discount, stock,
+        brand, categories and model number, 48 per page; continue with
+        metadata.next_page. With product (SKU or product URL): that product with its
+        specifications and, for Sharaf, the stores that have it in stock. Cost: 1 credit
+        per request: the category list or one product is 1; products are 1 per page of
+        48 (1–3). A default run costs up to 1 credit.
+
+        Runs ``gulf_store_products`` and waits for the result. Parameters left as None
+        are not sent, so the API's defaults apply. For a background run use
+        ``client.run("gulf_store_products", params, run_async=True)``.
+
+        Args:
+            store: sharaf (Sharaf DG, UAE), xcite (Xcite, Kuwait) or safathome (Safat
+                Home, Kuwait). Required.
+            query: Search text (e.g. "samsung tv"). Combine with category or brand to
+                narrow it.
+            category: A category exactly as the category list gives it (e.g. "Mobiles &
+                Tablets", or "Phones & Personal Audio > Mobile Phones" for Xcite and
+                Safat Home).
+            brand: Only this brand, as the store writes it (e.g. "Apple", "SAMSUNG").
+            product: One product: its SKU (as returned in products) or its URL on the
+                store. Other parameters are ignored.
+            page: First page to read (48 products each). Pass the previous run's
+                metadata.next_page to continue. Defaults to 1. Range: 1–100.
+            pages: Number of pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "gulf_store_products",
+            _drop_none(
+                {
+                    "store": store,
+                    "query": query,
+                    "category": category,
+                    "brand": brand,
+                    "product": product,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def akinon_products(
+        self,
+        *,
+        store: AkinonProductsStore,
+        query: str | None = None,
+        category: str | None = None,
+        new_arrivals: bool | None = None,
+        sort: AkinonProductsSort | None = None,
+        product: str | None = None,
+        campaigns: bool | None = None,
+        banners: bool | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Stores built on Akinon, each its own catalog: Koton (Turkey, UAE, Qatar,
+        Oman, Saudi Arabia, Kazakhstan, Romania, Serbia, Russia), Lacoste (Turkey,
+        Czechia, Hungary, Poland, Slovakia, Ukraine), Gap Türkiye, Marks & Spencer
+        Türkiye, Sportive, SuperStep, FashFed, Mudo, Flormar, Atasay, City Hyper
+        (Kuwait), Clarks (Saudi Arabia, Qatar), Whites Pharmacy and more (store lists
+        them all). Without query, category, product or a flag: the store's category
+        menu. With query, category or new_arrivals: products with price, regular price,
+        discount, stock, colour, size and running basket offers, 100 per page; continue
+        with metadata.next_page. With product (URL or id): that product with every
+        size/colour variant and its stock. campaigns=true: the running basket offers
+        with their dates and the campaign pages. banners=true: homepage sliders and
+        banners (Next.js stores). Cost: 1 credit per request: the menu or one product is
+        1; products are 1 per page of 100 (1–3), plus 1 when new_arrivals switches to
+        the store's own newest sort; campaigns 2; banners up to 7. A default run costs
+        up to 1 credit.
+
+        Runs ``akinon_products`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("akinon_products", params, run_async=True)``.
+
+        Args:
+            store: Store key (e.g. koton, koton-ae, lacoste-pl, gap, sportive,
+                cityhyper). Its domain works too (e.g. gap.com.tr). One of: "koton",
+                "koton-ae", "koton-qa", "koton-om", "koton-sa", "koton-kz", "koton-ro",
+                "koton-rs", "koton-ru", "flormar", "mudo", "atasay", "dsdamat",
+                "damattween", "gap", "marksandspencer", "chakra", "evidea", "gant",
+                "kiko", "madamecoco", "spx", "tefal", "wmf", "underarmour", "bikaldi",
+                "birkenstock", "atelierrebul", "cartersoshkosh", "edwards",
+                "intersport", "gsstore", "nautica", "penti-ro", "storish", "twigy",
+                "barcin", "lacoste", "lacoste-cz", "lacoste-hu", "lacoste-pl",
+                "lacoste-sk", "lacoste-ua", "cacharel", "pierrecardin", "converse",
+                "fashfed", "superstep", "sportive", "superkids", "occasion",
+                "sporjinal", "maccosmetics", "madparfum", "minycenter", "panco",
+                "yatsan", "zsazsazsu", "cityhyper", "clarks-sa", "clarks-qa", "etoile",
+                "whites". Required.
+            query: Search text (e.g. "elbise"). Combine with category to search inside a
+                category.
+            category: A category: its URL or path from the category menu (e.g.
+                "/kadin-elbise/"), or a numeric category id.
+            new_arrivals: Newest products first (the store's own "new arrivals" sort).
+                Combine with category for one category. Default: False.
+            sort: price_asc or price_desc. Defaults to the store's own order.
+            product: One product: its URL on the store, its path or its numeric id.
+                Returns every variant (size, colour) with stock. Other parameters are
+                ignored.
+            campaigns: The store's running basket offers (label, start and end) and its
+                campaign pages from the menu. Default: False.
+            banners: Homepage sliders and banners (title, link, desktop and mobile
+                image). Next.js stores only. Default: False.
+            page: First page to read (100 products each). Pass the previous run's
+                metadata.next_page to continue. Defaults to 1. Range: 1–250.
+            pages: Number of pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "akinon_products",
+            _drop_none(
+                {
+                    "store": store,
+                    "query": query,
+                    "category": category,
+                    "new_arrivals": new_arrivals,
+                    "sort": sort,
+                    "product": product,
+                    "campaigns": campaigns,
+                    "banners": banners,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def ticimax_products(
+        self,
+        *,
+        store: TicimaxProductsStore,
+        query: str | None = None,
+        category: str | None = None,
+        sort: TicimaxProductsSort | None = None,
+        new_arrivals: bool | None = None,
+        on_sale: bool | None = None,
+        product: str | None = None,
+        urls_only: bool | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Turkish brand stores built on Ticimax, each its own catalog: English Home,
+        Victoria's Secret, Avva, Süvari, Desa, Samsonite, Tekzen, Porland, Petburada,
+        Lee Cooper, Salomon, Tudors and more (store lists them all). Without query,
+        category, product, sort or a flag: the store's category list. With query,
+        category, sort, new_arrivals or on_sale: products with price, regular price,
+        discount, stock and labels, 48 per page; continue with metadata.next_page.
+        sort=newest lists the newest products on every store. With product (URL or id):
+        that product with description, images, specifications and every variant.
+        urls_only=true: product URLs from the store's sitemap. Cost: 1 credit per
+        request: the category list is 1; products are 1 per page of 48 (1–3), plus up to
+        2 to find a category from its URL; one product 1–4; urls_only 2. A default run
+        costs up to 1 credit.
+
+        Runs ``ticimax_products`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("ticimax_products", params, run_async=True)``.
+
+        Args:
+            store: Store key (e.g. englishhome, avva, tekzen, victoriassecret). Its
+                domain works too (e.g. tekzen.com.tr). One of: "victoriassecret",
+                "englishhome", "suvari", "avva", "petburada", "kumtel",
+                "karakoygulluoglu", "tugbakuruyemis", "desa", "asics", "bambi",
+                "bgstore", "denizbutik", "elleshoes", "evofone", "quadran", "samsonite",
+                "schafer", "schwarzkopf", "trabzonspor", "vakifmagaza", "arzusabanci",
+                "shayakahve", "bathandbodyworks", "salomon", "leecooper",
+                "eyupsabrituncer", "armine", "awox", "porland", "setre", "tekzen",
+                "tudors". Required.
+            query: Search text (e.g. "nevresim"). Combine with category, on_sale or
+                new_arrivals.
+            category: A category id from the category list, or a category or brand page
+                URL or path on the store.
+            sort: newest, price_asc, price_desc, best_selling, discount or default. On
+                its own it lists the whole store in that order.
+            new_arrivals: Only products the store flags as new (some stores flag none:
+                use sort=newest there). Default: False.
+            on_sale: Only discounted products. Default: False.
+            product: One product: its URL on the store or its numeric id. Returns every
+                variant with its stock. Other parameters are ignored.
+            urls_only: Product URLs with their last change date from the store's
+                sitemap; page picks the sitemap file. Default: False.
+            page: First page to read (48 products each). Pass the previous run's
+                metadata.next_page to continue. Defaults to 1. Range: 1–100.
+            pages: Number of pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "ticimax_products",
+            _drop_none(
+                {
+                    "store": store,
+                    "query": query,
+                    "category": category,
+                    "sort": sort,
+                    "new_arrivals": new_arrivals,
+                    "on_sale": on_sale,
+                    "product": product,
+                    "urls_only": urls_only,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def mango_products(
+        self,
+        *,
+        country: MangoProductsCountry,
+        category: str | None = None,
+        new_arrivals: bool | None = None,
+        product: str | None = None,
+        ids_only: bool | None = None,
+        limit: int | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Mango (shop.mango.com) in 82 countries, each its own catalog. Without
+        category, new_arrivals or product: the country's category tree (catalog ids).
+        With category or new_arrivals: products with name, colours, sizes, price,
+        regular price and discount (up to 24 per run; continue with metadata.next_page),
+        or with ids_only=true product ids, colours and images, 100 per page. With
+        product (id or product URL): every colour with its images, sizes and price.
+        Mango publishes no stock data. Cost: 1 credit per request: the category tree is
+        1; one product is 2 (product + price); a list is 1 plus 2 per product (up to 49
+        for 24 products), or 1 per page of 100 ids with ids_only. A default run costs up
+        to 1 credit.
+
+        Runs ``mango_products`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("mango_products", params, run_async=True)``.
+
+        Args:
+            country: Country code (ISO-2, e.g. tr, de, us, ae). One of: "ad", "ae",
+                "al", "am", "at", "au", "az", "ba", "be", "bg", "bh", "by", "ca", "ch",
+                "cn", "co", "cr", "cy", "cz", "de", "dk", "do", "ee", "eg", "es", "fi",
+                "fr", "gb", "ge", "gr", "hk", "hr", "hu", "id", "ie", "il", "in", "is",
+                "it", "jo", "jp", "kr", "kw", "kz", "lb", "lt", "lu", "lv", "ma", "md",
+                "me", "mk", "mt", "mx", "my", "nl", "no", "nz", "om", "pa", "ph", "pl",
+                "pt", "qa", "ro", "rs", "ru", "sa", "se", "sg", "si", "sk", "th", "tn",
+                "tr", "tw", "ua", "us", "uz", "vn", "xk", "za". Required.
+            category: A catalog id from the category tree (e.g. "prendas_she.abrigos").
+                Other new-in lists: nuevo_he (men), nuevo_kidsA, nuevo_home….
+            new_arrivals: The country's "New now" list (women; nuevo). Wins over
+                category. Default: False.
+            product: One product: its id or its shop.mango.com URL. Other parameters are
+                ignored.
+            ids_only: Only product ids, colours and images, 100 per page (1 credit per
+                page). Default: False.
+            limit: Products read in full per run (1–24, 2 credits each). Defaults to 24.
+            page: Page to read: a slice of `limit` products, or with ids_only a page of
+                100 ids. Pass the previous run's metadata.next_page to continue.
+                Defaults to 1. Range: 1–100.
+            pages: With ids_only: pages of 100 ids to read (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "mango_products",
+            _drop_none(
+                {
+                    "country": country,
+                    "category": category,
+                    "new_arrivals": new_arrivals,
+                    "product": product,
+                    "ids_only": ids_only,
+                    "limit": limit,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def dominos_tr(
+        self,
+        *,
+        api: DominosTrApi | None = None,
+        city: str | None = None,
+        district: str | None = None,
+        neighbourhood: str | None = None,
+        latitude: float | None = None,
+        longitude: float | None = None,
+        store: str | None = None,
+        category: str | None = None,
+        service_type: DominosTrServiceType | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Domino's Pizza Turkey (dominos.com.tr). api=store-list: stores by city,
+        district and neighbourhood with address, phone, hours, delivery time, ratings
+        and payment methods (without a city: every city and store; with a city: its
+        districts). api=delivery-zones: each store's delivery polygon and, with
+        latitude/longitude, which stores deliver there. api=restaurant-menu, campaigns
+        or categories: one store's menu with prices (store id from store-list). Cost: 1
+        credit per request: most runs are 1; a district given by name adds 1. A default
+        run costs up to 3 credits.
+
+        Runs ``dominos_tr`` and waits for the result. Parameters left as None are not
+        sent, so the API's defaults apply. For a background run use
+        ``client.run("dominos_tr", params, run_async=True)``.
+
+        Args:
+            api: store-list (default), delivery-zones, restaurant-menu, campaigns or
+                categories.
+            city: Province name or plate code (e.g. İstanbul or 34).
+            district: District name or Domino's district id (needs city).
+            neighbourhood: Neighbourhood name or id (needs district): only the stores
+                serving it.
+            latitude: delivery-zones: the point to check.
+            longitude: delivery-zones: the point to check.
+            store: Store id from store-list (restaurant-menu, campaigns, categories).
+            category: restaurant-menu: pizzalar, yanurunler or kampanyalar.
+            service_type: delivery (default) or carry_out: prices differ.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "dominos_tr",
+            _drop_none(
+                {
+                    "api": api,
+                    "city": city,
+                    "district": district,
+                    "neighbourhood": neighbourhood,
+                    "latitude": latitude,
+                    "longitude": longitude,
+                    "store": store,
+                    "category": category,
+                    "service_type": service_type,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def trendyol_go_food(
+        self,
+        *,
+        api: TrendyolGoFoodApi | None = None,
+        latitude: float | None = None,
+        longitude: float | None = None,
+        restaurant: str | None = None,
+        query: str | None = None,
+        kitchen: str | None = None,
+        sort: TrendyolGoFoodSort | None = None,
+        cursor: str | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Trendyol Go Yemek (tgoyemek.com) food delivery, Turkey. api=restaurant-list:
+        restaurants delivering to latitude/longitude, 50 per page, with kitchens,
+        rating, delivery time and fee, minimum basket and promotions; query searches by
+        name or dish. api=restaurant-menu: a restaurant's menu with prices and its
+        scores. api=reviews: reviews with scores and ordered items, 100 per page.
+        api=campaigns: the flash sale, or a restaurant's promotions. api=categories:
+        kitchens and filters at a location. Cost: 1 credit per request: a page of
+        restaurants or reviews, a menu or the categories is 1; page N of restaurants
+        without a cursor reads pages 1…N; a restaurant's campaigns 2. A default run
+        costs up to 1 credit.
+
+        Runs ``trendyol_go_food`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("trendyol_go_food", params, run_async=True)``.
+
+        Args:
+            api: restaurant-list (default), restaurant-menu, reviews, campaigns or
+                categories.
+            latitude: Delivery location (needed for every api except reviews).
+            longitude: Delivery location (needed for every api except reviews).
+            restaurant: Restaurant id or tgoyemek.com URL (restaurant-menu, reviews;
+                optional for campaigns).
+            query: restaurant-list: search restaurants and dishes.
+            kitchen: restaurant-list: kitchen ids or names, comma-separated (from
+                api=categories).
+            sort: restaurant-list order. One of: "recommended", "name", "rating",
+                "distance", "rating_count".
+            cursor: restaurant-list: metadata.next_cursor of the previous run, with the
+                same other params.
+            page: First page (restaurants 1–10, reviews 1–200). Defaults to 1.
+            pages: Pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "trendyol_go_food",
+            _drop_none(
+                {
+                    "api": api,
+                    "latitude": latitude,
+                    "longitude": longitude,
+                    "restaurant": restaurant,
+                    "query": query,
+                    "kitchen": kitchen,
+                    "sort": sort,
+                    "cursor": cursor,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def yemeksepeti(
+        self,
+        *,
+        api: YemeksepetiApi | None = None,
+        location: str | None = None,
+        latitude: float | None = None,
+        longitude: float | None = None,
+        restaurant: str | None = None,
+        cuisine: str | None = None,
+        store: str | None = None,
+        category: str | None = None,
+        cursor: str | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Yemeksepeti (yemeksepeti.com) food delivery and Yemeksepeti Market (Banabi
+        darkstores), Turkey. api=restaurant-list: restaurants delivering to a location
+        with cuisines, rating, fees, minimum order and deals (continue with
+        metadata.next_cursor). api=restaurant-menu: a restaurant's menu with prices, its
+        campaigns and hours. api=reviews: reviews with ratings, ordered products and
+        replies. api=campaigns, api=categories: deals and cuisines at a location.
+        api=market-categories, api=market-category-products: the nearest darkstore's
+        categories and their products with price, discount and stock. Cost: 1 credit per
+        request: a page of restaurants or reviews, a menu or a category page is 1; the
+        first page of reviews adds 2 for the rating summary; a darkstore run adds up to
+        2 to find the store and the category. After a Yemeksepeti website release a run
+        may read the site once more to find its new query list (about 2 requests). A
+        default run costs up to 3 credits.
+
+        Runs ``yemeksepeti`` and waits for the result. Parameters left as None are not
+        sent, so the API's defaults apply. For a background run use
+        ``client.run("yemeksepeti", params, run_async=True)``.
+
+        Args:
+            api: restaurant-list (default), restaurant-menu, reviews, campaigns,
+                categories, market-categories or market-category-products.
+            location: Delivery point as "lat, lng" (e.g. "41.0082, 28.9784"), or pass
+                latitude and longitude.
+            latitude: Delivery point latitude (instead of location).
+            longitude: Delivery point longitude (instead of location).
+            restaurant: Restaurant code (e.g. bb6p) or URL: restaurant-menu, reviews,
+                campaigns.
+            cuisine: restaurant-list: cuisine id or name (from api=categories).
+            store: Market modes: darkstore code or URL (skips the nearest-store lookup).
+            category: market-category-products: category id or name (from
+                market-categories).
+            cursor: metadata.next_cursor of the previous run, to continue.
+            pages: Pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "yemeksepeti",
+            _drop_none(
+                {
+                    "api": api,
+                    "location": location,
+                    "latitude": latitude,
+                    "longitude": longitude,
+                    "restaurant": restaurant,
+                    "cuisine": cuisine,
+                    "store": store,
+                    "category": category,
+                    "cursor": cursor,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def vehicle_listings(
+        self,
+        *,
+        source: VehicleListingsSource,
+        api: VehicleListingsApi | None = None,
+        make: str | None = None,
+        model: str | None = None,
+        year_min: int | None = None,
+        year_max: int | None = None,
+        price_min: float | None = None,
+        price_max: float | None = None,
+        sort: VehicleListingsSort | None = None,
+        listing: str | None = None,
+        store: str | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Gulf car marketplaces and dealer apps, each its own catalog: Qmotor, Qatar
+        Living and Qatar Sale (Qatar) used-car ads, and Motery (Kuwait) dealers with
+        their new-car models. api=listings: ads, 20 per page, with make, model, year,
+        mileage, price, seller type and photo; filter by make, model, year and price and
+        sort where the site allows (Qatar Sale: newest only). api=listing-detail: one ad
+        with description, photos and specs (no seller contact details). Motery:
+        api=store-list (dealers), model-list (a dealer's models), model-detail (trims
+        with prices and specs). Cost: 1 credit per request: a page of 20 ads is 1, make,
+        model and year filters add up to 3 lookups; an ad, a dealer list or a model is
+        1–2. A default run costs up to 4 credits.
+
+        Runs ``vehicle_listings`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("vehicle_listings", params, run_async=True)``.
+
+        Args:
+            source: qmotor, qatar-living, qatar-sale or motery. Required.
+            api: listings or listing-detail (marketplaces); store-list, model-list or
+                model-detail (Motery). Defaults to listings, or store-list for Motery.
+            make: listings: make as the site writes it (e.g. Toyota).
+            model: listings: model (e.g. Land Cruiser).
+            year_min: listings: earliest model year. Range: 1900–2100.
+            year_max: listings: latest model year. Range: 1900–2100.
+            price_min: listings: lowest price. Minimum: 0.
+            price_max: listings: highest price. Minimum: 0.
+            sort: listings order (each site supports some): newest, oldest, price_asc,
+                price_desc, year_desc, year_asc.
+            listing: listing-detail: ad id, slug or URL; model-detail: model id from
+                model-list.
+            store: Motery model-list: dealer id or brand name (e.g. bmw).
+            page: First page of ads (20 each). Defaults to 1. Range: 1–500.
+            pages: Pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "vehicle_listings",
+            _drop_none(
+                {
+                    "source": source,
+                    "api": api,
+                    "make": make,
+                    "model": model,
+                    "year_min": year_min,
+                    "year_max": year_max,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "sort": sort,
+                    "listing": listing,
+                    "store": store,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def hybris_products(
+        self,
+        *,
+        store: HybrisProductsStore,
+        query: str | None = None,
+        category: str | None = None,
+        new_arrivals: bool | None = None,
+        product: str | None = None,
+        product_urls: bool | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Turkish stores built on SAP Commerce (Hybris), each its own catalog: Koçtaş,
+        Penti, Mopaş, Avansas and ADL. Without query, category or product: the category
+        list. With query, category or new_arrivals: products with price, regular price,
+        discount, stock status, brand and categories; continue with metadata.next_page.
+        With product (code or URL): that product with description, images, attributes
+        and variants. product_urls=true: product URLs from the sitemap (not ADL). Cost:
+        1 credit per request: the category list is 1; products are 1 per results page
+        (1–3); a product 1–2; sitemap URLs up to 4. A default run costs up to 1 credit.
+
+        Runs ``hybris_products`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("hybris_products", params, run_async=True)``.
+
+        Args:
+            store: koctas, penti, mopas, avansas or adl (or the domain). Required.
+            query: Search text (e.g. "boya").
+            category: Category code or URL from the category list.
+            new_arrivals: New products (not Avansas). Default: False.
+            product: One product: its code or URL. Other parameters are ignored.
+            product_urls: Product URLs from the store's sitemap; page picks the sitemap
+                file (not ADL). Default: False.
+            page: First page to read. Pass the previous run's metadata.next_page to
+                continue. Defaults to 1. Range: 1–500.
+            pages: Number of pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "hybris_products",
+            _drop_none(
+                {
+                    "store": store,
+                    "query": query,
+                    "category": category,
+                    "new_arrivals": new_arrivals,
+                    "product": product,
+                    "product_urls": product_urls,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def magento_products(
+        self,
+        *,
+        store: MagentoProductsStore,
+        query: str | None = None,
+        category: str | None = None,
+        new_arrivals: bool | None = None,
+        product: str | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Stores built on Magento 2, each its own catalog: Rossmann Türkiye, Armağan
+        Oyuncak and Gait (Kuwait). Without query, category or product: the category
+        tree. With query, category or new_arrivals (Rossmann): products with price,
+        regular price, discount, stock and brand, 48 per page. With product (SKU or
+        URL): description, images, rating, options and every variant with its stock.
+        Cost: 1 credit per request: the category tree is 1; products are 1 per page of
+        48 (1–3); a product 1–2. A default run costs up to 1 credit.
+
+        Runs ``magento_products`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("magento_products", params, run_async=True)``.
+
+        Args:
+            store: rossmann, armaganoyuncak or gait (or the domain). Required.
+            query: Search text (e.g. "şampuan").
+            category: Category id, URL or path from the category tree.
+            new_arrivals: Newest products first (Rossmann only). Default: False.
+            product: One product: its SKU or URL. Other parameters are ignored.
+            page: First page to read (48 products each). Defaults to 1. Range: 1–500.
+            pages: Number of pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "magento_products",
+            _drop_none(
+                {
+                    "store": store,
+                    "query": query,
+                    "category": category,
+                    "new_arrivals": new_arrivals,
+                    "product": product,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def brand_store_products(
+        self,
+        *,
+        brand: BrandStoreProductsBrand,
+        country: str | None = None,
+        api: BrandStoreProductsApi | None = None,
+        category: str | None = None,
+        product: str | None = None,
+        query: str | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Single-brand stores read from their own websites, each its own catalog:
+        Beymen Club, Çağrı, DeFacto, File Market, Golden Rose, Yargıcı, Colins (Turkey,
+        Romania), Levi's, Network, Sina Pırlanta (Turkey) and Lime (Russia). api picks
+        the data each store offers: categories, category-products, new-arrivals
+        (DeFacto), product-detail, sliders-banners and campaigns (File), price-list
+        (Sina Pırlanta). An api a store does not offer is refused before any request.
+        Cost: 1 credit per request: most runs are 1–3 (1 per page of products); File
+        campaigns read up to 10 banners; Sina Pırlanta's price list is 1 plus 1 per
+        product page (20 per page). A default run costs up to 2 credits.
+
+        Runs ``brand_store_products`` and waits for the result. Parameters left as None
+        are not sent, so the API's defaults apply. For a background run use
+        ``client.run("brand_store_products", params, run_async=True)``.
+
+        Args:
+            brand: Store key (or its name). One of: "beymenclub", "cagri", "colins",
+                "defacto", "file", "goldenrose", "levis", "lime", "network",
+                "sinapirlanta", "yargici". Required.
+            country: ISO-2 code; only Colins has two (tr, ro). Defaults to the brand's
+                first market.
+            api: What to read; must be one the store offers. Defaults to product-detail
+                with product, else category-products with category, else the store's
+                first API. One of: "categories", "category-products", "new-arrivals",
+                "product-detail", "sliders-banners", "campaigns", "price-list".
+            category: Category id, path or URL from categories (File: a category id, or
+                a banner id for campaigns; Lime: a section code).
+            product: Product URL or path (Beymen Club and File also take an id).
+            query: DeFacto: search text. Sina Pırlanta: words in the product URL.
+            page: First page to read. Pass the previous run's metadata.next_page to
+                continue. Defaults to 1. Range: 1–500.
+            pages: Number of pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "brand_store_products",
+            _drop_none(
+                {
+                    "brand": brand,
+                    "country": country,
+                    "api": api,
+                    "category": category,
+                    "product": product,
+                    "query": query,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def sok_products(
+        self,
+        *,
+        query: str | None = None,
+        category: str | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Şok Market (sokmarket.com.tr, formerly Cepte Şok), Turkey. Without query or
+        category: the full category tree (id, name, path, URL). With query and/or
+        category: products with price, regular price, discount, brand, barcode,
+        breadcrumb and stock, 100 per page; continue with metadata.next_page. Cost: 1
+        credit per request: opening the site's guest session is 1 (only when none is
+        cached), the category list is 1, products are 1 per page of 100 (1–3). A default
+        run costs up to 2 credits.
+
+        Runs ``sok_products`` and waits for the result. Parameters left as None are not
+        sent, so the API's defaults apply. For a background run use
+        ``client.run("sok_products", params, run_async=True)``.
+
+        Args:
+            query: Search text (e.g. "süt"). Combine with category to search inside a
+                category.
+            category: Category id from the category tree (e.g. 460) or a category URL
+                (…/sut-ve-sut-urunleri-c-460). Leave query and category empty for the
+                category tree.
+            page: First page to read (100 products each). Pass the previous run's
+                metadata.next_page to continue. Defaults to 1. Range: 1–100.
+            pages: Number of pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "sok_products",
+            _drop_none(
+                {
+                    "query": query,
+                    "category": category,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def hepsiburada(
+        self,
+        *,
+        api: HepsiburadaApi | None = None,
+        query: str | None = None,
+        category: str | None = None,
+        product: str | None = None,
+        store: str | None = None,
+        campaign: str | None = None,
+        letter: str | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        residential: bool | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Hepsiburada (Turkey), picked with api: search (36 results per page),
+        category-products, product-detail (price, stock, barcode, categories, variants,
+        images, seller), sellers-offers (every seller with price, rating and shipping),
+        store-products (a seller's store), campaign-products (a campaign page),
+        sliders-banners (homepage banners with links) and seller-directory (stores by
+        first letter). Paged APIs read 1–3 pages; continue with metadata.next_page.
+        Cost: 1 credit per request through the datacenter network (each page, product,
+        seller list or directory page). With residential=true every request is 10
+        credits. A default run costs up to 1 credit.
+
+        Runs ``hepsiburada`` and waits for the result. Parameters left as None are not
+        sent, so the API's defaults apply. For a background run use
+        ``client.run("hepsiburada", params, run_async=True)``.
+
+        Args:
+            api: What to read. Defaults to search. One of: "search",
+                "category-products", "product-detail", "sellers-offers",
+                "store-products", "campaign-products", "sliders-banners",
+                "seller-directory".
+            query: Search text, for api=search (e.g. "airpods").
+            category: Category id or URL (…/cep-telefonlari-c-371965), for
+                api=category-products.
+            product: Product SKU (e.g. "HBCV0000823QX8") or product URL, for
+                api=product-detail and sellers-offers.
+            store: Store name (hepsiburada.com/magaza/<store>) or URL, for
+                api=store-products.
+            campaign: Campaign page name (hepsiburada.com/kampanyalar/<name>) or URL,
+                for api=campaign-products. sliders-banners lists the current campaign
+                links.
+            letter: First letter of the store names (a–z, ç, ğ, ı, ö, ş, ü or "0-9"),
+                for api=seller-directory. Defaults to a.
+            page: First page to read, for the paged APIs. Pass the previous run's
+                metadata.next_page to continue. Defaults to 1. Range: 1–50.
+            pages: Pages to read in this run (1–3), for the paged APIs. Defaults to 1.
+            residential: Send every request through the residential network: 10 credits
+                per request instead of 1. Use it only if datacenter runs keep failing.
+                Default: False.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "hepsiburada",
+            _drop_none(
+                {
+                    "api": api,
+                    "query": query,
+                    "category": category,
+                    "product": product,
+                    "store": store,
+                    "campaign": campaign,
+                    "letter": letter,
+                    "page": page,
+                    "pages": pages,
+                    "residential": residential,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def akakce(
+        self,
+        *,
+        api: AkakceApi | None = None,
+        query: str | None = None,
+        category: str | None = None,
+        product: str | None = None,
+        retailer: str | None = None,
+        brochure: str | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Akakçe (akakce.com), Turkey's price comparison site, picked with api: search
+        (products for a search text or barcode with the cheapest price and number of
+        sellers), category-products (a category page's products), sellers-offers (one
+        product with every seller's price, shipping, installments, stock, delivery,
+        marketplace and store) and brochures (current retailer brochures, or with
+        brochure one brochure's pages and every product on them with its price). Search
+        and category read 1–3 pages; continue with metadata.next_page. Cost: 10 credits
+        per request: Akakçe only answers residential IPs, so every page, product or
+        brochure is read through them. A default run costs up to 10 credits.
+
+        Runs ``akakce`` and waits for the result. Parameters left as None are not sent,
+        so the API's defaults apply. For a background run use
+        ``client.run("akakce", params, run_async=True)``.
+
+        Args:
+            api: What to read. Defaults to search. One of: "search",
+                "category-products", "sellers-offers", "brochures".
+            query: Search text or barcode, for api=search (e.g. "iphone 16").
+            category: Category page URL or path, for api=category-products (e.g.
+                "https://www.akakce.com/klima/duvar-tipi.html").
+            product: Akakçe product id (e.g. "936671148") or product URL
+                (…-fiyati,936671148.html), for api=sellers-offers.
+            retailer: Only this retailer's brochures, for api=brochures (e.g. "a101",
+                "bim", "sok").
+            brochure: A brochure URL (akakce.com/brosurler/…-67317), for api=brochures:
+                its pages and products.
+            page: First page to read, for search and category-products. Pass the
+                previous run's metadata.next_page to continue. Defaults to 1. Range:
+                1–100.
+            pages: Pages to read in this run (1–3), for search and category-products.
+                Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return self._run_script(
+            "akakce",
+            _drop_none(
+                {
+                    "api": api,
+                    "query": query,
+                    "category": category,
+                    "product": product,
+                    "retailer": retailer,
+                    "brochure": brochure,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
     def car_prices(
         self,
         *,
@@ -1360,8 +3777,11 @@ class ScriptMethods:
         """EV charging stations from each charging operator's own public map, per
         country: location, address, connectors and power, live availability where the
         operator publishes it, and charging tariffs. Cost: 1 credit per request the run
-        sends; most runs send 1–5, a run never sends more than 30. A default run costs
-        up to 30 credits.
+        sends; most runs send 1–5, a run never sends more than 30. Tesla Charge reads a
+        country as map tiles: a full station list is 2–75 requests (most countries under
+        40; the United States is read in part, up to 200), and live status or prices are
+        1 more request per site (at most 25 per run). A default run costs up to 30
+        credits.
 
         Runs ``ev_stations`` and waits for the result. Parameters left as None are not
         sent, so the API's defaults apply. For a background run use
@@ -1375,7 +3795,8 @@ class ScriptMethods:
             api: What to read. Defaults to station-list. One of: "station-list",
                 "station-availability", "station-detail", "charging-tariffs".
             city: Only stations in this city (where the operator's data has cities).
-            station: Station id, for station-detail.
+            station: Station id or name. For station-detail; for Tesla Charge, a site id
+                from station-list reads that one site with one request.
             timeout: Seconds to wait for the response. Defaults to the client's timeout.
             max_retries: Retries for this call. Defaults to the client's max_retries.
 
@@ -1420,7 +3841,8 @@ class ScriptMethods:
         (JSON-LD, microdata, meta tags), exactly the fields you ask for as JSON, and
         screenshots. Blocked requests are retried automatically. Cost: 1 credit per
         request: the page, plus 1 for a screenshot. With residential=true every request
-        is 10 credits. JSON extraction (extract_schema, extract_fields or
+        is 10 credits. akakce.com pages are always read through residential IPs, so they
+        are 10 credits per request. JSON extraction (extract_schema, extract_fields or
         extract_prompt) adds 4 credits per 60,000 characters of page text, so most pages
         cost 5 credits in all. A default run costs up to 1 credit.
 
@@ -1753,6 +4175,197 @@ class AsyncScriptMethods:
                     "sort": sort,
                     "page": page,
                     "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def linkedin_jobs(
+        self,
+        *,
+        keywords: str | None = None,
+        location: str | None = None,
+        geo_id: str | None = None,
+        company_ids: str | None = None,
+        posted_within: LinkedinJobsPostedWithin | None = None,
+        job_type: str | None = None,
+        experience: str | None = None,
+        workplace: str | None = None,
+        sort: LinkedinJobsSort | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """LinkedIn job search as a logged-out visitor sees it: keywords, location and
+        company, with LinkedIn's date posted, job type, experience level and
+        on-site/remote/hybrid filters. Each job has its title, company, location,
+        posting date, salary when shown and link, 10 per page; continue with
+        metadata.next_page. Read each job's description with linkedin_job_detail. Cost:
+        1 credit per page of 10 jobs (1–10 pages per run). A default run costs up to 1
+        credit.
+
+        Runs ``linkedin_jobs`` and waits for the result. Parameters left as None are not
+        sent, so the API's defaults apply. For a background run use
+        ``client.run("linkedin_jobs", params, run_async=True)``.
+
+        Args:
+            keywords: Job title, skill or company to search for, e.g. "data engineer".
+                Give keywords, location, geo_id or company_ids.
+            location: City, region or country as written on LinkedIn, e.g. "Istanbul",
+                "Germany", "Worldwide".
+            geo_id: LinkedIn location id instead of location text (the geoId in a
+                LinkedIn jobs URL), e.g. 102105699 for Türkiye.
+            company_ids: Only jobs at these companies: comma-separated LinkedIn company
+                ids (linkedin_company returns them as job_company_ids).
+            posted_within: Date posted: any, day (past 24 hours), week, month. Defaults
+                to any.
+            job_type: Comma-separated job types: full_time, part_time, contract,
+                temporary, internship, volunteer, other.
+            experience: Comma-separated experience levels: internship, entry, associate,
+                mid_senior, director, executive.
+            workplace: Comma-separated workplace types: on_site, remote, hybrid.
+            sort: relevance or newest. Defaults to relevance.
+            page: First page to read (10 jobs each). Pass the previous run's
+                metadata.next_page to continue. Defaults to 1. Range: 1–100.
+            pages: Number of pages to read in this run (1–10). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "linkedin_jobs",
+            _drop_none(
+                {
+                    "keywords": keywords,
+                    "location": location,
+                    "geo_id": geo_id,
+                    "company_ids": company_ids,
+                    "posted_within": posted_within,
+                    "job_type": job_type,
+                    "experience": experience,
+                    "workplace": workplace,
+                    "sort": sort,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def linkedin_job_detail(
+        self,
+        *,
+        job: str,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """One LinkedIn job posting: title, company, location, when it was posted,
+        number of applicants, the full description (text and HTML), and seniority level,
+        employment type, job function and industries. Cost: 1 credit per job. A default
+        run costs up to 1 credit.
+
+        Runs ``linkedin_job_detail`` and waits for the result. Parameters left as None
+        are not sent, so the API's defaults apply. For a background run use
+        ``client.run("linkedin_job_detail", params, run_async=True)``.
+
+        Args:
+            job: LinkedIn job id (e.g. "4499335795") or a job URL
+                (linkedin.com/jobs/view/…). Required.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "linkedin_job_detail",
+            _drop_none(
+                {
+                    "job": job,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def linkedin_company(
+        self,
+        *,
+        company: str,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """A LinkedIn company, school or showcase page: description, industry, size
+        band, employees on LinkedIn, followers, headquarters and address, type, founding
+        year, specialties, website, logo, similar and affiliated pages, its latest
+        public posts, and the company ids to pass to linkedin_jobs for its open jobs.
+        Cost: 1 credit per company. A default run costs up to 1 credit.
+
+        Runs ``linkedin_company`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("linkedin_company", params, run_async=True)``.
+
+        Args:
+            company: The company's LinkedIn page name, the part after
+                linkedin.com/company/ (e.g. "microsoft"), or the page URL; /school/ and
+                /showcase/ URLs work too. Required.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "linkedin_company",
+            _drop_none(
+                {
+                    "company": company,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def linkedin_post(
+        self,
+        *,
+        post: str,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """One public LinkedIn post or article: author, text, publish date, likes and
+        comment counts, images or video, and the comments LinkedIn shows publicly (text,
+        date, likes; commenters' names are not returned). Cost: 1 credit per post. A
+        default run costs up to 1 credit.
+
+        Runs ``linkedin_post`` and waits for the result. Parameters left as None are not
+        sent, so the API's defaults apply. For a background run use
+        ``client.run("linkedin_post", params, run_async=True)``.
+
+        Args:
+            post: Public post or article URL: linkedin.com/posts/…,
+                linkedin.com/feed/update/urn:li:activity:… or linkedin.com/pulse/….
+                Required.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "linkedin_post",
+            _drop_none(
+                {
+                    "post": post,
                 }
             ),
             timeout=timeout,
@@ -2103,6 +4716,1016 @@ class AsyncScriptMethods:
             max_retries=max_retries,
         )
 
+    async def gulf_store_products(
+        self,
+        *,
+        store: GulfStoreProductsStore,
+        query: str | None = None,
+        category: str | None = None,
+        brand: str | None = None,
+        product: str | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Sharaf DG (UAE), Xcite and Safat Home (Kuwait). Without query, category,
+        brand or product: the store's category list with product counts. With query,
+        category and/or brand: products with price, regular price, discount, stock,
+        brand, categories and model number, 48 per page; continue with
+        metadata.next_page. With product (SKU or product URL): that product with its
+        specifications and, for Sharaf, the stores that have it in stock. Cost: 1 credit
+        per request: the category list or one product is 1; products are 1 per page of
+        48 (1–3). A default run costs up to 1 credit.
+
+        Runs ``gulf_store_products`` and waits for the result. Parameters left as None
+        are not sent, so the API's defaults apply. For a background run use
+        ``client.run("gulf_store_products", params, run_async=True)``.
+
+        Args:
+            store: sharaf (Sharaf DG, UAE), xcite (Xcite, Kuwait) or safathome (Safat
+                Home, Kuwait). Required.
+            query: Search text (e.g. "samsung tv"). Combine with category or brand to
+                narrow it.
+            category: A category exactly as the category list gives it (e.g. "Mobiles &
+                Tablets", or "Phones & Personal Audio > Mobile Phones" for Xcite and
+                Safat Home).
+            brand: Only this brand, as the store writes it (e.g. "Apple", "SAMSUNG").
+            product: One product: its SKU (as returned in products) or its URL on the
+                store. Other parameters are ignored.
+            page: First page to read (48 products each). Pass the previous run's
+                metadata.next_page to continue. Defaults to 1. Range: 1–100.
+            pages: Number of pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "gulf_store_products",
+            _drop_none(
+                {
+                    "store": store,
+                    "query": query,
+                    "category": category,
+                    "brand": brand,
+                    "product": product,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def akinon_products(
+        self,
+        *,
+        store: AkinonProductsStore,
+        query: str | None = None,
+        category: str | None = None,
+        new_arrivals: bool | None = None,
+        sort: AkinonProductsSort | None = None,
+        product: str | None = None,
+        campaigns: bool | None = None,
+        banners: bool | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Stores built on Akinon, each its own catalog: Koton (Turkey, UAE, Qatar,
+        Oman, Saudi Arabia, Kazakhstan, Romania, Serbia, Russia), Lacoste (Turkey,
+        Czechia, Hungary, Poland, Slovakia, Ukraine), Gap Türkiye, Marks & Spencer
+        Türkiye, Sportive, SuperStep, FashFed, Mudo, Flormar, Atasay, City Hyper
+        (Kuwait), Clarks (Saudi Arabia, Qatar), Whites Pharmacy and more (store lists
+        them all). Without query, category, product or a flag: the store's category
+        menu. With query, category or new_arrivals: products with price, regular price,
+        discount, stock, colour, size and running basket offers, 100 per page; continue
+        with metadata.next_page. With product (URL or id): that product with every
+        size/colour variant and its stock. campaigns=true: the running basket offers
+        with their dates and the campaign pages. banners=true: homepage sliders and
+        banners (Next.js stores). Cost: 1 credit per request: the menu or one product is
+        1; products are 1 per page of 100 (1–3), plus 1 when new_arrivals switches to
+        the store's own newest sort; campaigns 2; banners up to 7. A default run costs
+        up to 1 credit.
+
+        Runs ``akinon_products`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("akinon_products", params, run_async=True)``.
+
+        Args:
+            store: Store key (e.g. koton, koton-ae, lacoste-pl, gap, sportive,
+                cityhyper). Its domain works too (e.g. gap.com.tr). One of: "koton",
+                "koton-ae", "koton-qa", "koton-om", "koton-sa", "koton-kz", "koton-ro",
+                "koton-rs", "koton-ru", "flormar", "mudo", "atasay", "dsdamat",
+                "damattween", "gap", "marksandspencer", "chakra", "evidea", "gant",
+                "kiko", "madamecoco", "spx", "tefal", "wmf", "underarmour", "bikaldi",
+                "birkenstock", "atelierrebul", "cartersoshkosh", "edwards",
+                "intersport", "gsstore", "nautica", "penti-ro", "storish", "twigy",
+                "barcin", "lacoste", "lacoste-cz", "lacoste-hu", "lacoste-pl",
+                "lacoste-sk", "lacoste-ua", "cacharel", "pierrecardin", "converse",
+                "fashfed", "superstep", "sportive", "superkids", "occasion",
+                "sporjinal", "maccosmetics", "madparfum", "minycenter", "panco",
+                "yatsan", "zsazsazsu", "cityhyper", "clarks-sa", "clarks-qa", "etoile",
+                "whites". Required.
+            query: Search text (e.g. "elbise"). Combine with category to search inside a
+                category.
+            category: A category: its URL or path from the category menu (e.g.
+                "/kadin-elbise/"), or a numeric category id.
+            new_arrivals: Newest products first (the store's own "new arrivals" sort).
+                Combine with category for one category. Default: False.
+            sort: price_asc or price_desc. Defaults to the store's own order.
+            product: One product: its URL on the store, its path or its numeric id.
+                Returns every variant (size, colour) with stock. Other parameters are
+                ignored.
+            campaigns: The store's running basket offers (label, start and end) and its
+                campaign pages from the menu. Default: False.
+            banners: Homepage sliders and banners (title, link, desktop and mobile
+                image). Next.js stores only. Default: False.
+            page: First page to read (100 products each). Pass the previous run's
+                metadata.next_page to continue. Defaults to 1. Range: 1–250.
+            pages: Number of pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "akinon_products",
+            _drop_none(
+                {
+                    "store": store,
+                    "query": query,
+                    "category": category,
+                    "new_arrivals": new_arrivals,
+                    "sort": sort,
+                    "product": product,
+                    "campaigns": campaigns,
+                    "banners": banners,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def ticimax_products(
+        self,
+        *,
+        store: TicimaxProductsStore,
+        query: str | None = None,
+        category: str | None = None,
+        sort: TicimaxProductsSort | None = None,
+        new_arrivals: bool | None = None,
+        on_sale: bool | None = None,
+        product: str | None = None,
+        urls_only: bool | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Turkish brand stores built on Ticimax, each its own catalog: English Home,
+        Victoria's Secret, Avva, Süvari, Desa, Samsonite, Tekzen, Porland, Petburada,
+        Lee Cooper, Salomon, Tudors and more (store lists them all). Without query,
+        category, product, sort or a flag: the store's category list. With query,
+        category, sort, new_arrivals or on_sale: products with price, regular price,
+        discount, stock and labels, 48 per page; continue with metadata.next_page.
+        sort=newest lists the newest products on every store. With product (URL or id):
+        that product with description, images, specifications and every variant.
+        urls_only=true: product URLs from the store's sitemap. Cost: 1 credit per
+        request: the category list is 1; products are 1 per page of 48 (1–3), plus up to
+        2 to find a category from its URL; one product 1–4; urls_only 2. A default run
+        costs up to 1 credit.
+
+        Runs ``ticimax_products`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("ticimax_products", params, run_async=True)``.
+
+        Args:
+            store: Store key (e.g. englishhome, avva, tekzen, victoriassecret). Its
+                domain works too (e.g. tekzen.com.tr). One of: "victoriassecret",
+                "englishhome", "suvari", "avva", "petburada", "kumtel",
+                "karakoygulluoglu", "tugbakuruyemis", "desa", "asics", "bambi",
+                "bgstore", "denizbutik", "elleshoes", "evofone", "quadran", "samsonite",
+                "schafer", "schwarzkopf", "trabzonspor", "vakifmagaza", "arzusabanci",
+                "shayakahve", "bathandbodyworks", "salomon", "leecooper",
+                "eyupsabrituncer", "armine", "awox", "porland", "setre", "tekzen",
+                "tudors". Required.
+            query: Search text (e.g. "nevresim"). Combine with category, on_sale or
+                new_arrivals.
+            category: A category id from the category list, or a category or brand page
+                URL or path on the store.
+            sort: newest, price_asc, price_desc, best_selling, discount or default. On
+                its own it lists the whole store in that order.
+            new_arrivals: Only products the store flags as new (some stores flag none:
+                use sort=newest there). Default: False.
+            on_sale: Only discounted products. Default: False.
+            product: One product: its URL on the store or its numeric id. Returns every
+                variant with its stock. Other parameters are ignored.
+            urls_only: Product URLs with their last change date from the store's
+                sitemap; page picks the sitemap file. Default: False.
+            page: First page to read (48 products each). Pass the previous run's
+                metadata.next_page to continue. Defaults to 1. Range: 1–100.
+            pages: Number of pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "ticimax_products",
+            _drop_none(
+                {
+                    "store": store,
+                    "query": query,
+                    "category": category,
+                    "sort": sort,
+                    "new_arrivals": new_arrivals,
+                    "on_sale": on_sale,
+                    "product": product,
+                    "urls_only": urls_only,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def mango_products(
+        self,
+        *,
+        country: MangoProductsCountry,
+        category: str | None = None,
+        new_arrivals: bool | None = None,
+        product: str | None = None,
+        ids_only: bool | None = None,
+        limit: int | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Mango (shop.mango.com) in 82 countries, each its own catalog. Without
+        category, new_arrivals or product: the country's category tree (catalog ids).
+        With category or new_arrivals: products with name, colours, sizes, price,
+        regular price and discount (up to 24 per run; continue with metadata.next_page),
+        or with ids_only=true product ids, colours and images, 100 per page. With
+        product (id or product URL): every colour with its images, sizes and price.
+        Mango publishes no stock data. Cost: 1 credit per request: the category tree is
+        1; one product is 2 (product + price); a list is 1 plus 2 per product (up to 49
+        for 24 products), or 1 per page of 100 ids with ids_only. A default run costs up
+        to 1 credit.
+
+        Runs ``mango_products`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("mango_products", params, run_async=True)``.
+
+        Args:
+            country: Country code (ISO-2, e.g. tr, de, us, ae). One of: "ad", "ae",
+                "al", "am", "at", "au", "az", "ba", "be", "bg", "bh", "by", "ca", "ch",
+                "cn", "co", "cr", "cy", "cz", "de", "dk", "do", "ee", "eg", "es", "fi",
+                "fr", "gb", "ge", "gr", "hk", "hr", "hu", "id", "ie", "il", "in", "is",
+                "it", "jo", "jp", "kr", "kw", "kz", "lb", "lt", "lu", "lv", "ma", "md",
+                "me", "mk", "mt", "mx", "my", "nl", "no", "nz", "om", "pa", "ph", "pl",
+                "pt", "qa", "ro", "rs", "ru", "sa", "se", "sg", "si", "sk", "th", "tn",
+                "tr", "tw", "ua", "us", "uz", "vn", "xk", "za". Required.
+            category: A catalog id from the category tree (e.g. "prendas_she.abrigos").
+                Other new-in lists: nuevo_he (men), nuevo_kidsA, nuevo_home….
+            new_arrivals: The country's "New now" list (women; nuevo). Wins over
+                category. Default: False.
+            product: One product: its id or its shop.mango.com URL. Other parameters are
+                ignored.
+            ids_only: Only product ids, colours and images, 100 per page (1 credit per
+                page). Default: False.
+            limit: Products read in full per run (1–24, 2 credits each). Defaults to 24.
+            page: Page to read: a slice of `limit` products, or with ids_only a page of
+                100 ids. Pass the previous run's metadata.next_page to continue.
+                Defaults to 1. Range: 1–100.
+            pages: With ids_only: pages of 100 ids to read (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "mango_products",
+            _drop_none(
+                {
+                    "country": country,
+                    "category": category,
+                    "new_arrivals": new_arrivals,
+                    "product": product,
+                    "ids_only": ids_only,
+                    "limit": limit,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def dominos_tr(
+        self,
+        *,
+        api: DominosTrApi | None = None,
+        city: str | None = None,
+        district: str | None = None,
+        neighbourhood: str | None = None,
+        latitude: float | None = None,
+        longitude: float | None = None,
+        store: str | None = None,
+        category: str | None = None,
+        service_type: DominosTrServiceType | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Domino's Pizza Turkey (dominos.com.tr). api=store-list: stores by city,
+        district and neighbourhood with address, phone, hours, delivery time, ratings
+        and payment methods (without a city: every city and store; with a city: its
+        districts). api=delivery-zones: each store's delivery polygon and, with
+        latitude/longitude, which stores deliver there. api=restaurant-menu, campaigns
+        or categories: one store's menu with prices (store id from store-list). Cost: 1
+        credit per request: most runs are 1; a district given by name adds 1. A default
+        run costs up to 3 credits.
+
+        Runs ``dominos_tr`` and waits for the result. Parameters left as None are not
+        sent, so the API's defaults apply. For a background run use
+        ``client.run("dominos_tr", params, run_async=True)``.
+
+        Args:
+            api: store-list (default), delivery-zones, restaurant-menu, campaigns or
+                categories.
+            city: Province name or plate code (e.g. İstanbul or 34).
+            district: District name or Domino's district id (needs city).
+            neighbourhood: Neighbourhood name or id (needs district): only the stores
+                serving it.
+            latitude: delivery-zones: the point to check.
+            longitude: delivery-zones: the point to check.
+            store: Store id from store-list (restaurant-menu, campaigns, categories).
+            category: restaurant-menu: pizzalar, yanurunler or kampanyalar.
+            service_type: delivery (default) or carry_out: prices differ.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "dominos_tr",
+            _drop_none(
+                {
+                    "api": api,
+                    "city": city,
+                    "district": district,
+                    "neighbourhood": neighbourhood,
+                    "latitude": latitude,
+                    "longitude": longitude,
+                    "store": store,
+                    "category": category,
+                    "service_type": service_type,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def trendyol_go_food(
+        self,
+        *,
+        api: TrendyolGoFoodApi | None = None,
+        latitude: float | None = None,
+        longitude: float | None = None,
+        restaurant: str | None = None,
+        query: str | None = None,
+        kitchen: str | None = None,
+        sort: TrendyolGoFoodSort | None = None,
+        cursor: str | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Trendyol Go Yemek (tgoyemek.com) food delivery, Turkey. api=restaurant-list:
+        restaurants delivering to latitude/longitude, 50 per page, with kitchens,
+        rating, delivery time and fee, minimum basket and promotions; query searches by
+        name or dish. api=restaurant-menu: a restaurant's menu with prices and its
+        scores. api=reviews: reviews with scores and ordered items, 100 per page.
+        api=campaigns: the flash sale, or a restaurant's promotions. api=categories:
+        kitchens and filters at a location. Cost: 1 credit per request: a page of
+        restaurants or reviews, a menu or the categories is 1; page N of restaurants
+        without a cursor reads pages 1…N; a restaurant's campaigns 2. A default run
+        costs up to 1 credit.
+
+        Runs ``trendyol_go_food`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("trendyol_go_food", params, run_async=True)``.
+
+        Args:
+            api: restaurant-list (default), restaurant-menu, reviews, campaigns or
+                categories.
+            latitude: Delivery location (needed for every api except reviews).
+            longitude: Delivery location (needed for every api except reviews).
+            restaurant: Restaurant id or tgoyemek.com URL (restaurant-menu, reviews;
+                optional for campaigns).
+            query: restaurant-list: search restaurants and dishes.
+            kitchen: restaurant-list: kitchen ids or names, comma-separated (from
+                api=categories).
+            sort: restaurant-list order. One of: "recommended", "name", "rating",
+                "distance", "rating_count".
+            cursor: restaurant-list: metadata.next_cursor of the previous run, with the
+                same other params.
+            page: First page (restaurants 1–10, reviews 1–200). Defaults to 1.
+            pages: Pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "trendyol_go_food",
+            _drop_none(
+                {
+                    "api": api,
+                    "latitude": latitude,
+                    "longitude": longitude,
+                    "restaurant": restaurant,
+                    "query": query,
+                    "kitchen": kitchen,
+                    "sort": sort,
+                    "cursor": cursor,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def yemeksepeti(
+        self,
+        *,
+        api: YemeksepetiApi | None = None,
+        location: str | None = None,
+        latitude: float | None = None,
+        longitude: float | None = None,
+        restaurant: str | None = None,
+        cuisine: str | None = None,
+        store: str | None = None,
+        category: str | None = None,
+        cursor: str | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Yemeksepeti (yemeksepeti.com) food delivery and Yemeksepeti Market (Banabi
+        darkstores), Turkey. api=restaurant-list: restaurants delivering to a location
+        with cuisines, rating, fees, minimum order and deals (continue with
+        metadata.next_cursor). api=restaurant-menu: a restaurant's menu with prices, its
+        campaigns and hours. api=reviews: reviews with ratings, ordered products and
+        replies. api=campaigns, api=categories: deals and cuisines at a location.
+        api=market-categories, api=market-category-products: the nearest darkstore's
+        categories and their products with price, discount and stock. Cost: 1 credit per
+        request: a page of restaurants or reviews, a menu or a category page is 1; the
+        first page of reviews adds 2 for the rating summary; a darkstore run adds up to
+        2 to find the store and the category. After a Yemeksepeti website release a run
+        may read the site once more to find its new query list (about 2 requests). A
+        default run costs up to 3 credits.
+
+        Runs ``yemeksepeti`` and waits for the result. Parameters left as None are not
+        sent, so the API's defaults apply. For a background run use
+        ``client.run("yemeksepeti", params, run_async=True)``.
+
+        Args:
+            api: restaurant-list (default), restaurant-menu, reviews, campaigns,
+                categories, market-categories or market-category-products.
+            location: Delivery point as "lat, lng" (e.g. "41.0082, 28.9784"), or pass
+                latitude and longitude.
+            latitude: Delivery point latitude (instead of location).
+            longitude: Delivery point longitude (instead of location).
+            restaurant: Restaurant code (e.g. bb6p) or URL: restaurant-menu, reviews,
+                campaigns.
+            cuisine: restaurant-list: cuisine id or name (from api=categories).
+            store: Market modes: darkstore code or URL (skips the nearest-store lookup).
+            category: market-category-products: category id or name (from
+                market-categories).
+            cursor: metadata.next_cursor of the previous run, to continue.
+            pages: Pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "yemeksepeti",
+            _drop_none(
+                {
+                    "api": api,
+                    "location": location,
+                    "latitude": latitude,
+                    "longitude": longitude,
+                    "restaurant": restaurant,
+                    "cuisine": cuisine,
+                    "store": store,
+                    "category": category,
+                    "cursor": cursor,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def vehicle_listings(
+        self,
+        *,
+        source: VehicleListingsSource,
+        api: VehicleListingsApi | None = None,
+        make: str | None = None,
+        model: str | None = None,
+        year_min: int | None = None,
+        year_max: int | None = None,
+        price_min: float | None = None,
+        price_max: float | None = None,
+        sort: VehicleListingsSort | None = None,
+        listing: str | None = None,
+        store: str | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Gulf car marketplaces and dealer apps, each its own catalog: Qmotor, Qatar
+        Living and Qatar Sale (Qatar) used-car ads, and Motery (Kuwait) dealers with
+        their new-car models. api=listings: ads, 20 per page, with make, model, year,
+        mileage, price, seller type and photo; filter by make, model, year and price and
+        sort where the site allows (Qatar Sale: newest only). api=listing-detail: one ad
+        with description, photos and specs (no seller contact details). Motery:
+        api=store-list (dealers), model-list (a dealer's models), model-detail (trims
+        with prices and specs). Cost: 1 credit per request: a page of 20 ads is 1, make,
+        model and year filters add up to 3 lookups; an ad, a dealer list or a model is
+        1–2. A default run costs up to 4 credits.
+
+        Runs ``vehicle_listings`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("vehicle_listings", params, run_async=True)``.
+
+        Args:
+            source: qmotor, qatar-living, qatar-sale or motery. Required.
+            api: listings or listing-detail (marketplaces); store-list, model-list or
+                model-detail (Motery). Defaults to listings, or store-list for Motery.
+            make: listings: make as the site writes it (e.g. Toyota).
+            model: listings: model (e.g. Land Cruiser).
+            year_min: listings: earliest model year. Range: 1900–2100.
+            year_max: listings: latest model year. Range: 1900–2100.
+            price_min: listings: lowest price. Minimum: 0.
+            price_max: listings: highest price. Minimum: 0.
+            sort: listings order (each site supports some): newest, oldest, price_asc,
+                price_desc, year_desc, year_asc.
+            listing: listing-detail: ad id, slug or URL; model-detail: model id from
+                model-list.
+            store: Motery model-list: dealer id or brand name (e.g. bmw).
+            page: First page of ads (20 each). Defaults to 1. Range: 1–500.
+            pages: Pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "vehicle_listings",
+            _drop_none(
+                {
+                    "source": source,
+                    "api": api,
+                    "make": make,
+                    "model": model,
+                    "year_min": year_min,
+                    "year_max": year_max,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "sort": sort,
+                    "listing": listing,
+                    "store": store,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def hybris_products(
+        self,
+        *,
+        store: HybrisProductsStore,
+        query: str | None = None,
+        category: str | None = None,
+        new_arrivals: bool | None = None,
+        product: str | None = None,
+        product_urls: bool | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Turkish stores built on SAP Commerce (Hybris), each its own catalog: Koçtaş,
+        Penti, Mopaş, Avansas and ADL. Without query, category or product: the category
+        list. With query, category or new_arrivals: products with price, regular price,
+        discount, stock status, brand and categories; continue with metadata.next_page.
+        With product (code or URL): that product with description, images, attributes
+        and variants. product_urls=true: product URLs from the sitemap (not ADL). Cost:
+        1 credit per request: the category list is 1; products are 1 per results page
+        (1–3); a product 1–2; sitemap URLs up to 4. A default run costs up to 1 credit.
+
+        Runs ``hybris_products`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("hybris_products", params, run_async=True)``.
+
+        Args:
+            store: koctas, penti, mopas, avansas or adl (or the domain). Required.
+            query: Search text (e.g. "boya").
+            category: Category code or URL from the category list.
+            new_arrivals: New products (not Avansas). Default: False.
+            product: One product: its code or URL. Other parameters are ignored.
+            product_urls: Product URLs from the store's sitemap; page picks the sitemap
+                file (not ADL). Default: False.
+            page: First page to read. Pass the previous run's metadata.next_page to
+                continue. Defaults to 1. Range: 1–500.
+            pages: Number of pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "hybris_products",
+            _drop_none(
+                {
+                    "store": store,
+                    "query": query,
+                    "category": category,
+                    "new_arrivals": new_arrivals,
+                    "product": product,
+                    "product_urls": product_urls,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def magento_products(
+        self,
+        *,
+        store: MagentoProductsStore,
+        query: str | None = None,
+        category: str | None = None,
+        new_arrivals: bool | None = None,
+        product: str | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Stores built on Magento 2, each its own catalog: Rossmann Türkiye, Armağan
+        Oyuncak and Gait (Kuwait). Without query, category or product: the category
+        tree. With query, category or new_arrivals (Rossmann): products with price,
+        regular price, discount, stock and brand, 48 per page. With product (SKU or
+        URL): description, images, rating, options and every variant with its stock.
+        Cost: 1 credit per request: the category tree is 1; products are 1 per page of
+        48 (1–3); a product 1–2. A default run costs up to 1 credit.
+
+        Runs ``magento_products`` and waits for the result. Parameters left as None are
+        not sent, so the API's defaults apply. For a background run use
+        ``client.run("magento_products", params, run_async=True)``.
+
+        Args:
+            store: rossmann, armaganoyuncak or gait (or the domain). Required.
+            query: Search text (e.g. "şampuan").
+            category: Category id, URL or path from the category tree.
+            new_arrivals: Newest products first (Rossmann only). Default: False.
+            product: One product: its SKU or URL. Other parameters are ignored.
+            page: First page to read (48 products each). Defaults to 1. Range: 1–500.
+            pages: Number of pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "magento_products",
+            _drop_none(
+                {
+                    "store": store,
+                    "query": query,
+                    "category": category,
+                    "new_arrivals": new_arrivals,
+                    "product": product,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def brand_store_products(
+        self,
+        *,
+        brand: BrandStoreProductsBrand,
+        country: str | None = None,
+        api: BrandStoreProductsApi | None = None,
+        category: str | None = None,
+        product: str | None = None,
+        query: str | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Single-brand stores read from their own websites, each its own catalog:
+        Beymen Club, Çağrı, DeFacto, File Market, Golden Rose, Yargıcı, Colins (Turkey,
+        Romania), Levi's, Network, Sina Pırlanta (Turkey) and Lime (Russia). api picks
+        the data each store offers: categories, category-products, new-arrivals
+        (DeFacto), product-detail, sliders-banners and campaigns (File), price-list
+        (Sina Pırlanta). An api a store does not offer is refused before any request.
+        Cost: 1 credit per request: most runs are 1–3 (1 per page of products); File
+        campaigns read up to 10 banners; Sina Pırlanta's price list is 1 plus 1 per
+        product page (20 per page). A default run costs up to 2 credits.
+
+        Runs ``brand_store_products`` and waits for the result. Parameters left as None
+        are not sent, so the API's defaults apply. For a background run use
+        ``client.run("brand_store_products", params, run_async=True)``.
+
+        Args:
+            brand: Store key (or its name). One of: "beymenclub", "cagri", "colins",
+                "defacto", "file", "goldenrose", "levis", "lime", "network",
+                "sinapirlanta", "yargici". Required.
+            country: ISO-2 code; only Colins has two (tr, ro). Defaults to the brand's
+                first market.
+            api: What to read; must be one the store offers. Defaults to product-detail
+                with product, else category-products with category, else the store's
+                first API. One of: "categories", "category-products", "new-arrivals",
+                "product-detail", "sliders-banners", "campaigns", "price-list".
+            category: Category id, path or URL from categories (File: a category id, or
+                a banner id for campaigns; Lime: a section code).
+            product: Product URL or path (Beymen Club and File also take an id).
+            query: DeFacto: search text. Sina Pırlanta: words in the product URL.
+            page: First page to read. Pass the previous run's metadata.next_page to
+                continue. Defaults to 1. Range: 1–500.
+            pages: Number of pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "brand_store_products",
+            _drop_none(
+                {
+                    "brand": brand,
+                    "country": country,
+                    "api": api,
+                    "category": category,
+                    "product": product,
+                    "query": query,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def sok_products(
+        self,
+        *,
+        query: str | None = None,
+        category: str | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Şok Market (sokmarket.com.tr, formerly Cepte Şok), Turkey. Without query or
+        category: the full category tree (id, name, path, URL). With query and/or
+        category: products with price, regular price, discount, brand, barcode,
+        breadcrumb and stock, 100 per page; continue with metadata.next_page. Cost: 1
+        credit per request: opening the site's guest session is 1 (only when none is
+        cached), the category list is 1, products are 1 per page of 100 (1–3). A default
+        run costs up to 2 credits.
+
+        Runs ``sok_products`` and waits for the result. Parameters left as None are not
+        sent, so the API's defaults apply. For a background run use
+        ``client.run("sok_products", params, run_async=True)``.
+
+        Args:
+            query: Search text (e.g. "süt"). Combine with category to search inside a
+                category.
+            category: Category id from the category tree (e.g. 460) or a category URL
+                (…/sut-ve-sut-urunleri-c-460). Leave query and category empty for the
+                category tree.
+            page: First page to read (100 products each). Pass the previous run's
+                metadata.next_page to continue. Defaults to 1. Range: 1–100.
+            pages: Number of pages to read in this run (1–3). Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "sok_products",
+            _drop_none(
+                {
+                    "query": query,
+                    "category": category,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def hepsiburada(
+        self,
+        *,
+        api: HepsiburadaApi | None = None,
+        query: str | None = None,
+        category: str | None = None,
+        product: str | None = None,
+        store: str | None = None,
+        campaign: str | None = None,
+        letter: str | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        residential: bool | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Hepsiburada (Turkey), picked with api: search (36 results per page),
+        category-products, product-detail (price, stock, barcode, categories, variants,
+        images, seller), sellers-offers (every seller with price, rating and shipping),
+        store-products (a seller's store), campaign-products (a campaign page),
+        sliders-banners (homepage banners with links) and seller-directory (stores by
+        first letter). Paged APIs read 1–3 pages; continue with metadata.next_page.
+        Cost: 1 credit per request through the datacenter network (each page, product,
+        seller list or directory page). With residential=true every request is 10
+        credits. A default run costs up to 1 credit.
+
+        Runs ``hepsiburada`` and waits for the result. Parameters left as None are not
+        sent, so the API's defaults apply. For a background run use
+        ``client.run("hepsiburada", params, run_async=True)``.
+
+        Args:
+            api: What to read. Defaults to search. One of: "search",
+                "category-products", "product-detail", "sellers-offers",
+                "store-products", "campaign-products", "sliders-banners",
+                "seller-directory".
+            query: Search text, for api=search (e.g. "airpods").
+            category: Category id or URL (…/cep-telefonlari-c-371965), for
+                api=category-products.
+            product: Product SKU (e.g. "HBCV0000823QX8") or product URL, for
+                api=product-detail and sellers-offers.
+            store: Store name (hepsiburada.com/magaza/<store>) or URL, for
+                api=store-products.
+            campaign: Campaign page name (hepsiburada.com/kampanyalar/<name>) or URL,
+                for api=campaign-products. sliders-banners lists the current campaign
+                links.
+            letter: First letter of the store names (a–z, ç, ğ, ı, ö, ş, ü or "0-9"),
+                for api=seller-directory. Defaults to a.
+            page: First page to read, for the paged APIs. Pass the previous run's
+                metadata.next_page to continue. Defaults to 1. Range: 1–50.
+            pages: Pages to read in this run (1–3), for the paged APIs. Defaults to 1.
+            residential: Send every request through the residential network: 10 credits
+                per request instead of 1. Use it only if datacenter runs keep failing.
+                Default: False.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "hepsiburada",
+            _drop_none(
+                {
+                    "api": api,
+                    "query": query,
+                    "category": category,
+                    "product": product,
+                    "store": store,
+                    "campaign": campaign,
+                    "letter": letter,
+                    "page": page,
+                    "pages": pages,
+                    "residential": residential,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    async def akakce(
+        self,
+        *,
+        api: AkakceApi | None = None,
+        query: str | None = None,
+        category: str | None = None,
+        product: str | None = None,
+        retailer: str | None = None,
+        brochure: str | None = None,
+        page: int | None = None,
+        pages: int | None = None,
+        timeout: float | None = None,
+        max_retries: int | None = None,
+    ) -> RunResult:
+        """Akakçe (akakce.com), Turkey's price comparison site, picked with api: search
+        (products for a search text or barcode with the cheapest price and number of
+        sellers), category-products (a category page's products), sellers-offers (one
+        product with every seller's price, shipping, installments, stock, delivery,
+        marketplace and store) and brochures (current retailer brochures, or with
+        brochure one brochure's pages and every product on them with its price). Search
+        and category read 1–3 pages; continue with metadata.next_page. Cost: 10 credits
+        per request: Akakçe only answers residential IPs, so every page, product or
+        brochure is read through them. A default run costs up to 10 credits.
+
+        Runs ``akakce`` and waits for the result. Parameters left as None are not sent,
+        so the API's defaults apply. For a background run use
+        ``client.run("akakce", params, run_async=True)``.
+
+        Args:
+            api: What to read. Defaults to search. One of: "search",
+                "category-products", "sellers-offers", "brochures".
+            query: Search text or barcode, for api=search (e.g. "iphone 16").
+            category: Category page URL or path, for api=category-products (e.g.
+                "https://www.akakce.com/klima/duvar-tipi.html").
+            product: Akakçe product id (e.g. "936671148") or product URL
+                (…-fiyati,936671148.html), for api=sellers-offers.
+            retailer: Only this retailer's brochures, for api=brochures (e.g. "a101",
+                "bim", "sok").
+            brochure: A brochure URL (akakce.com/brosurler/…-67317), for api=brochures:
+                its pages and products.
+            page: First page to read, for search and category-products. Pass the
+                previous run's metadata.next_page to continue. Defaults to 1. Range:
+                1–100.
+            pages: Pages to read in this run (1–3), for search and category-products.
+                Defaults to 1.
+            timeout: Seconds to wait for the response. Defaults to the client's timeout.
+            max_retries: Retries for this call. Defaults to the client's max_retries.
+
+        Returns:
+            The full run: ``result`` holds the script's output; ``cost`` and
+            ``balance_after`` show the credits charged.
+        """
+        return await self._run_script(
+            "akakce",
+            _drop_none(
+                {
+                    "api": api,
+                    "query": query,
+                    "category": category,
+                    "product": product,
+                    "retailer": retailer,
+                    "brochure": brochure,
+                    "page": page,
+                    "pages": pages,
+                }
+            ),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
     async def car_prices(
         self,
         *,
@@ -2167,8 +5790,11 @@ class AsyncScriptMethods:
         """EV charging stations from each charging operator's own public map, per
         country: location, address, connectors and power, live availability where the
         operator publishes it, and charging tariffs. Cost: 1 credit per request the run
-        sends; most runs send 1–5, a run never sends more than 30. A default run costs
-        up to 30 credits.
+        sends; most runs send 1–5, a run never sends more than 30. Tesla Charge reads a
+        country as map tiles: a full station list is 2–75 requests (most countries under
+        40; the United States is read in part, up to 200), and live status or prices are
+        1 more request per site (at most 25 per run). A default run costs up to 30
+        credits.
 
         Runs ``ev_stations`` and waits for the result. Parameters left as None are not
         sent, so the API's defaults apply. For a background run use
@@ -2182,7 +5808,8 @@ class AsyncScriptMethods:
             api: What to read. Defaults to station-list. One of: "station-list",
                 "station-availability", "station-detail", "charging-tariffs".
             city: Only stations in this city (where the operator's data has cities).
-            station: Station id, for station-detail.
+            station: Station id or name. For station-detail; for Tesla Charge, a site id
+                from station-list reads that one site with one request.
             timeout: Seconds to wait for the response. Defaults to the client's timeout.
             max_retries: Retries for this call. Defaults to the client's max_retries.
 
@@ -2227,7 +5854,8 @@ class AsyncScriptMethods:
         (JSON-LD, microdata, meta tags), exactly the fields you ask for as JSON, and
         screenshots. Blocked requests are retried automatically. Cost: 1 credit per
         request: the page, plus 1 for a screenshot. With residential=true every request
-        is 10 credits. JSON extraction (extract_schema, extract_fields or
+        is 10 credits. akakce.com pages are always read through residential IPs, so they
+        are 10 credits per request. JSON extraction (extract_schema, extract_fields or
         extract_prompt) adds 4 credits per 60,000 characters of page text, so most pages
         cost 5 credits in all. A default run costs up to 1 credit.
 
