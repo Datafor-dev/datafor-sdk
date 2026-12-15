@@ -940,9 +940,11 @@ class ShopifyProductsParams(TypedDict):
 
     Products from any Shopify store — title, vendor, type, tags, price, sale price,
     stock and every variant (size, color, SKU), with the store currency. 250 products
-    per page; continue with metadata.next_page. Cost: 1 credit per request: 1 for the
-    store info plus 1 per page of 250 products (1–3); new_arrivals adds 1 to find the
-    collection. A default run costs up to 2 credits.
+    per page; continue with metadata.next_page. With product (URL or handle): that
+    product with description, images and every variant with its stock. Cost: 1 credit
+    per request: 1 for the store info plus 1 per page of 250 products (1–3);
+    new_arrivals adds 1 to find the collection. One product is 2. A default run costs up
+    to 2 credits.
     """
 
     store: str
@@ -953,6 +955,12 @@ class ShopifyProductsParams(TypedDict):
     collection: NotRequired[str]
     """Collection handle or URL to read instead of the whole store (e.g.
     "new-arrivals").
+    """
+
+    product: NotRequired[str]
+    """One product: its URL on the store or its handle (e.g. "cloud-paint"). price and
+    compare_at_price are those of the variant the page opens with. Other parameters are
+    ignored.
     """
 
     new_arrivals: NotRequired[bool]
@@ -2529,6 +2537,7 @@ class ScriptMethods:
         *,
         store: str,
         collection: str | None = None,
+        product: str | None = None,
         new_arrivals: bool | None = None,
         page: int | None = None,
         pages: int | None = None,
@@ -2538,9 +2547,11 @@ class ScriptMethods:
     ) -> RunResult:
         """Products from any Shopify store — title, vendor, type, tags, price, sale
         price, stock and every variant (size, color, SKU), with the store currency. 250
-        products per page; continue with metadata.next_page. Cost: 1 credit per request:
-        1 for the store info plus 1 per page of 250 products (1–3); new_arrivals adds 1
-        to find the collection. A default run costs up to 2 credits.
+        products per page; continue with metadata.next_page. With product (URL or
+        handle): that product with description, images and every variant with its stock.
+        Cost: 1 credit per request: 1 for the store info plus 1 per page of 250 products
+        (1–3); new_arrivals adds 1 to find the collection. One product is 2. A default
+        run costs up to 2 credits.
 
         Runs ``shopify_products`` and waits for the result. Parameters left as None are
         not sent, so the API's defaults apply. For a background run use
@@ -2551,6 +2562,9 @@ class ScriptMethods:
                 /collections/<handle> URL reads that collection. Required.
             collection: Collection handle or URL to read instead of the whole store
                 (e.g. "new-arrivals").
+            product: One product: its URL on the store or its handle (e.g.
+                "cloud-paint"). price and compare_at_price are those of the variant the
+                page opens with. Other parameters are ignored.
             new_arrivals: Read the store's new arrivals. Uses collection when given,
                 otherwise finds the new-arrivals collection (new-arrivals, new-in, new,
                 yeni-sezon, yeni-gelenler, yeni). Defaults to false.
@@ -2572,6 +2586,7 @@ class ScriptMethods:
                 {
                     "store": store,
                     "collection": collection,
+                    "product": product,
                     "new_arrivals": new_arrivals,
                     "page": page,
                     "pages": pages,
@@ -4542,6 +4557,7 @@ class AsyncScriptMethods:
         *,
         store: str,
         collection: str | None = None,
+        product: str | None = None,
         new_arrivals: bool | None = None,
         page: int | None = None,
         pages: int | None = None,
@@ -4551,9 +4567,11 @@ class AsyncScriptMethods:
     ) -> RunResult:
         """Products from any Shopify store — title, vendor, type, tags, price, sale
         price, stock and every variant (size, color, SKU), with the store currency. 250
-        products per page; continue with metadata.next_page. Cost: 1 credit per request:
-        1 for the store info plus 1 per page of 250 products (1–3); new_arrivals adds 1
-        to find the collection. A default run costs up to 2 credits.
+        products per page; continue with metadata.next_page. With product (URL or
+        handle): that product with description, images and every variant with its stock.
+        Cost: 1 credit per request: 1 for the store info plus 1 per page of 250 products
+        (1–3); new_arrivals adds 1 to find the collection. One product is 2. A default
+        run costs up to 2 credits.
 
         Runs ``shopify_products`` and waits for the result. Parameters left as None are
         not sent, so the API's defaults apply. For a background run use
@@ -4564,6 +4582,9 @@ class AsyncScriptMethods:
                 /collections/<handle> URL reads that collection. Required.
             collection: Collection handle or URL to read instead of the whole store
                 (e.g. "new-arrivals").
+            product: One product: its URL on the store or its handle (e.g.
+                "cloud-paint"). price and compare_at_price are those of the variant the
+                page opens with. Other parameters are ignored.
             new_arrivals: Read the store's new arrivals. Uses collection when given,
                 otherwise finds the new-arrivals collection (new-arrivals, new-in, new,
                 yeni-sezon, yeni-gelenler, yeni). Defaults to false.
@@ -4585,6 +4606,7 @@ class AsyncScriptMethods:
                 {
                     "store": store,
                     "collection": collection,
+                    "product": product,
                     "new_arrivals": new_arrivals,
                     "page": page,
                     "pages": pages,

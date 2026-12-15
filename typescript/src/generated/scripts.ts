@@ -333,7 +333,7 @@ export interface TrendyolProductDetailParams {
 /**
  * Parameters for the `shopify_products` script.
  *
- * Products from any Shopify store — title, vendor, type, tags, price, sale price, stock and every variant (size, color, SKU), with the store currency. 250 products per page; continue with metadata.next_page.
+ * Products from any Shopify store — title, vendor, type, tags, price, sale price, stock and every variant (size, color, SKU), with the store currency. 250 products per page; continue with metadata.next_page. With product (URL or handle): that product with description, images and every variant with its stock.
  */
 export interface ShopifyProductsParams {
   /**
@@ -342,6 +342,10 @@ export interface ShopifyProductsParams {
   store: string;
   /** Collection handle or URL to read instead of the whole store (e.g. "new-arrivals"). */
   collection?: string;
+  /**
+   * One product: its URL on the store or its handle (e.g. "cloud-paint"). price and compare_at_price are those of the variant the page opens with. Other parameters are ignored.
+   */
+  product?: string;
   /**
    * Read the store's new arrivals. Uses collection when given, otherwise finds the new-arrivals collection (new-arrivals, new-in, new, yeni-sezon, yeni-gelenler, yeni). Defaults to false.
    *
@@ -1735,8 +1739,8 @@ export const SCRIPTS: { readonly [N in ScriptName]: ScriptSpec } = {
   },
   shopify_products: {
     method: 'shopifyProducts',
-    summary: 'Products from any Shopify store — title, vendor, type, tags, price, sale price, stock and every variant (size, color, SKU), with the store currency. 250 products per page; continue with metadata.next_page.',
-    cost: '1 credit per request: 1 for the store info plus 1 per page of 250 products (1–3); new_arrivals adds 1 to find the collection. A default run costs up to 2 credits.',
+    summary: 'Products from any Shopify store — title, vendor, type, tags, price, sale price, stock and every variant (size, color, SKU), with the store currency. 250 products per page; continue with metadata.next_page. With product (URL or handle): that product with description, images and every variant with its stock.',
+    cost: '1 credit per request: 1 for the store info plus 1 per page of 250 products (1–3); new_arrivals adds 1 to find the collection. One product is 2. A default run costs up to 2 credits.',
     params: {
       store: {
         type: 'string',
@@ -1747,6 +1751,11 @@ export const SCRIPTS: { readonly [N in ScriptName]: ScriptSpec } = {
         type: 'string',
         required: false,
         description: 'Collection handle or URL to read instead of the whole store (e.g. "new-arrivals").',
+      },
+      product: {
+        type: 'string',
+        required: false,
+        description: 'One product: its URL on the store or its handle (e.g. "cloud-paint"). price and compare_at_price are those of the variant the page opens with. Other parameters are ignored.',
       },
       new_arrivals: {
         type: 'boolean',
@@ -3232,9 +3241,9 @@ export abstract class ScriptMethods {
   }
 
   /**
-   * Products from any Shopify store — title, vendor, type, tags, price, sale price, stock and every variant (size, color, SKU), with the store currency. 250 products per page; continue with metadata.next_page.
+   * Products from any Shopify store — title, vendor, type, tags, price, sale price, stock and every variant (size, color, SKU), with the store currency. 250 products per page; continue with metadata.next_page. With product (URL or handle): that product with description, images and every variant with its stock.
    *
-   * Cost: 1 credit per request: 1 for the store info plus 1 per page of 250 products (1–3); new_arrivals adds 1 to find the collection. A default run costs up to 2 credits.
+   * Cost: 1 credit per request: 1 for the store info plus 1 per page of 250 products (1–3); new_arrivals adds 1 to find the collection. One product is 2. A default run costs up to 2 credits.
    *
    * Runs the `shopify_products` script and resolves to the finished run; its data is in `.result`.
    * With `{ async: true }` it resolves to a `correlation_id` for `client.runs.wait()` instead.

@@ -711,7 +711,7 @@
                   },
                   {
                     "title": "shopify_products",
-                    "description": "Products from any Shopify store — title, vendor, type, tags, price, sale price, stock and every variant (size, color, SKU), with the store currency. 250 products per page; continue with metadata.next_page. Cost: 1 credit per request: 1 for the store info plus 1 per page of 250 products (1–3); new_arrivals adds 1 to find the collection. A default run costs up to 2 credits.",
+                    "description": "Products from any Shopify store — title, vendor, type, tags, price, sale price, stock and every variant (size, color, SKU), with the store currency. 250 products per page; continue with metadata.next_page. With product (URL or handle): that product with description, images and every variant with its stock. Cost: 1 credit per request: 1 for the store info plus 1 per page of 250 products (1–3); new_arrivals adds 1 to find the collection. One product is 2. A default run costs up to 2 credits.",
                     "type": "object",
                     "required": [
                       "script_name",
@@ -732,6 +732,10 @@
                           "collection": {
                             "type": "string",
                             "description": "Collection handle or URL to read instead of the whole store (e.g. \"new-arrivals\")."
+                          },
+                          "product": {
+                            "type": "string",
+                            "description": "One product: its URL on the store or its handle (e.g. \"cloud-paint\"). price and compare_at_price are those of the variant the page opens with. Other parameters are ignored."
                           },
                           "new_arrivals": {
                             "type": "boolean",

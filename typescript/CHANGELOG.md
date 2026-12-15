@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 (2026-12-15)
+
+- `shopifyProducts` takes `product` (a product URL or handle) and returns that one product with its description, images and every variant with price and stock, for 2 credits.
+
 ## 0.3.0 (2026-12-14)
 
 - Typed methods for 18 new scripts, generated from `openapi.json`: `linkedinJobs`, `linkedinJobDetail`, `linkedinCompany`, `linkedinPost`, `gulfStoreProducts`, `akinonProducts`, `ticimaxProducts`, `mangoProducts`, `dominosTr`, `trendyolGoFood`, `yemeksepeti`, `vehicleListings`, `hybrisProducts`, `magentoProducts`, `brandStoreProducts`, `sokProducts`, `hepsiburada`, `akakce`. Their docs include each script's credit cost.
