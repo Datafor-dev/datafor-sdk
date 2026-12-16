@@ -1,11 +1,11 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Datafor API",
+    "title": "datafor.dev API",
     "version": "1.1.0",
-    "description": "Run ready-made scrapers (Google SERP, Keyword Planner, Amazon in 23 marketplaces, Trendyol, Shopify, Inditex, Web Scraping API) through one endpoint. Billing is per request with credits: 1 per request, 5 per Google request, 10 per residential-proxy request; failed runs are refunded automatically.",
+    "description": "Clean web data back for AI agents: ready-made scrapers with fixed JSON fields, search results, keyword data and any URL, through one endpoint. Billing is per request with credits: 1 per request, 5 per Google request, 10 per residential-proxy request; failed runs are refunded automatically.",
     "contact": {
-      "name": "Datafor",
+      "name": "datafor.dev",
       "email": "hello@datafor.dev",
       "url": "https://datafor.dev/contact"
     },

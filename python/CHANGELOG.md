@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.2 (unreleased)
+## 0.3.2 (2026-12-16)
 
 - New package description and README introduction: clean web data back. No code changes.
 
