@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2 (unreleased)
+
+- New package description and README introduction: clean web data back. No code changes.
+
 ## 0.3.1 (2026-12-15)
 
 - `shopify_products` takes `product` (a product URL or handle) and returns that one product with its description, images and every variant with price and stock, for 2 credits.

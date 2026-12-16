@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "datafor"
 dynamic = ["version"]
-description = "Official Python SDK for datafor.dev: a web data API for AI agents. Search results, keyword data, product data and any web page behind one API key."
+description = "Official Python SDK for datafor.dev. Clean web data back for AI agents: fixed JSON fields from tested code."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

@@ -2,9 +2,11 @@
   <a href="https://datafor.dev"><img src="https://raw.githubusercontent.com/Datafor-dev/datafor-mcp/main/assets/datafor-logo.svg" alt="datafor.dev" height="48"></a>
 </p>
 
-<h3 align="center">Stop writing scrapers. 2,500+ are ready for your agent.</h3>
+<h3 align="center">Clean web data back.</h3>
 
-datafor.dev is a web data API and MCP server for AI agents: 2,500+ ready-made scrapers, search results and keyword data behind one API key.
+datafor.dev gives AI agents clean data back from the web: fixed JSON fields from tested code, with no page noise and no model guessing.
+
+Web data API & MCP server for AI agents: thousands of ready-made scrapers, any URL as clean Markdown, search results and keyword data behind one API key. Up to 46x fewer tokens than sending the page to an LLM, and the same record every time.
 
 This repository holds the official SDKs. Both have a typed method for every scraper, never charge you twice when they retry, and have no runtime dependencies.
 
@@ -66,7 +68,7 @@ The typed methods are generated from the API description at [datafor.dev/openapi
 
 | Package | Tag | Workflow |
 |---|---|---|
-| npm `datafor` | `typescript-vX.Y.Z` | [release-typescript.yml](.github/workflows/release-typescript.yml) |
+| npm `datafor-sdk` | `typescript-vX.Y.Z` | [release-typescript.yml](.github/workflows/release-typescript.yml) |
 | PyPI `datafor` | `python-vX.Y.Z` | [release-python.yml](.github/workflows/release-python.yml) |
 
 Both publish from GitHub Actions with trusted publishing (no stored tokens) after a maintainer approves the run. Changes are listed in [typescript/CHANGELOG.md](typescript/CHANGELOG.md) and [python/CHANGELOG.md](python/CHANGELOG.md).

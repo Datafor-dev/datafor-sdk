@@ -1,4 +1,4 @@
-datafor.dev is a web data API and MCP server for AI agents: 2,500+ ready-made scrapers, search results and keyword data behind one API key.
+datafor.dev gives AI agents clean data back from the web: fixed JSON fields from tested code, with no page noise and no model guessing.
 
 This is the official TypeScript SDK and command line for it. Every script has a typed method, retries never charge you twice, and there are no dependencies. It runs on Node.js 20 or later, Bun and Deno.
 

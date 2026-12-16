@@ -1,4 +1,4 @@
-datafor.dev is a web data API and MCP server for AI agents: 2,500+ ready-made scrapers, search results and keyword data behind one API key.
+datafor.dev gives AI agents clean data back from the web: fixed JSON fields from tested code, with no page noise and no model guessing.
 
 This is the official Python SDK. It has no dependencies, gives every scraper a typed method, and comes with a sync and an async client.
 
